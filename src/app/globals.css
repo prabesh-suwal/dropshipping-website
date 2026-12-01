@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ---- Palette: "The Manifest" ----------------------------------- */
+  --color-paper: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-sunk: #f0f2f6;
+
+  --color-ink: #17263d;
+  --color-ink-soft: #35486a;
+  --color-ink-muted: #5a6b85;
+  --color-ink-faint: #8a98ad;
+
+  --color-hairline: #dde3ec;
+  --color-hairline-strong: #c6d0de;
+
+  --color-cargo: #ed741b;
+  --color-cargo-deep: #c85c0c;
+  --color-cargo-wash: #fef3e8;
+
+  --color-cleared: #0f7b5f;
+  --color-cleared-wash: #e7f4ef;
+
+  --color-flag: #b4341f;
+  --color-flag-wash: #fdeeeb;
+
+  /* ---- Type ------------------------------------------------------ */
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.16em;
+
+  /* ---- Depth: hairline-first, never heavy ------------------------ */
+  --shadow-card: 0 1px 2px rgba(23, 38, 61, 0.04), 0 8px 24px -12px rgba(23, 38, 61, 0.14);
+  --shadow-lift: 0 2px 4px rgba(23, 38, 61, 0.05), 0 20px 48px -20px rgba(23, 38, 61, 0.22);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv05";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Tabular figures everywhere numbers carry meaning. */
+  .font-mono,
+  [class*="tabular"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cargo);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Eyebrow labels — the document register that runs through the page. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    font-weight: 500;
+  }
+
+  /* Display headings: tight tracking, optical weight. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+
+  /* Hairline grid used by manifest-style lists. */
+  .rule-top {
+    border-top: 1px solid var(--color-hairline);
+  }
+}
+
+/* The quality floor, not announced — just met. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stamp {
+  animation: stamp-in 320ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
