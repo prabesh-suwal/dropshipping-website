@@ -20,9 +20,14 @@ const COLUMNS = [
   },
 ];
 
+/**
+ * No top margin: the footer butts straight against whatever precedes it, so a
+ * dark closing section does not get a pale strip under it. Pages provide their
+ * own breathing room with their own padding.
+ */
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-hairline bg-surface">
+    <footer className="border-t border-hairline bg-surface">
       <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8">
         <div className="flex flex-col gap-12 md:flex-row md:justify-between">
           <div className="max-w-xs">

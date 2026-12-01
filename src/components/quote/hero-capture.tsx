@@ -3,6 +3,7 @@
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Film, ImagePlus, Link2, Loader2, TriangleAlert, X } from "lucide-react";
+import { Magnetic } from "@/components/motion/magnetic";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { emptyDraft, newItem, saveDraft, type DraftAttachment } from "@/lib/draft";
@@ -39,7 +40,6 @@ export function HeroCapture() {
 
   const upload = useCallback(async (file: File) => {
     const id = crypto.randomUUID();
-
     setFiles((current) => [
       ...current,
       { id, name: file.name, sizeBytes: file.size, status: "uploading" },
@@ -50,10 +50,7 @@ export function HeroCapture() {
       body.append("file", file);
       const response = await fetch("/api/uploads", { method: "POST", body });
       const payload = await response.json();
-
-      if (!response.ok) {
-        throw new Error(payload?.error ?? "That upload did not go through.");
-      }
+      if (!response.ok) throw new Error(payload?.error ?? "That upload did not go through.");
 
       setFiles((current) =>
         current.map((f) =>
@@ -83,10 +80,6 @@ export function HeroCapture() {
     [upload],
   );
 
-  function removeFile(id: string) {
-    setFiles((current) => current.filter((f) => f.id !== id));
-  }
-
   function start() {
     if (!canContinue) return;
     setStarting(true);
@@ -105,33 +98,33 @@ export function HeroCapture() {
   }
 
   return (
-    <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14">
-      {/* ---- Thesis + capture ------------------------------------ */}
+    <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
       <div>
-        <p className="eyebrow">Sourcing · Inspection · Freight</p>
+        <p className="eyebrow !text-teal">Sourcing · Inspection · Freight</p>
 
-        <h1 className="display mt-5 text-[2.25rem] sm:text-[3.25rem] lg:text-[4rem]">
+        <h1 className="display mt-6 text-[2.375rem] text-onabyss sm:text-[3.25rem] lg:text-[4.25rem]">
           Send us the link.
           <br />
-          <span className="text-ink-muted">We&rsquo;ll handle China.</span>
+          <span className="text-onabyss-muted">We&rsquo;ll handle China.</span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-ink-muted">
+        <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-onabyss-muted">
           Paste a product from 1688, Taobao or Alibaba — or just drop a photo or a video of what you
           want. We find the supplier, negotiate, inspect the goods and ship them to your door under
           one itemised quote.
         </p>
 
-        {/* Link field */}
-        <div className="mt-9">
+        {/* The capture card: white and lifted, so the one thing we want
+            touched is the brightest object on a dark screen. */}
+        <div className="mt-9 max-w-xl rounded-[14px] border border-white/10 bg-surface p-5 shadow-lift sm:p-6">
           <label htmlFor={inputId} className="eyebrow">
             Product link
           </label>
 
           <div
             className={cn(
-              "mt-2.5 flex items-center gap-3 rounded-[10px] border bg-surface px-4 shadow-card transition-colors",
-              linkIsMeaningful ? "border-cleared/40" : "border-hairline-strong",
+              "mt-2.5 flex items-center gap-3 rounded-[10px] border bg-paper px-4 transition-colors",
+              linkIsMeaningful ? "border-cleared/50" : "border-hairline-strong",
               "focus-within:border-cargo",
             )}
           >
@@ -151,7 +144,7 @@ export function HeroCapture() {
               value={link}
               onChange={(event) => setLink(event.target.value)}
               placeholder="detail.1688.com/offer/681234567890.html"
-              className="h-14 w-full min-w-0 bg-transparent font-mono text-sm text-ink outline-none placeholder:text-ink-faint/70"
+              className="h-13 w-full min-w-0 bg-transparent py-3.5 font-mono text-sm text-ink outline-none placeholder:text-ink-faint/70"
             />
             {link && (
               <button
@@ -168,16 +161,11 @@ export function HeroCapture() {
           {linkLooksWrong && (
             <p className="mt-2 flex items-center gap-1.5 text-[0.8125rem] text-flag">
               <TriangleAlert className="size-3.5 shrink-0" aria-hidden />
-              That doesn&rsquo;t look like a link. Describe the product in the next step instead, or
-              add a photo below.
+              That doesn&rsquo;t look like a link. Describe it in the next step, or add a photo.
             </p>
           )}
-        </div>
 
-        {/* Drop zone */}
-        <div className="mt-6">
-          <p className="eyebrow">Or show us</p>
-
+          {/* Drop zone */}
           <div
             onDragOver={(event) => {
               event.preventDefault();
@@ -190,32 +178,31 @@ export function HeroCapture() {
               addFiles(event.dataTransfer.files);
             }}
             className={cn(
-              "mt-2.5 rounded-[10px] border border-dashed bg-surface/60 px-5 py-6 transition-colors",
-              dragging ? "border-cargo bg-cargo-wash" : "border-hairline-strong",
+              "mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-dashed px-4 py-3 transition-colors",
+              dragging ? "border-cargo bg-cargo-wash" : "border-hairline-strong bg-paper/60",
             )}
           >
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-1.5" aria-hidden>
-                  <span className="grid size-9 place-items-center rounded-full border border-hairline bg-surface">
-                    <ImagePlus className="size-4 text-ink-muted" />
-                  </span>
-                  <span className="grid size-9 place-items-center rounded-full border border-hairline bg-surface">
-                    <Film className="size-4 text-ink-muted" />
-                  </span>
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-ink">Drop a photo or video</p>
-                  <p className="text-[0.8125rem] text-ink-muted">
-                    JPG, PNG, WebP up to 10 MB · MP4, WebM, MOV up to 100 MB
-                  </p>
-                </div>
-              </div>
-
-              <Button variant="secondary" size="sm" onClick={() => fileInputRef.current?.click()}>
-                Choose files
-              </Button>
+            <div className="flex items-center gap-2.5">
+              <span className="flex -space-x-1.5" aria-hidden>
+                <span className="grid size-7 place-items-center rounded-full border border-hairline bg-surface">
+                  <ImagePlus className="size-3.5 text-ink-muted" />
+                </span>
+                <span className="grid size-7 place-items-center rounded-full border border-hairline bg-surface">
+                  <Film className="size-3.5 text-ink-muted" />
+                </span>
+              </span>
+              <span className="text-[0.8125rem] text-ink-muted">
+                Or drop a photo or video of it
+              </span>
             </div>
+
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="rounded-[6px] border border-hairline-strong bg-surface px-2.5 py-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:border-ink-faint"
+            >
+              Choose files
+            </button>
 
             <input
               ref={fileInputRef}
@@ -228,63 +215,55 @@ export function HeroCapture() {
                 event.target.value = "";
               }}
             />
-
-            {files.length > 0 && (
-              <ul className="mt-5 space-y-1.5 border-t border-hairline pt-4">
-                {files.map((file) => (
-                  <li
-                    key={file.id}
-                    className="flex items-center gap-3 font-mono text-[0.75rem] text-ink-muted"
-                  >
-                    {file.status === "uploading" ? (
-                      <Loader2 className="size-3.5 shrink-0 animate-spin text-ink-faint" aria-hidden />
-                    ) : file.status === "error" ? (
-                      <TriangleAlert className="size-3.5 shrink-0 text-flag" aria-hidden />
-                    ) : (
-                      <span
-                        className="size-1.5 shrink-0 rounded-full bg-cleared"
-                        aria-hidden
-                      />
-                    )}
-
-                    <span className="min-w-0 flex-1 truncate text-ink">{file.name}</span>
-
-                    <span className="shrink-0 tabular-nums text-ink-faint">
-                      {file.status === "error" ? file.error : formatBytes(file.sizeBytes)}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() => removeFile(file.id)}
-                      className="shrink-0 rounded p-0.5 text-ink-faint transition-colors hover:text-flag"
-                      aria-label={`Remove ${file.name}`}
-                    >
-                      <X className="size-3.5" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
-        </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Button size="lg" onClick={start} disabled={!canContinue || starting}>
-            {starting ? (
-              <Loader2 className="size-4 animate-spin" aria-hidden />
-            ) : (
-              <ArrowRight className="size-4" aria-hidden />
-            )}
-            Start this request
-          </Button>
+          {files.length > 0 && (
+            <ul className="mt-3 space-y-1.5">
+              {files.map((file) => (
+                <li
+                  key={file.id}
+                  className="flex items-center gap-2.5 font-mono text-[0.75rem] text-ink-muted"
+                >
+                  {file.status === "uploading" ? (
+                    <Loader2 className="size-3.5 shrink-0 animate-spin text-ink-faint" aria-hidden />
+                  ) : file.status === "error" ? (
+                    <TriangleAlert className="size-3.5 shrink-0 text-flag" aria-hidden />
+                  ) : (
+                    <span className="size-1.5 shrink-0 rounded-full bg-cleared" aria-hidden />
+                  )}
+                  <span className="min-w-0 flex-1 truncate text-ink">{file.name}</span>
+                  <span className="shrink-0 tabular-nums text-ink-faint">
+                    {file.status === "error" ? file.error : formatBytes(file.sizeBytes)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setFiles((c) => c.filter((f) => f.id !== file.id))}
+                    className="shrink-0 rounded p-0.5 text-ink-faint transition-colors hover:text-flag"
+                    aria-label={`Remove ${file.name}`}
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
 
-          <p className="text-[0.8125rem] text-ink-muted">
-            No account needed. You&rsquo;ll get an itemised quote, not a number.
-          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <Magnetic>
+              <Button size="lg" onClick={start} disabled={!canContinue || starting}>
+                {starting ? (
+                  <Loader2 className="size-4 animate-spin" aria-hidden />
+                ) : (
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                )}
+                Start this request
+              </Button>
+            </Magnetic>
+            <p className="text-[0.8125rem] text-ink-muted">No account needed.</p>
+          </div>
         </div>
       </div>
 
-      {/* ---- The manifest ---------------------------------------- */}
       <Manifest
         parsed={parsed}
         photos={uploaded.filter((f) => f.attachment?.kind === "PHOTO").length}

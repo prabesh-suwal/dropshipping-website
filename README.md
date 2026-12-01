@@ -48,6 +48,48 @@ npm run test:e2e
 Playwright reuses a dev server if one is already running, otherwise it starts
 one. Chromium must be installed once with `npx playwright install chromium`.
 
+## The visual layer
+
+The homepage is a hybrid: light, readable pages with dark full-bleed sections
+bracketing them. Cargo orange is the action colour everywhere; teal is used
+*only* for live data — moving shipments, active lanes, the pulsing origin hub.
+Two accents that never compete because they never mean the same thing.
+
+- **`components/motion/`** — `Reveal`, `CountUp`, `Magnetic`, `ScrollProgress`,
+  `SmoothScroll` (Lenis). Every one checks `prefers-reduced-motion` and has a
+  static fallback.
+- **`components/visuals/`** — the animated route artwork. Pure SVG and CSS
+  keyframes, animating only `stroke-dashoffset` and `transform`, so it runs on
+  the compositor and costs nothing while scrolling.
+- **`components/home/`** — the page sections. `Capabilities` pins and scrolls
+  horizontally on desktop and becomes a snap carousel on narrow screens;
+  `Process` drives a sticky photograph from whichever step you are reading.
+
+### Motion rules this codebase follows
+
+- Animate `transform` and `opacity`. Nothing that triggers layout.
+- `prefers-reduced-motion` is honoured everywhere, including **SMIL** —
+  `<animateMotion>` is *not* covered by the global CSS rule, so travelling
+  shipment dots live in `ShipmentDot`, which checks the preference in JS. This
+  is easy to get wrong; check it if you add SVG motion.
+- No content is hidden behind an animation that might not run. Reveals render
+  in place when motion is reduced.
+- Lenis is skipped entirely under reduced motion, and never drives touch —
+  overriding native momentum makes phones feel broken.
+
+### Measured on the production build (localhost, so no network latency)
+
+| Metric | Value | Target |
+|---|---|---|
+| LCP (warm) | 188 ms | ≤ 2.5 s |
+| FCP | 188 ms | — |
+| CLS | 0 | ≤ 0.1 |
+| JS transferred | 236 KB | — |
+| Hero image | 295 KB | — |
+
+These are local numbers, not field data. Measure again with real users on real
+connections before treating them as the truth.
+
 ## How it fits together
 
 - **`src/lib/sourcing/parse-link.ts`** — pure, network-free recognition of a
@@ -65,6 +107,17 @@ one. Chromium must be installed once with `npx playwright install chromium`.
   digit-wise, never multiplied as a float.
 
 ## Notes for whoever picks this up
+
+- **The photography is placeholder.** Eight Unsplash images stand in, used
+  under a licence that permits commercial use; provenance for each is in
+  `public/media/CREDITS.md`. Replace them with HAMROCARGO's own Guangzhou
+  warehouse, inspection bench and team — a real operation photographs better
+  than any stock library, and buyers can tell. Same filenames, nothing else
+  changes.
+- **The trade-lane diagram is a schematic, not a map.** That is deliberate: a
+  geographic world map would imply port-level coverage and live vessel
+  positions we cannot back up. Swap it for a real map once there is lane data
+  worth plotting.
 
 - **References are random, not sequential.** `HC-2026-K4R9TQ`. They are the only
   credential on the public tracking page, so a counter would leak request

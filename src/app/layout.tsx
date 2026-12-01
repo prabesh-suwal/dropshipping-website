@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -36,6 +38,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={`${archivo.variable} ${instrument.variable} ${plexMono.variable}`}>
+        <SmoothScroll />
+        <ScrollProgress />
         {children}
       </body>
     </html>

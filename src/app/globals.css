@@ -24,6 +24,22 @@
   --color-flag: #b4341f;
   --color-flag-wash: #fdeeeb;
 
+  /* ---- Dark cinematic sections ----------------------------------
+     The hybrid: light pages for reading, dark full-bleed sections for
+     the hero, trade lanes and closing CTA. Orange stays the action
+     colour everywhere; teal is reserved strictly for live data —
+     moving shipments, active lanes, pulsing hubs. Two accents that
+     never compete because they never mean the same thing. */
+  --color-abyss: #07111f;
+  --color-abyss-soft: #0c1a2c;
+  --color-deep: #10243a;
+  --color-teal: #19c3b1;
+  --color-teal-dim: #0e7f74;
+  --color-onabyss: #e8eef6;
+  --color-onabyss-muted: #93a4ba;
+  --color-onabyss-faint: #5d718c;
+  --color-hairline-dark: rgba(232, 238, 246, 0.12);
+
   /* ---- Type ------------------------------------------------------ */
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
@@ -112,6 +128,44 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Dark sections opt in explicitly rather than inheriting a theme, so a
+     light component dropped into one is an obvious mistake, not a subtle
+     contrast bug. */
+  .on-dark {
+    background-color: var(--color-abyss);
+    color: var(--color-onabyss);
+  }
+
+  .on-dark .eyebrow {
+    color: var(--color-onabyss-faint);
+  }
+
+  /* The dotted field behind dark sections — depth without a texture file. */
+  .dot-field {
+    background-image: radial-gradient(var(--color-hairline-dark) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+@keyframes route-dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes hub-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
   }
 }
 

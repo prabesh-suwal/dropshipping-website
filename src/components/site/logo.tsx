@@ -9,26 +9,39 @@ import { cn } from "@/lib/cn";
  * rather than a stack, which is exactly the kind of accidental meaning a mark
  * cannot afford.
  */
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({ className, onDark }: { className?: string; onDark?: boolean }) {
+  const body = onDark ? "var(--color-onabyss)" : "var(--color-ink)";
+
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={cn("size-6", className)}>
       <rect x="9" y="4" width="12" height="4.25" rx="1.25" fill="var(--color-cargo)" />
-      <rect x="5" y="9.875" width="16" height="4.25" rx="1.25" fill="var(--color-ink)" />
-      <rect x="3" y="15.75" width="18" height="4.25" rx="1.25" fill="var(--color-ink)" />
+      <rect x="5" y="9.875" width="16" height="4.25" rx="1.25" fill={body} />
+      <rect x="3" y="15.75" width="18" height="4.25" rx="1.25" fill={body} />
     </svg>
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, onDark }: { className?: string; onDark?: boolean }) {
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-2.5 group", className)}
+      className={cn("group inline-flex items-center gap-2.5", className)}
       aria-label="HAMROCARGO home"
     >
-      <LogoMark className="size-[22px] transition-transform duration-200 group-hover:translate-x-0.5" />
-      <span className="font-display text-[0.9375rem] font-extrabold tracking-[-0.01em] text-ink sm:text-[1.0625rem]">
-        HAMRO<span className="font-semibold text-ink-muted">CARGO</span>
+      <LogoMark
+        onDark={onDark}
+        className="size-[22px] transition-transform duration-200 group-hover:translate-x-0.5"
+      />
+      <span
+        className={cn(
+          "font-display text-[0.9375rem] font-extrabold tracking-[-0.01em] transition-colors sm:text-[1.0625rem]",
+          onDark ? "text-onabyss" : "text-ink",
+        )}
+      >
+        HAMRO
+        <span className={cn("font-semibold", onDark ? "text-onabyss-muted" : "text-ink-muted")}>
+          CARGO
+        </span>
       </span>
     </Link>
   );
