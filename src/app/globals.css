@@ -14,18 +14,18 @@
   --color-ink: #123651;
   --color-ink-soft: #2d5068;
   --color-ink-muted: #51697a;
-  --color-ink-faint: #7f95a3;
+  --color-ink-faint: #546c7c;
 
   --color-hairline: #dde6ea;
   --color-hairline-strong: #c7d4db;
 
-  --color-teal: #1b8589;
+  --color-teal: #167378;
   --color-teal-wash: #dff1f2;
 
   --color-cargo: #e8721c;
   --color-cargo-deep: #c45a0c;
 
-  --color-cleared: #0e8a6d;
+  --color-cleared: #0b7a5f;
   --color-cleared-wash: #e4f4ee;
 
   --color-flag: #b4341f;
@@ -86,7 +86,7 @@ html[data-theme="dark"] {
   --color-ink: #e6f0f3;
   --color-ink-soft: #c3d3da;
   --color-ink-muted: #8fa8b5;
-  --color-ink-faint: #6a8394;
+  --color-ink-faint: #869fb0;
 
   --color-hairline: rgba(255, 255, 255, 0.1);
   --color-hairline-strong: rgba(255, 255, 255, 0.18);
@@ -111,6 +111,12 @@ html[data-theme="dark"] {
 
   html {
     -webkit-text-size-adjust: 100%;
+    /* Native scrollbars and form controls follow the theme. */
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
 
   body {

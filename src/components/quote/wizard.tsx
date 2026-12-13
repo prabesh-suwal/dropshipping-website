@@ -235,7 +235,7 @@ export function QuoteWizard() {
                       className={cn(
                         "grid size-7 shrink-0 place-items-center rounded-full border-2 font-mono text-xs transition-colors",
                         state === "done"
-                          ? "border-ink bg-ink text-white"
+                          ? "border-ink bg-ink text-paper"
                           : state === "current"
                             ? "border-ink bg-surface-sunk text-ink"
                             : "border-hairline-strong text-ink-faint",

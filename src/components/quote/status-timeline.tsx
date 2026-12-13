@@ -71,7 +71,7 @@ export function StatusTimeline({ status }: { status: RequestStatus }) {
               )}
             >
               {done ? (
-                <Check className="size-3 text-white" strokeWidth={3} />
+                <Check className="size-3 text-paper" strokeWidth={3} />
               ) : current ? (
                 <span className="size-2 rounded-full bg-ink" />
               ) : null}

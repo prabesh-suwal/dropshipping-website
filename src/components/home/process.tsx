@@ -131,7 +131,7 @@ export function Process() {
                   className={cn(
                     "relative z-10 grid size-12 shrink-0 place-items-center rounded-full border-2 bg-paper transition-colors duration-300",
                     isActive
-                      ? "border-ink bg-ink text-white"
+                      ? "border-ink bg-ink text-paper"
                       : isPast
                         ? "border-ink/30 text-ink"
                         : "border-hairline-strong text-ink-faint",

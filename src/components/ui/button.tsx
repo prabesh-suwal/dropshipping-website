@@ -12,9 +12,10 @@ const BASE =
 const VARIANTS: Record<Variant, string> = {
   // The single place cargo orange is allowed to carry weight.
   primary:
-    "bg-cargo text-white " +
-    "shadow-[0_1px_2px_rgba(200,92,12,.35)] " +
-    "hover:bg-cargo-deep",
+    // Navy label, not white: white on this orange is 3.1:1, navy is 5.5:1.
+    "bg-cargo text-abyss " +
+    "shadow-[0_1px_2px_rgba(196,90,12,.35),0_8px_20px_-10px_rgba(232,114,28,.7)] " +
+    "hover:brightness-110",
   secondary:
     "bg-surface text-ink border border-hairline-strong hover:border-ink-faint hover:bg-surface-sunk",
   ghost: "text-ink-muted hover:text-ink hover:bg-surface-sunk",

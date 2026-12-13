@@ -60,7 +60,7 @@ function Item({ q, a, index }: { q: string; a: string; index: number }) {
             className={cn(
               "mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border transition-all duration-300",
               open
-                ? "rotate-45 border-ink bg-ink text-white"
+                ? "rotate-45 border-ink bg-ink text-paper"
                 : "border-hairline-strong text-ink-muted group-hover:border-ink-faint",
             )}
           >
