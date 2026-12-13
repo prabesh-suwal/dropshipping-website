@@ -25,6 +25,8 @@ test("paste a link, file a request, then track it", async ({ page }) => {
 
   // --- Step 1: products -------------------------------------------
   await expect(page.getByRole("heading", { name: "Products", level: 1 })).toBeVisible();
+  // The name now lives in the product's optional details.
+  await page.getByRole("button", { name: /Add details/ }).click();
   await page.getByLabel("What is it?").fill("Matte black ceramic mug, 350ml");
   await page.getByLabel("Quantity").fill("500");
   await page.getByRole("button", { name: "Continue" }).click();
