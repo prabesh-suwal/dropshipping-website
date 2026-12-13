@@ -5,8 +5,10 @@ import {
   arcPoints,
   focusRotation,
   latLonToVector,
+  vectorToLatLon,
   type JourneyState,
 } from "@/lib/globe";
+import { isLand } from "@/lib/land-mask";
 
 export interface GlobeEngine {
   /** A journey state drives the camera and the highlighted arc; null = hero mode. */
@@ -92,33 +94,35 @@ export function createGlobeEngine(
   );
   world.add(body);
 
-  // A fibonacci lattice of dots reads as a planet without needing map data.
+  // A fibonacci lattice of dots covers the planet evenly; the land mask decides
+  // which dots are continents (bright) and which are ocean (faint).
   {
-    const count = 2600;
-    const positions = new Float32Array(count * 3);
+    const count = 22000;
+    const land: number[] = [];
+    const ocean: number[] = [];
     const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < count; i++) {
       const y = 1 - (i / (count - 1)) * 2;
       const r = Math.sqrt(1 - y * y);
       const theta = golden * i;
-      positions[i * 3] = Math.cos(theta) * r * R * 1.004;
-      positions[i * 3 + 1] = y * R * 1.004;
-      positions[i * 3 + 2] = Math.sin(theta) * r * R * 1.004;
+      const x = Math.cos(theta) * r;
+      const z = Math.sin(theta) * r;
+      const { lat, lon } = vectorToLatLon({ x, y, z });
+      const onLand = isLand(lat, lon);
+      // Ocean needs far fewer dots than land to read as a quiet backdrop.
+      if (!onLand && i % 3 !== 0) continue;
+      (onLand ? land : ocean).push(x * R * 1.004, y * R * 1.004, z * R * 1.004);
     }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    world.add(
-      new THREE.Points(
+    const dots = (positions: number[], color: number, size: number, opacity: number) => {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      return new THREE.Points(
         geo,
-        new THREE.PointsMaterial({
-          color: TEAL,
-          size: 0.024,
-          sizeAttenuation: true,
-          transparent: true,
-          opacity: 0.95,
-        }),
-      ),
-    );
+        new THREE.PointsMaterial({ color, size, sizeAttenuation: true, transparent: true, opacity }),
+      );
+    };
+    world.add(dots(ocean, TEAL, 0.012, 0.3));
+    world.add(dots(land, 0x9ce6e6, 0.021, 1));
   }
 
   // Atmosphere: a slightly larger back-faced sphere with a fresnel rim.
