@@ -13,7 +13,7 @@ export default function QuotePage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8 sm:py-16">
+      <main className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 sm:py-16">
         <WizardLoader />
       </main>
       <SiteFooter />

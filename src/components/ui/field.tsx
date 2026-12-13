@@ -5,7 +5,7 @@ import { TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const CONTROL =
-  "w-full rounded-[7px] border bg-surface px-3.5 text-ink outline-none transition-colors " +
+  "w-full rounded-sm border bg-surface px-3.5 text-ink outline-none transition-colors " +
   "placeholder:text-ink-faint/70 focus:border-cargo";
 
 const OK = "border-hairline-strong";
@@ -29,21 +29,21 @@ export function Field({ label, hint, error, optional, className, children }: Fie
   return (
     <div className={cn("min-w-0", className)}>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[0.8125rem] font-medium text-ink">
+        <label htmlFor={id} className="text-sm font-medium text-ink">
           {label}
         </label>
-        {optional && <span className="text-[0.75rem] text-ink-faint">Optional</span>}
+        {optional && <span className="text-xs text-ink-faint">Optional</span>}
       </div>
 
       <div className="mt-1.5">{children({ id, invalid: Boolean(error), describedBy })}</div>
 
       {error ? (
-        <p id={errorId} className="mt-1.5 flex items-start gap-1.5 text-[0.8125rem] text-flag">
+        <p id={errorId} className="mt-1.5 flex items-start gap-1.5 text-sm text-flag">
           <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           {error}
         </p>
       ) : hint ? (
-        <p id={hintId} className="mt-1.5 text-[0.8125rem] text-ink-muted">
+        <p id={hintId} className="mt-1.5 text-sm text-ink-muted">
           {hint}
         </p>
       ) : null}
@@ -60,7 +60,7 @@ export function TextInput({
   return (
     <input
       aria-invalid={invalid || undefined}
-      className={cn(CONTROL, "h-11", invalid ? BAD : OK, mono && "font-mono text-sm", className)}
+      className={cn(CONTROL, "h-11", invalid ? BAD : OK, mono && "font-mono text-base sm:text-sm", className)}
       {...props}
     />
   );
@@ -74,7 +74,7 @@ export function TextArea({
   return (
     <textarea
       aria-invalid={invalid || undefined}
-      className={cn(CONTROL, "min-h-24 resize-y py-2.5 text-[0.9375rem] leading-relaxed", invalid ? BAD : OK, className)}
+      className={cn(CONTROL, "min-h-24 resize-y py-2.5 text-base leading-relaxed", invalid ? BAD : OK, className)}
       {...props}
     />
   );
@@ -88,7 +88,7 @@ export function Select({
   return (
     <select
       aria-invalid={invalid || undefined}
-      className={cn(CONTROL, "h-11 appearance-none pr-9 text-[0.9375rem]", invalid ? BAD : OK, className)}
+      className={cn(CONTROL, "h-11 appearance-none pr-9 text-base", invalid ? BAD : OK, className)}
       style={{
         backgroundImage:
           "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235a6b85' stroke-width='1.6'%3E%3Cpath d='M4 6.5 8 10.5l4-4'/%3E%3C/svg%3E\")",

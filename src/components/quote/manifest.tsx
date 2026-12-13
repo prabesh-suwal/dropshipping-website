@@ -30,12 +30,12 @@ function Row({
 }) {
   return (
     <div className={cn("flex items-baseline gap-4 py-[7px]", className)}>
-      <span className="w-[5.5rem] shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-faint">
+      <span className="w-[5.5rem] shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint">
         {label}
       </span>
       <span
         className={cn(
-          "min-w-0 flex-1 font-mono text-[0.75rem] tabular-nums",
+          "min-w-0 flex-1 font-mono text-xs tabular-nums",
           muted ? "text-ink-faint" : "text-ink",
         )}
       >
@@ -61,23 +61,23 @@ export function Manifest({ parsed, photos, videos, uploading }: ManifestProps) {
   return (
     <aside
       aria-label="Request manifest"
-      className="overflow-hidden rounded-[12px] border border-hairline bg-surface shadow-lift lg:sticky lg:top-24"
+      className="overflow-hidden rounded-lg bg-surface shadow-lift lg:sticky lg:top-24"
     >
       {/* Document header */}
       <header className="flex items-center justify-between border-b border-hairline bg-surface-sunk px-5 py-3.5">
-        <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink-soft">
+        <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-soft">
           Sourcing manifest
         </span>
         <span
           className={cn(
-            "flex items-center gap-1.5 rounded-full px-2 py-[3px] font-mono text-[0.5625rem] uppercase tracking-[0.14em] transition-colors",
-            started ? "bg-cargo-wash text-cargo-deep" : "bg-surface text-ink-faint",
+            "flex items-center gap-1.5 rounded-full px-2 py-[3px] font-mono text-xs uppercase tracking-[0.14em] transition-colors",
+            started ? "bg-surface-sunk text-ink-soft" : "bg-surface text-ink-faint",
           )}
         >
           <span
             className={cn(
               "size-1.5 rounded-full",
-              started ? "bg-cargo" : "bg-ink-faint/50",
+              started ? "bg-ink" : "bg-ink-faint/50",
             )}
             aria-hidden
           />
@@ -99,13 +99,13 @@ export function Manifest({ parsed, photos, videos, uploading }: ManifestProps) {
       {/* Line item 01 */}
       <div className="border-t border-hairline px-5 py-3">
         <div className="flex items-center justify-between pb-1">
-          <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink-soft">
+          <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-soft">
             Line 01
           </span>
           {recognised && (
             <span
               key={parsed?.marketplace}
-              className="animate-stamp flex items-center gap-1 rounded-full bg-cleared-wash px-2 py-[3px] font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-cleared"
+              className="animate-stamp flex items-center gap-1 rounded-full bg-cleared-wash px-2 py-[3px] font-mono text-xs uppercase tracking-[0.14em] text-cleared"
             >
               <Check className="size-2.5" aria-hidden />
               Source recognised
@@ -152,10 +152,10 @@ export function Manifest({ parsed, photos, videos, uploading }: ManifestProps) {
 
       {/* What happens next — the promise, stated plainly. */}
       <footer className="border-t border-hairline bg-surface-sunk px-5 py-4">
-        <p className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-faint">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-faint">
           What happens next
         </p>
-        <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-muted">
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           We source this from verified suppliers and send back a quote broken down line by line —
           goods, domestic freight, inspection, shipping and our fee, separately.
         </p>

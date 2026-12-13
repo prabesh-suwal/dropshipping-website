@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { MEDIA } from "@/lib/media";
@@ -18,30 +19,30 @@ export function ClosingCta() {
           that protects the centred type, not a blanket over the picture. */}
       <div className="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/75 to-abyss/60" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,17,31,0.88)_0%,transparent_72%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_115%,rgba(237,242,249,0.08),transparent_60%)]" />
 
-      <div className="relative mx-auto max-w-[1180px] px-5 py-28 text-center sm:px-8 lg:py-36">
+      <div className="relative mx-auto max-w-[1320px] px-4 py-28 text-center sm:px-6 lg:py-36">
         <Reveal>
-          <p className="eyebrow !text-teal">Start here</p>
-          <h2 className="display mx-auto mt-5 max-w-3xl text-[2.25rem] text-onabyss sm:text-[3rem]">
+          <h2 className="display mx-auto max-w-3xl text-4xl text-onabyss sm:text-5xl">
             You already know what you want. Send it over.
           </h2>
-          <p className="mx-auto mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-onabyss-muted">
+          <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-onabyss-muted">
             A link, a photo, or a sentence describing it. No account, no commitment, and no charge
             for the quote.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-10 flex flex-col items-center gap-2">
             <ButtonLink href="/quote" size="lg">
               Request a quote
             </ButtonLink>
-            <ButtonLink
+            {/* A way out for the undecided, but not a second button to weigh
+                against the first. */}
+            <Link
               href="/how-it-works"
-              size="lg"
-              variant="secondary"
-              className="border-white/25 bg-white/5 text-onabyss hover:border-white/40 hover:bg-white/10"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-onabyss-muted underline-offset-4 transition-colors hover:text-onabyss hover:underline"
             >
-              See how it works
-            </ButtonLink>
+              Not sure yet? See how it works
+            </Link>
           </div>
         </Reveal>
       </div>

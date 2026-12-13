@@ -25,8 +25,8 @@ export function Logo({ className, onDark }: { className?: string; onDark?: boole
   return (
     <Link
       href="/"
-      className={cn("group inline-flex items-center gap-2.5", className)}
-      aria-label="HAMROCARGO home"
+      className={cn("group inline-flex min-h-11 items-center gap-2.5", className)}
+      aria-label="Droppershub home"
     >
       <LogoMark
         onDark={onDark}
@@ -34,13 +34,13 @@ export function Logo({ className, onDark }: { className?: string; onDark?: boole
       />
       <span
         className={cn(
-          "font-display text-[0.9375rem] font-extrabold tracking-[-0.01em] transition-colors sm:text-[1.0625rem]",
+          "font-display text-base font-extrabold tracking-[-0.01em] transition-colors sm:text-base",
           onDark ? "text-onabyss" : "text-ink",
         )}
       >
-        HAMRO
+        Droppers
         <span className={cn("font-semibold", onDark ? "text-onabyss-muted" : "text-ink-muted")}>
-          CARGO
+          hub
         </span>
       </span>
     </Link>

@@ -28,13 +28,13 @@ const COLUMNS = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-hairline bg-surface">
-      <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8">
+      <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6">
         <div className="flex flex-col gap-12 md:flex-row md:justify-between">
           <div className="max-w-xs">
             <div className="flex items-center gap-2.5">
               <LogoMark className="size-5" />
-              <span className="font-display text-[0.9375rem] font-extrabold tracking-[-0.01em]">
-                HAMRO<span className="font-semibold text-ink-muted">CARGO</span>
+              <span className="font-display text-base font-extrabold tracking-[-0.01em]">
+                Droppers<span className="font-semibold text-ink-muted">hub</span>
               </span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-ink-muted">
@@ -47,12 +47,12 @@ export function SiteFooter() {
             {COLUMNS.map((column) => (
               <div key={column.heading}>
                 <h2 className="eyebrow">{column.heading}</h2>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-2">
                   {column.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-ink-muted transition-colors hover:text-ink"
+                        className="inline-flex min-h-11 items-center text-sm text-ink-muted transition-colors hover:text-ink"
                       >
                         {link.label}
                       </Link>
@@ -65,8 +65,8 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-faint">
-            © HAMROCARGO · Guangzhou — worldwide
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-faint">
+            © Droppershub · Guangzhou — worldwide
           </p>
           <p className="max-w-lg text-xs leading-relaxed text-ink-faint">
             Freight charges, duties and transit times depend on destination, weight, dimensions and

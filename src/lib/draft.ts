@@ -11,7 +11,7 @@ import type { ShippingPreference } from "@/lib/validation/request";
  * holds metadata — it stays small and survives serialisation.
  */
 
-const STORAGE_KEY = "hamrocargo.draft.v1";
+const STORAGE_KEY = "droppershub.draft.v1";
 const MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 
 export interface DraftAttachment {

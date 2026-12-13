@@ -22,13 +22,17 @@ export function Hero() {
           image rather than something we add. It runs at full opacity and the
           scrim only does what it must: solid behind the headline on the left,
           gone by the right edge so the lit cranes stay legible. Dimming it
-          further turned a container terminal into grey fog. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-abyss via-abyss/80 to-abyss/10" />
+          further turned a container terminal into grey fog. On narrow screens
+          that left-to-right scrim would cover nearly the whole photo, so
+          mobile darkens the top instead and lets the image show below. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-abyss/90 via-abyss/35 to-abyss/10 lg:hidden" />
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-abyss via-abyss/80 to-abyss/10 lg:block" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_18%,rgba(237,242,249,0.10),transparent_55%)]" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-abyss to-transparent" />
 
       <RouteField className="pointer-events-none absolute inset-0 size-full opacity-80" />
 
-      <div className="relative mx-auto max-w-[1180px] px-5 py-20 sm:px-8 lg:py-28">
+      <div className="relative mx-auto max-w-[1320px] px-4 py-20 sm:px-6 lg:py-28">
         <HeroCapture />
       </div>
     </section>

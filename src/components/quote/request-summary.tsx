@@ -22,12 +22,12 @@ function Row({
 }) {
   return (
     <div className="flex items-baseline gap-3 py-[7px]">
-      <span className="w-[4.75rem] shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-faint">
+      <span className="w-[4.75rem] shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint">
         {label}
       </span>
       <span
         className={cn(
-          "min-w-0 flex-1 font-mono text-[0.75rem] tabular-nums",
+          "min-w-0 flex-1 font-mono text-xs tabular-nums",
           muted ? "text-ink-faint" : "text-ink",
         )}
       >
@@ -71,14 +71,14 @@ export function RequestSummary({ draft }: { draft: Draft }) {
   return (
     <aside
       aria-label="Request summary"
-      className="overflow-hidden rounded-[12px] border border-hairline bg-surface shadow-card lg:sticky lg:top-24"
+      className="overflow-hidden rounded-lg bg-surface shadow-card lg:sticky lg:top-24"
     >
       <header className="flex items-center justify-between border-b border-hairline bg-surface-sunk px-4 py-3">
-        <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink-soft">
+        <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-soft">
           Your request
         </span>
-        <span className="flex items-center gap-1.5 rounded-full bg-cargo-wash px-2 py-[3px] font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-cargo-deep">
-          <span className="size-1.5 rounded-full bg-cargo" aria-hidden />
+        <span className="flex items-center gap-1.5 rounded-full bg-surface-sunk px-2 py-[3px] font-mono text-xs uppercase tracking-[0.14em] text-ink-soft">
+          <span className="size-1.5 rounded-full bg-ink" aria-hidden />
           Draft
         </span>
       </header>
@@ -86,14 +86,14 @@ export function RequestSummary({ draft }: { draft: Draft }) {
       <ol className="border-b border-hairline px-4 py-2">
         {draft.items.map((item, index) => (
           <li key={item.key} className="flex items-baseline gap-3 py-[7px]">
-            <span className="w-[4.75rem] shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-faint">
-              Line {String(index + 1).padStart(2, "0")}
+            <span className="w-[5.5rem] shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint">
+              Product {index + 1}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-mono text-[0.75rem] text-ink">
+              <span className="block truncate font-mono text-xs text-ink">
                 {describeItem(item)}
               </span>
-              <span className="font-mono text-[0.6875rem] tabular-nums text-ink-faint">
+              <span className="font-mono text-xs tabular-nums text-ink-faint">
                 ×{Number(item.quantity) || 0}
               </span>
             </span>
@@ -118,7 +118,7 @@ export function RequestSummary({ draft }: { draft: Draft }) {
       </div>
 
       <footer className="border-t border-hairline bg-surface-sunk px-4 py-3.5">
-        <p className="text-[0.75rem] leading-relaxed text-ink-muted">
+        <p className="text-xs leading-relaxed text-ink-muted">
           Saved as you type. You can close this and come back.
         </p>
       </footer>

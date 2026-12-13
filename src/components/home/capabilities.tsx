@@ -1,27 +1,27 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import {
   BadgeCheck,
   Boxes,
+  ChevronLeft,
+  ChevronRight,
   Handshake,
   PlaneTakeoff,
   Search,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { MEDIA, type Media } from "@/lib/media";
 
 /**
- * Capabilities as a pinned horizontal track: the section holds still while the
- * cards travel sideways under the scroll.
- *
- * Only the desktop track is pinned. Narrow screens get a snap-scrolling swipe
- * carousel instead — hijacking vertical scroll on a phone fights the one
- * gesture people rely on. The two are swapped with `hidden`/`lg:block` so the
- * unused one contributes no height.
+ * Capabilities as a horizontally scrollable card row. The section no longer
+ * pins to vertical scroll — instead the cards scroll natively with touch,
+ * trackpad, or a mouse wheel hovering over the row, and arrow buttons on
+ * either side page through one card at a time.
  */
 
 interface Capability {
@@ -74,29 +74,32 @@ function Card({ capability, index }: { capability: Capability; index: number }) 
   const Icon = capability.icon;
 
   return (
-    <article className="group relative flex h-full w-[82vw] shrink-0 flex-col overflow-hidden rounded-[14px] border border-hairline bg-surface shadow-card sm:w-[62vw] lg:w-[26rem]">
+    <article
+      data-capability-card
+      className="group relative flex h-full w-full shrink-0 snap-start flex-col overflow-hidden rounded-lg bg-surface shadow-card lg:w-[26rem]"
+    >
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={capability.image.src}
           alt={capability.image.alt}
           fill
-          sizes="(min-width: 1024px) 26rem, (min-width: 640px) 62vw, 82vw"
+          sizes="(min-width: 1024px) 26rem, 100vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-abyss/55 to-transparent" />
-        <span className="absolute left-4 top-4 rounded-full bg-abyss/70 px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.16em] text-teal backdrop-blur-sm">
+        <span className="absolute left-4 top-4 rounded-full bg-abyss/70 px-2.5 py-1 font-mono text-xs tracking-[0.16em] text-onabyss backdrop-blur-sm">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <span className="grid size-11 place-items-center rounded-[10px] bg-cargo-wash text-cargo-deep">
+        <span className="grid size-11 place-items-center rounded-md bg-surface-sunk text-ink-soft">
           <Icon className="size-5" aria-hidden />
         </span>
-        <h3 className="mt-4 font-display text-[1.25rem] font-bold tracking-[-0.015em] text-ink">
+        <h3 className="mt-4 font-display text-xl font-bold tracking-[-0.015em] text-ink">
           {capability.title}
         </h3>
-        <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-muted">{capability.body}</p>
+        <p className="mt-2.5 text-base leading-relaxed text-ink-muted">{capability.body}</p>
       </div>
     </article>
   );
@@ -106,11 +109,11 @@ function Heading() {
   return (
     <div className="max-w-2xl">
       <p className="eyebrow">What we actually do</p>
-      <h2 className="display mt-4 text-[2rem] sm:text-[2.75rem]">
+      <h2 className="display mt-4 text-3xl sm:text-4xl">
         Five jobs, five companies.
         <br className="hidden sm:block" /> Or one of us.
       </h2>
-      <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink-muted">
+      <p className="mt-5 text-base leading-relaxed text-ink-muted">
         Importing from China normally means finding suppliers, judging which are real, negotiating
         in another language, arranging inspection and booking freight. We do all of it and quote it
         as one price you can take apart.
@@ -119,59 +122,159 @@ function Heading() {
   );
 }
 
+function ArrowButton({
+  direction,
+  onClick,
+  disabled,
+}: {
+  direction: "left" | "right";
+  onClick: () => void;
+  disabled: boolean;
+}) {
+  const Icon = direction === "left" ? ChevronLeft : ChevronRight;
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={direction === "left" ? "Previous capability" : "Next capability"}
+      className={cn(
+        "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-hairline-strong bg-surface/90 text-ink shadow-lift backdrop-blur-sm transition hover:bg-surface hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 sm:size-12",
+        direction === "left" ? "left-3 lg:left-6" : "right-3 lg:right-6",
+      )}
+    >
+      <Icon className="size-5" aria-hidden />
+    </button>
+  );
+}
+
 export function Capabilities() {
-  const track = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: track,
-    offset: ["start start", "end end"],
-  });
+  const updateArrows = useCallback(() => {
+    const node = scroller.current;
+    if (!node) return;
 
-  // Travel far enough to bring the last card fully into frame, no further —
-  // overshooting leaves an empty screen at the end of the pin.
-  const x = useTransform(scrollYProgress, [0, 1], ["0rem", "-112rem"]);
+    const maxScroll = node.scrollWidth - node.clientWidth;
+    setCanScrollLeft(node.scrollLeft > 1);
+    setCanScrollRight(node.scrollLeft < maxScroll - 1);
+  }, []);
+
+  useEffect(() => {
+    const node = scroller.current;
+    if (!node) return;
+
+    updateArrows();
+
+    const onScroll = () => updateArrows();
+    const onResize = () => updateArrows();
+
+    node.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      node.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [updateArrows]);
+
+  useEffect(() => {
+    const node = scroller.current;
+    if (!node) return;
+
+    // A vertical wheel over the row becomes horizontal movement. When the row
+    // has no room left in that direction, the event is left alone so the page
+    // can keep scrolling instead of trapping the user.
+    const onWheel = (event: WheelEvent) => {
+      if (node.scrollWidth <= node.clientWidth + 1) return;
+
+      const dominant =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (dominant === 0) return;
+
+      const atLeft = node.scrollLeft <= 0;
+      const atRight = node.scrollLeft >= node.scrollWidth - node.clientWidth - 1;
+
+      if ((dominant < 0 && atLeft) || (dominant > 0 && atRight)) return;
+
+      event.preventDefault();
+      node.scrollLeft += dominant;
+    };
+
+    node.addEventListener("wheel", onWheel, { passive: false });
+    return () => node.removeEventListener("wheel", onWheel);
+  }, []);
+
+  const scrollByCard = useCallback(
+    (direction: 1 | -1) => {
+      const node = scroller.current;
+      if (!node) return;
+
+      const card = node.querySelector<HTMLElement>("[data-capability-card]");
+      const gap = Number.parseFloat(getComputedStyle(node).columnGap || "0");
+      const amount = (card?.offsetWidth ?? Math.round(node.clientWidth * 0.8)) + gap;
+
+      node.scrollBy({ left: direction * amount, behavior: reduced ? "auto" : "smooth" });
+    },
+    [reduced],
+  );
 
   return (
     <section
       id="capabilities"
-      className="border-t border-hairline bg-paper"
+      className="border-t border-hairline bg-gradient-to-b from-paper via-surface-sunk/70 to-paper"
       aria-labelledby="capabilities-heading"
     >
       <h2 id="capabilities-heading" className="sr-only">
         Our capabilities
       </h2>
 
-      {/* ---- Desktop: pinned horizontal track ------------------- */}
-      <div ref={track} className="relative hidden h-[420vh] lg:block">
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-          <div className="mx-auto w-full max-w-[1180px] px-8">
-            <Heading />
-          </div>
-
-          <motion.div
-            style={reduced ? undefined : { x }}
-            className="mt-12 flex gap-6 pl-[max(2rem,calc((100vw-1180px)/2+2rem))]"
-          >
-            {CAPABILITIES.map((capability, index) => (
-              <Card key={capability.title} capability={capability} index={index} />
-            ))}
-          </motion.div>
-        </div>
-      </div>
-
-      {/* ---- Narrow: swipe carousel ----------------------------- */}
-      <div className="lg:hidden">
-        <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="pt-20 lg:pt-28">
           <Heading />
         </div>
-        <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-20 sm:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+
+        <div className="relative mt-12 lg:mt-16">
+        <div
+          ref={scroller}
+          tabIndex={0}
+          aria-label="Capabilities carousel"
+          className="flex snap-x snap-mandatory gap-5 overflow-x-auto py-4 lg:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {CAPABILITIES.map((capability, index) => (
-            <div key={capability.title} className="snap-start">
-              <Card capability={capability} index={index} />
-            </div>
+            <Card key={capability.title} capability={capability} index={index} />
           ))}
           <div className="w-1 shrink-0" aria-hidden />
+        </div>
+
+        <div
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-y-0 left-0 z-[5] w-10 bg-gradient-to-r from-paper to-transparent transition-opacity duration-300 sm:w-16 lg:w-24",
+            canScrollLeft ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <div
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-y-0 right-0 z-[5] w-10 bg-gradient-to-l from-paper to-transparent transition-opacity duration-300 sm:w-16 lg:w-24",
+            canScrollRight ? "opacity-100" : "opacity-0",
+          )}
+        />
+
+        <ArrowButton
+          direction="left"
+          onClick={() => scrollByCard(-1)}
+          disabled={!canScrollLeft}
+        />
+        <ArrowButton
+          direction="right"
+          onClick={() => scrollByCard(1)}
+          disabled={!canScrollRight}
+        />
         </div>
       </div>
     </section>

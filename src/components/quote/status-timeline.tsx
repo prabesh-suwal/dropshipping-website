@@ -66,34 +66,34 @@ export function StatusTimeline({ status }: { status: RequestStatus }) {
                 done
                   ? "border-cleared bg-cleared"
                   : current
-                    ? "border-cargo"
+                    ? "border-ink"
                     : "border-hairline-strong",
               )}
             >
               {done ? (
                 <Check className="size-3 text-white" strokeWidth={3} />
               ) : current ? (
-                <span className="size-2 rounded-full bg-cargo" />
+                <span className="size-2 rounded-full bg-ink" />
               ) : null}
             </span>
 
             <div className="min-w-0 pt-0.5">
               <p
                 className={cn(
-                  "text-[0.9375rem] font-medium",
+                  "text-base font-medium",
                   done || current ? "text-ink" : "text-ink-faint",
                 )}
               >
                 {stage.label}
                 {current && (
-                  <span className="ml-2 rounded-full bg-cargo-wash px-2 py-[2px] font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-cargo-deep">
+                  <span className="ml-2 rounded-full bg-surface-sunk px-2 py-[2px] font-mono text-xs uppercase tracking-[0.14em] text-ink-soft">
                     In progress
                   </span>
                 )}
               </p>
               <p
                 className={cn(
-                  "mt-0.5 text-[0.8125rem]",
+                  "mt-0.5 text-sm",
                   done || current ? "text-ink-muted" : "text-ink-faint",
                 )}
               >

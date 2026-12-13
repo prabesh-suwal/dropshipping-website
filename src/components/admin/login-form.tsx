@@ -30,7 +30,7 @@ export function LoginForm() {
         {pending ? "Checking" : "Sign in"}
       </Button>
 
-      <p className="flex items-start gap-2 text-[0.8125rem] leading-relaxed text-ink-faint">
+      <p className="flex items-start gap-2 text-sm leading-relaxed text-ink-faint">
         <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
         Staff only. This console shows customer contact details and uploaded media.
       </p>

@@ -27,8 +27,8 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "HAMROCARGO — Source anything from China, delivered worldwide",
-    template: "%s · HAMROCARGO",
+    default: "Droppershub — Source anything from China, delivered worldwide",
+    template: "%s · Droppershub",
   },
   description:
     "Paste a product link, photo or video. We find the supplier, negotiate, inspect the goods and ship them to your door with one itemised quote.",

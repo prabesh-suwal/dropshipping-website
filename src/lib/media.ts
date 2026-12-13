@@ -2,7 +2,7 @@
  * Every photograph on the site, named once.
  *
  * Alt text lives here with the file so a caption cannot drift from the image
- * it describes, and so swapping in HAMROCARGO's own photography later means
+ * it describes, and so swapping in Droppershub's own photography later means
  * editing one file. Provenance for each is in public/media/CREDITS.md.
  */
 export interface Media {

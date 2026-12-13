@@ -1,61 +1,77 @@
 @import "tailwindcss";
 
 @theme {
-  /* ---- Palette: "The Manifest" ----------------------------------- */
-  --color-paper: #f6f7f9;
-  --color-surface: #ffffff;
-  --color-surface-sunk: #f0f2f6;
+  /* ---- Palette: "The Manifest" -----------------------------------
+     Warm ivory surfaces and navy ink, with ONE accent: cargo orange, which
+     marks the primary action, the logo mark and keyboard focus — nothing
+     else. Selection, progress and "current" states are ink. Green and red
+     are not accents; they are status colours (cleared / risk) and carry
+     meaning only. */
+  --color-paper: #f8f4eb;
+  --color-surface: #fffdf8;
+  --color-surface-sunk: #f1ebe0;
 
-  --color-ink: #17263d;
-  --color-ink-soft: #35486a;
-  --color-ink-muted: #5a6b85;
-  --color-ink-faint: #8a98ad;
+  --color-ink: #1b2a44;
+  --color-ink-soft: #3b4e6e;
+  --color-ink-muted: #5f708c;
+  --color-ink-faint: #8d9aae;
 
-  --color-hairline: #dde3ec;
-  --color-hairline-strong: #c6d0de;
+  --color-hairline: #e8e0d2;
+  --color-hairline-strong: #d7cbb8;
 
-  --color-cargo: #ed741b;
-  --color-cargo-deep: #c85c0c;
-  --color-cargo-wash: #fef3e8;
+  --color-cargo: #e8721c;
+  --color-cargo-deep: #c45a0c;
 
-  --color-cleared: #0f7b5f;
-  --color-cleared-wash: #e7f4ef;
+
+  --color-cleared: #0e8a6d;
+  --color-cleared-wash: #e4f4ee;
 
   --color-flag: #b4341f;
   --color-flag-wash: #fdeeeb;
 
-  /* ---- Dark cinematic sections ----------------------------------
-     The hybrid: light pages for reading, dark full-bleed sections for
-     the hero, trade lanes and closing CTA. Orange stays the action
-     colour everywhere; teal is reserved strictly for live data —
-     moving shipments, active lanes, pulsing hubs. Two accents that
-     never compete because they never mean the same thing. */
-  --color-abyss: #07111f;
-  --color-abyss-soft: #0c1a2c;
-  --color-deep: #10243a;
-  --color-teal: #19c3b1;
-  --color-teal-dim: #0e7f74;
-  --color-onabyss: #e8eef6;
-  --color-onabyss-muted: #93a4ba;
-  --color-onabyss-faint: #5d718c;
-  --color-hairline-dark: rgba(232, 238, 246, 0.12);
+  /* ---- Dark cinematic sections ---------------------------------- */
+  --color-abyss: #0a1424;
+  --color-abyss-soft: #0f1f37;
+  --color-deep: #152b46;
+  --color-onabyss: #edf2f9;
+  --color-onabyss-muted: #98a8bf;
+  --color-onabyss-faint: #617894;
+  --color-hairline-dark: rgba(237, 242, 249, 0.14);
 
   /* ---- Type ------------------------------------------------------ */
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  --text-eyebrow: 0.6875rem;
-  --text-eyebrow--line-height: 1;
-  --text-eyebrow--letter-spacing: 0.16em;
+  /* One type scale for the whole app. Clearing the namespace drops
+     Tailwind's defaults, so there is no size to reach for that isn't here,
+     and none of them carry a line-height — that stays with the element
+     (.display sets its own; body copy inherits). Sizes below 12px are not
+     allowed: that is the floor for anything a person has to read. */
+  --text-*: initial;
+  --text-xs: 0.75rem; /* 12 — labels, captions, mono meta */
+  --text-sm: 0.875rem; /* 14 — secondary copy, controls */
+  --text-base: 1rem; /* 16 — body */
+  --text-lg: 1.125rem; /* 18 — lead-ins, FAQ questions */
+  --text-xl: 1.25rem; /* 20 — card titles */
+  --text-2xl: 1.5rem; /* 24 — reference numbers, small headings */
+  --text-3xl: 2rem; /* 32 — section headings (mobile), page titles */
+  --text-4xl: 2.5rem; /* 40 — section headings (desktop), big figures */
+  --text-5xl: 3rem; /* 48 — hero / closing (tablet) */
+  --text-6xl: 4rem; /* 64 — hero (desktop) */
 
   /* ---- Depth: hairline-first, never heavy ------------------------ */
-  --shadow-card: 0 1px 2px rgba(23, 38, 61, 0.04), 0 8px 24px -12px rgba(23, 38, 61, 0.14);
+  --shadow-card: 0 1px 2px rgba(23, 38, 61, 0.05), 0 12px 32px -16px rgba(23, 38, 61, 0.2);
   --shadow-lift: 0 2px 4px rgba(23, 38, 61, 0.05), 0 20px 48px -20px rgba(23, 38, 61, 0.22);
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* Three corner radii, no others (rounded-full is for pills and dots).
+     sm: buttons, chips, small controls, inline alerts.
+     md: inputs, cards, panels.
+     lg: the large lifted surfaces — hero capture card, big containers. */
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 }
 
 @layer base {
@@ -98,10 +114,10 @@
   /* Eyebrow labels — the document register that runs through the page. */
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: var(--text-eyebrow);
+    font-size: var(--text-xs);
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--color-ink-faint);
+    color: var(--color-ink-muted);
     font-weight: 500;
   }
 
@@ -141,7 +157,7 @@
   }
 
   .on-dark .eyebrow {
-    color: var(--color-onabyss-faint);
+    color: var(--color-onabyss-muted);
   }
 
   /* The dotted field behind dark sections — depth without a texture file. */

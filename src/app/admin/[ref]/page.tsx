@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ExternalLink, Film, Plus, Trash2 } from "lucide-react";
 import { AdminShell, StatusBadge } from "@/components/admin/shell";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Select, TextInput } from "@/components/ui/field";
 import { isSignedIn } from "@/lib/admin-auth";
 import { countryName } from "@/lib/countries";
@@ -19,10 +19,6 @@ import {
   sendQuotation,
   setRequestStatus,
 } from "../actions";
-
-// Reads cookies and the database per request, so there is nothing to
-// prerender. Opt out of the cacheComponents prerender pass explicitly.
-export const instant = false;
 
 export const metadata: Metadata = {
   title: "Request",
@@ -45,10 +41,10 @@ const STATUSES = ["SUBMITTED", "IN_REVIEW", "QUOTED", "APPROVED", "CANCELLED"] a
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-baseline gap-4 border-b border-hairline/70 py-2.5 last:border-0">
-      <span className="w-[6rem] shrink-0 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-faint">
+      <span className="w-[6rem] shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint">
         {label}
       </span>
-      <span className="min-w-0 flex-1 text-[0.875rem] text-ink">{value}</span>
+      <span className="min-w-0 flex-1 text-sm text-ink">{value}</span>
     </div>
   );
 }
@@ -83,11 +79,37 @@ export default async function AdminRequestPage({
   const quotation = request.quotations[0] ?? null;
   const total = quotation?.lines.reduce((sum, line) => sum + line.amountCents, 0) ?? 0;
 
+  type Next = { kind: "start" | "send" | "approve" | "none"; text: string };
+  const next: Next =
+    request.status === "CANCELLED"
+      ? { kind: "none", text: "This request was cancelled. Nothing more to do." }
+      : request.status === "APPROVED"
+        ? { kind: "none", text: "The customer approved the quote. Nothing more to do here yet." }
+        : !quotation
+          ? {
+              kind: "start",
+              text: "Read the request, then start a quotation to price it line by line.",
+            }
+          : quotation.status === "DRAFT"
+            ? quotation.lines.length === 0
+              ? {
+                  kind: "none",
+                  text: "Add the first cost line in the quotation below. You can send it once it has lines.",
+                }
+              : {
+                  kind: "send",
+                  text: "The quotation has lines. Sending marks the request as quoted and starts a 14-day validity.",
+                }
+            : {
+                kind: "approve",
+                text: "The quote is with the customer. Mark it approved once they accept.",
+              };
+
   return (
     <AdminShell>
       <Link
         href="/admin"
-        className="inline-flex items-center gap-1.5 text-[0.8125rem] text-ink-muted transition-colors hover:text-ink"
+        className="inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
       >
         <ArrowLeft className="size-3.5" aria-hidden />
         All requests
@@ -95,29 +117,75 @@ export default async function AdminRequestPage({
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <h1 className="font-mono text-[1.5rem] font-medium tracking-[0.06em] text-ink">
+          <h1 className="font-mono text-2xl font-medium tracking-[0.06em] text-ink">
             {request.ref}
           </h1>
           <StatusBadge status={request.status} />
         </div>
 
-        <form action={setRequestStatus} className="flex items-center gap-2">
-          <input type="hidden" name="requestId" value={request.id} />
-          <label htmlFor="status" className="sr-only">
-            Status
-          </label>
-          <Select id="status" name="status" defaultValue={request.status} className="h-9 text-sm">
-            {STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {status.replace("_", " ")}
-              </option>
-            ))}
-          </Select>
-          <Button type="submit" variant="secondary" size="sm">
-            Update
-          </Button>
-        </form>
       </div>
+
+      {/* One next step, decided by where the request is. The status dropdown
+          is still here for corrections, but it no longer sits beside the
+          real action as an equal. */}
+      <section
+        aria-labelledby="next-step-heading"
+        className="mt-6 rounded-md border border-hairline bg-surface p-4 shadow-card sm:p-5"
+      >
+        <h2 id="next-step-heading" className="eyebrow">
+          Next step
+        </h2>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <p className="min-w-0 flex-1 text-sm text-ink">{next.text}</p>
+
+          {next.kind === "start" && (
+            <form action={createQuotation}>
+              <input type="hidden" name="requestId" value={request.id} />
+              <SubmitButton pendingLabel="Starting">
+                <Plus className="size-4" aria-hidden />
+                Start a quotation
+              </SubmitButton>
+            </form>
+          )}
+
+          {next.kind === "send" && quotation && (
+            <form action={sendQuotation}>
+              <input type="hidden" name="quotationId" value={quotation.id} />
+              <SubmitButton pendingLabel="Sending quote">Send quote to customer</SubmitButton>
+            </form>
+          )}
+
+          {next.kind === "approve" && (
+            <form action={setRequestStatus}>
+              <input type="hidden" name="requestId" value={request.id} />
+              <input type="hidden" name="status" value="APPROVED" />
+              <SubmitButton pendingLabel="Saving">Mark as approved</SubmitButton>
+            </form>
+          )}
+        </div>
+
+        <details className="group mt-4 border-t border-hairline pt-1">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center text-sm text-ink-muted transition-colors hover:text-ink">
+            Change status manually
+          </summary>
+          <form action={setRequestStatus} className="mt-2 flex items-center gap-2">
+            <input type="hidden" name="requestId" value={request.id} />
+            <label htmlFor="status" className="sr-only">
+              Status
+            </label>
+            <Select id="status" name="status" defaultValue={request.status} className="h-11 text-sm">
+              {STATUSES.map((status) => (
+                <option key={status} value={status}>
+                  {status.replace("_", " ")}
+                </option>
+              ))}
+            </Select>
+            <SubmitButton variant="secondary" size="sm" pendingLabel="Updating">
+              Update
+            </SubmitButton>
+          </form>
+        </details>
+      </section>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
         {/* ---- Lines ------------------------------------------ */}
@@ -130,13 +198,13 @@ export default async function AdminRequestPage({
             {request.items.map((item) => (
               <article
                 key={item.id}
-                className="overflow-hidden rounded-[10px] border border-hairline bg-surface shadow-card"
+                className="overflow-hidden rounded-md border border-hairline bg-surface shadow-card"
               >
                 <header className="flex items-center justify-between border-b border-hairline bg-surface-sunk px-4 py-2.5">
-                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink-soft">
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-soft">
                     Line {String(item.position).padStart(2, "0")}
                   </span>
-                  <span className="font-mono text-[0.75rem] tabular-nums text-ink">
+                  <span className="font-mono text-xs tabular-nums text-ink">
                     ×{item.quantity.toLocaleString("en-US")}
                   </span>
                 </header>
@@ -151,7 +219,7 @@ export default async function AdminRequestPage({
                           href={item.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer nofollow"
-                          className="inline-flex items-center gap-1.5 break-all font-mono text-[0.8125rem] text-ink underline underline-offset-4"
+                          className="inline-flex items-center gap-1.5 break-all font-mono text-sm text-ink underline underline-offset-4"
                         >
                           {item.sourceMarketplace ?? "Source"}
                           {item.sourceItemId ? ` · ${item.sourceItemId}` : ""}
@@ -189,7 +257,7 @@ export default async function AdminRequestPage({
                             target="_blank"
                             rel="noopener noreferrer"
                             title={attachment.originalName}
-                            className="block size-20 overflow-hidden rounded-[5px] border border-hairline bg-surface-sunk transition-colors hover:border-ink-faint"
+                            className="block size-20 overflow-hidden rounded-sm border border-hairline bg-surface-sunk transition-colors hover:border-ink-faint"
                           >
                             {attachment.kind === "PHOTO" ? (
                               <Image
@@ -216,9 +284,9 @@ export default async function AdminRequestPage({
           </div>
 
           {request.notes && (
-            <div className="mt-6 rounded-[10px] border border-hairline bg-surface p-4 shadow-card">
+            <div className="mt-6 rounded-md border border-hairline bg-surface p-4 shadow-card">
               <p className="eyebrow">Customer notes</p>
-              <p className="mt-2 whitespace-pre-wrap text-[0.875rem] leading-relaxed text-ink">
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink">
                 {request.notes}
               </p>
             </div>
@@ -231,13 +299,13 @@ export default async function AdminRequestPage({
             <h2 id="customer-heading" className="eyebrow">
               Customer
             </h2>
-            <div className="mt-3 rounded-[10px] border border-hairline bg-surface px-4 py-2 shadow-card">
+            <div className="mt-3 rounded-md border border-hairline bg-surface px-4 py-2 shadow-card">
               <Row label="Name" value={request.contactName} />
               <Row
                 label="Email"
                 value={
                   <a
-                    href={`mailto:${request.contactEmail}?subject=${encodeURIComponent(`Your HAMROCARGO quote · ${request.ref}`)}`}
+                    href={`mailto:${request.contactEmail}?subject=${encodeURIComponent(`Your Droppershub quote · ${request.ref}`)}`}
                     className="break-all underline underline-offset-4"
                   >
                     {request.contactEmail}
@@ -262,24 +330,20 @@ export default async function AdminRequestPage({
             </h2>
 
             {!quotation ? (
-              <form action={createQuotation} className="mt-3">
-                <input type="hidden" name="requestId" value={request.id} />
-                <Button type="submit" variant="secondary" className="w-full">
-                  <Plus className="size-4" aria-hidden />
-                  Start a quotation
-                </Button>
-              </form>
+              <p className="mt-3 rounded-md border border-dashed border-hairline-strong px-4 py-5 text-sm text-ink-muted">
+                No quotation yet. Start one from the next step above.
+              </p>
             ) : (
-              <div className="mt-3 overflow-hidden rounded-[10px] border border-hairline bg-surface shadow-card">
+              <div className="mt-3 overflow-hidden rounded-md border border-hairline bg-surface shadow-card">
                 <header className="flex items-center justify-between border-b border-hairline bg-surface-sunk px-4 py-2.5">
-                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink-soft">
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-soft">
                     {quotation.currency}
                   </span>
                   <StatusBadge status={quotation.status} />
                 </header>
 
                 {quotation.lines.length === 0 ? (
-                  <p className="px-4 py-5 text-[0.875rem] text-ink-muted">
+                  <p className="px-4 py-5 text-sm text-ink-muted">
                     No lines yet. Add the cost breakdown below.
                   </p>
                 ) : (
@@ -290,12 +354,12 @@ export default async function AdminRequestPage({
                         className="flex items-baseline gap-3 border-b border-hairline/70 py-2.5 last:border-0"
                       >
                         <span className="min-w-0 flex-1">
-                          <span className="block text-[0.875rem] text-ink">{line.label}</span>
-                          <span className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-faint">
+                          <span className="block text-sm text-ink">{line.label}</span>
+                          <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-faint">
                             {line.kind.replace("_", " ")}
                           </span>
                         </span>
-                        <span className="shrink-0 font-mono text-[0.8125rem] tabular-nums text-ink">
+                        <span className="shrink-0 font-mono text-sm tabular-nums text-ink">
                           {formatCents(line.amountCents, quotation.currency)}
                         </span>
                         {quotation.status === "DRAFT" && (
@@ -304,7 +368,7 @@ export default async function AdminRequestPage({
                             <button
                               type="submit"
                               aria-label={`Remove ${line.label}`}
-                              className="rounded p-1 text-ink-faint transition-colors hover:text-flag"
+                              className="-my-3 -mr-3 grid size-11 place-items-center rounded-sm text-ink-faint transition-colors hover:text-flag"
                             >
                               <Trash2 className="size-3.5" />
                             </button>
@@ -316,10 +380,10 @@ export default async function AdminRequestPage({
                 )}
 
                 <div className="flex items-baseline justify-between border-t border-hairline bg-surface-sunk px-4 py-3">
-                  <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-ink-soft">
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-soft">
                     Total
                   </span>
-                  <span className="font-display text-[1.125rem] font-extrabold tabular-nums text-ink">
+                  <span className="font-display text-lg font-extrabold tabular-nums text-ink">
                     {formatCents(total, quotation.currency)}
                   </span>
                 </div>
@@ -329,7 +393,7 @@ export default async function AdminRequestPage({
                     <form action={addQuoteLine} className="space-y-2.5 border-t border-hairline p-4">
                       <input type="hidden" name="quotationId" value={quotation.id} />
 
-                      <Select name="kind" defaultValue="PRODUCT" className="h-10 text-sm">
+                      <Select name="kind" defaultValue="PRODUCT" className="h-11 text-sm">
                         {LINE_KINDS.map(([value, label]) => (
                           <option key={value} value={value}>
                             {label}
@@ -342,7 +406,7 @@ export default async function AdminRequestPage({
                         required
                         maxLength={160}
                         placeholder="Product cost — 100 units"
-                        className="h-10 text-sm"
+                        className="h-11 text-sm"
                       />
 
                       <div className="flex gap-2.5">
@@ -352,30 +416,19 @@ export default async function AdminRequestPage({
                           inputMode="decimal"
                           mono
                           placeholder="800.00"
-                          className="h-10"
+                          className="h-11"
                         />
-                        <Button type="submit" variant="secondary" size="sm" className="shrink-0">
+                        <SubmitButton variant="secondary" size="sm" className="shrink-0" pendingLabel="Adding">
                           <Plus className="size-3.5" aria-hidden />
                           Add line
-                        </Button>
+                        </SubmitButton>
                       </div>
 
-                      <p className="text-[0.75rem] text-ink-faint">
+                      <p className="text-xs text-ink-faint">
                         Discounts are stored as negative amounts automatically.
                       </p>
                     </form>
 
-                    {quotation.lines.length > 0 && (
-                      <form action={sendQuotation} className="border-t border-hairline p-4">
-                        <input type="hidden" name="quotationId" value={quotation.id} />
-                        <Button type="submit" className="w-full">
-                          Send quote to customer
-                        </Button>
-                        <p className="mt-2 text-center text-[0.75rem] text-ink-faint">
-                          Marks the request as quoted and sets a 14-day validity.
-                        </p>
-                      </form>
-                    )}
                   </>
                 )}
               </div>

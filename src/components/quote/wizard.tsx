@@ -2,12 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Loader2, Plus, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2, Plus, TriangleAlert } from "lucide-react";
 import type { ZodSafeParseResult } from "zod";
 import { Button } from "@/components/ui/button";
 import { Field, Select, TextArea, TextInput } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
-import { COUNTRIES, COUNTRY_REGIONS } from "@/lib/countries";
+import { COUNTRIES, COUNTRY_REGIONS, countryName } from "@/lib/countries";
 import {
   clearDraft,
   emptyDraft,
@@ -94,6 +94,7 @@ export function QuoteWizard() {
   }, [errors]);
 
   const payload = useMemo(() => draftToPayload(draft), [draft]);
+  const totalUnits = draft.items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
 
   function update(patch: Partial<Draft>) {
     setDraft((current) => ({ ...current, ...patch }));
@@ -140,6 +141,12 @@ export function QuoteWizard() {
     setStep((current) => Math.max(current - 1, 0));
   }
 
+  function goTo(index: number) {
+    if (index >= step) return;
+    setErrors({});
+    setStep(index);
+  }
+
   async function submit() {
     const result = submitRequestSchema.safeParse(payload);
     const found = collectErrors(result);
@@ -183,46 +190,93 @@ export function QuoteWizard() {
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
       <div>
         {/* ---- Step rail ---------------------------------------- */}
-        <ol className="flex flex-wrap gap-x-8 gap-y-3 border-b border-hairline pb-5">
-          {STEPS.map((entry, index) => {
-            const state = index === step ? "current" : index < step ? "done" : "upcoming";
-            return (
-              <li key={entry.label} className="flex items-baseline gap-2.5">
-                <span
-                  className={cn(
-                    "font-mono text-[0.6875rem] tracking-[0.16em]",
-                    state === "current"
-                      ? "text-cargo"
-                      : state === "done"
-                        ? "text-cleared"
-                        : "text-ink-faint",
+        <nav aria-label="Progress" className="border-b border-hairline pb-6">
+          <div className="flex items-baseline justify-between">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
+              Step {step + 1} of {STEPS.length}
+            </p>
+            <p className="font-mono text-xs tabular-nums text-ink-faint">
+              {Math.round(((step + 1) / STEPS.length) * 100)}%
+            </p>
+          </div>
+
+          <div
+            className="mt-3 h-1 overflow-hidden rounded-full bg-hairline"
+            role="progressbar"
+            aria-valuemin={1}
+            aria-valuemax={STEPS.length}
+            aria-valuenow={step + 1}
+            aria-label="Request progress"
+          >
+            <div
+              className="h-full rounded-full bg-ink transition-[width] duration-500 ease-out"
+              style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
+            />
+          </div>
+
+          <ol className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-3">
+            {STEPS.map((entry, index) => {
+              const state = index === step ? "current" : index < step ? "done" : "upcoming";
+              const clickable = index < step;
+
+              return (
+                <li key={entry.label} className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => clickable && goTo(index)}
+                    disabled={!clickable}
+                    className={cn(
+                      "flex min-h-11 items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors",
+                      clickable && "hover:bg-surface-sunk",
+                    )}
+                  >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "grid size-7 shrink-0 place-items-center rounded-full border-2 font-mono text-xs transition-colors",
+                        state === "done"
+                          ? "border-ink bg-ink text-white"
+                          : state === "current"
+                            ? "border-ink bg-surface-sunk text-ink"
+                            : "border-hairline-strong text-ink-faint",
+                      )}
+                    >
+                      {state === "done" ? <Check className="size-3.5" /> : index + 1}
+                    </span>
+                    <span className="min-w-0">
+                      <span
+                        className={cn(
+                          "block text-sm font-medium",
+                          state === "upcoming" ? "text-ink-faint" : "text-ink",
+                        )}
+                      >
+                        {entry.label}
+                      </span>
+                      <span className="hidden text-xs text-ink-faint md:block">
+                        {entry.blurb}
+                      </span>
+                    </span>
+                  </button>
+
+                  {index < STEPS.length - 1 && (
+                    <span className="hidden h-px w-8 bg-hairline sm:block" aria-hidden />
                   )}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span
-                  className={cn(
-                    "text-sm font-medium",
-                    state === "upcoming" ? "text-ink-faint" : "text-ink",
-                  )}
-                >
-                  {entry.label}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
 
         <header className="mt-8">
-          <h1 className="display text-[1.875rem] sm:text-[2.25rem]">{STEPS[step].label}</h1>
-          <p className="mt-2 text-[0.9375rem] text-ink-muted">{STEPS[step].blurb}</p>
+          <h1 className="display text-3xl sm:text-4xl">{STEPS[step].label}</h1>
+          <p className="mt-2 text-base text-ink-muted">{STEPS[step].blurb}</p>
         </header>
 
         {/* ---- Step 1: products --------------------------------- */}
         {step === 0 && (
           <div className="mt-8 space-y-5">
             {itemErrorCount > 0 && (
-              <p className="flex items-start gap-2 rounded-[7px] border border-flag/30 bg-flag-wash px-4 py-3 text-[0.875rem] text-flag">
+              <p className="flex items-start gap-2 rounded-sm border border-flag/30 bg-flag-wash px-4 py-3 text-sm text-flag">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
                 Each line needs a link, a photo or video, or a description — and a quantity of at
                 least 1.
@@ -235,6 +289,7 @@ export function QuoteWizard() {
                 item={item}
                 index={index}
                 canRemove={draft.items.length > 1}
+                canCollapse={draft.items.length > 1}
                 errors={errors}
                 onChange={(next) => updateItem(index, next)}
                 onRemove={() => removeItem(index)}
@@ -245,13 +300,13 @@ export function QuoteWizard() {
               <button
                 type="button"
                 onClick={addItem}
-                className="flex w-full items-center justify-center gap-2 rounded-[10px] border border-dashed border-hairline-strong bg-surface/50 px-4 py-4 text-[0.875rem] font-medium text-ink-muted transition-colors hover:border-ink-faint hover:bg-surface hover:text-ink"
+                className="flex w-full items-center justify-center gap-2 rounded-md border border-dashed border-hairline-strong bg-surface/50 px-4 py-4 text-sm font-medium text-ink-muted transition-colors hover:border-ink-faint hover:bg-surface hover:text-ink"
               >
                 <Plus className="size-4" aria-hidden />
                 Add another product
               </button>
             ) : (
-              <p className="text-center text-[0.8125rem] text-ink-faint">
+              <p className="text-center text-sm text-ink-faint">
                 That&rsquo;s {MAX_ITEMS} products — the most we take in one request. Send the rest
                 as a second one.
               </p>
@@ -290,8 +345,8 @@ export function QuoteWizard() {
             </Field>
 
             <fieldset>
-              <legend className="text-[0.8125rem] font-medium text-ink">Shipping method</legend>
-              <p className="mt-1 text-[0.8125rem] text-ink-muted">
+              <legend className="text-sm font-medium text-ink">Shipping method</legend>
+              <p className="mt-1 text-sm text-ink-muted">
                 Not sure? Leave it on &ldquo;Advise me&rdquo; and we&rsquo;ll price the sensible
                 options.
               </p>
@@ -304,9 +359,9 @@ export function QuoteWizard() {
                     <label
                       key={preference}
                       className={cn(
-                        "flex cursor-pointer items-start gap-3 rounded-[8px] border bg-surface px-4 py-3 transition-colors",
+                        "flex cursor-pointer items-start gap-3 rounded-md border bg-surface px-4 py-3 transition-colors",
                         selected
-                          ? "border-cargo bg-cargo-wash/50"
+                          ? "border-ink bg-surface-sunk/50"
                           : "border-hairline-strong hover:border-ink-faint",
                       )}
                     >
@@ -318,13 +373,13 @@ export function QuoteWizard() {
                         onChange={() =>
                           update({ shippingPreference: preference as ShippingPreference })
                         }
-                        className="mt-1 size-4 shrink-0 accent-[var(--color-cargo)]"
+                        className="mt-1 size-4 shrink-0 accent-[var(--color-ink)]"
                       />
                       <span className="min-w-0">
-                        <span className="block text-[0.9375rem] font-medium text-ink">
+                        <span className="block text-base font-medium text-ink">
                           {copy.label}
                         </span>
-                        <span className="mt-0.5 block text-[0.8125rem] text-ink-muted">
+                        <span className="mt-0.5 block text-sm text-ink-muted">
                           {copy.detail}
                         </span>
                       </span>
@@ -347,7 +402,7 @@ export function QuoteWizard() {
                   aria-describedby={describedBy}
                   value={draft.notes}
                   onChange={(event) => update({ notes: event.target.value })}
-                  placeholder="Needs to clear customs before 20 February. Retail packaging, no HAMROCARGO branding."
+                  placeholder="Needs to clear customs before 20 February. Retail packaging, no Droppershub branding."
                 />
               )}
             </Field>
@@ -368,7 +423,7 @@ export function QuoteWizard() {
                     value={draft.contactName}
                     onChange={(event) => update({ contactName: event.target.value })}
                     placeholder="Prabesh Suwal"
-                    className="text-[0.9375rem]"
+                    className="text-base"
                   />
                 )}
               </Field>
@@ -383,7 +438,7 @@ export function QuoteWizard() {
                     value={draft.company}
                     onChange={(event) => update({ company: event.target.value })}
                     placeholder="Everest Trading"
-                    className="text-[0.9375rem]"
+                    className="text-base"
                   />
                 )}
               </Field>
@@ -405,7 +460,7 @@ export function QuoteWizard() {
                     value={draft.contactEmail}
                     onChange={(event) => update({ contactEmail: event.target.value })}
                     placeholder="you@company.com"
-                    className="text-[0.9375rem]"
+                    className="text-base"
                   />
                 )}
               </Field>
@@ -421,20 +476,32 @@ export function QuoteWizard() {
                     value={draft.phone}
                     onChange={(event) => update({ phone: event.target.value })}
                     placeholder="+977 98 0000 0000"
-                    className="text-[0.9375rem]"
+                    className="text-base"
                   />
                 )}
               </Field>
             </div>
 
-            <p className="rounded-[7px] border border-hairline bg-surface px-4 py-3.5 text-[0.8125rem] leading-relaxed text-ink-muted">
+            {/* The last screen before the send: say what is about to be sent,
+                so the click is a confirmation and not a leap. */}
+            <div className="rounded-md border border-hairline bg-surface px-4 py-3.5">
+              <p className="eyebrow">You&rsquo;re sending</p>
+              <p className="mt-2 text-base font-medium text-ink">
+                {draft.items.length} {draft.items.length === 1 ? "product" : "products"} ·{" "}
+                {totalUnits.toLocaleString("en-US")} {totalUnits === 1 ? "unit" : "units"}
+                {draft.destinationCountry ? ` to ${countryName(draft.destinationCountry)}` : ""} ·{" "}
+                {SHIPPING_PREFERENCE_COPY[draft.shippingPreference].label}
+              </p>
+            </div>
+
+            <p className="rounded-sm border border-hairline bg-surface px-4 py-3.5 text-sm leading-relaxed text-ink-muted">
               We use these details to quote this request and nothing else. No account is created
               and nothing is charged — you&rsquo;ll get an itemised quote to approve or walk away
               from.
             </p>
 
             {submitError && (
-              <p className="flex items-start gap-2 rounded-[7px] border border-flag/30 bg-flag-wash px-4 py-3 text-[0.875rem] text-flag">
+              <p className="flex items-start gap-2 rounded-sm border border-flag/30 bg-flag-wash px-4 py-3 text-sm text-flag">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
                 {submitError}
               </p>
@@ -443,27 +510,29 @@ export function QuoteWizard() {
         )}
 
         {/* ---- Navigation --------------------------------------- */}
-        <div className="mt-10 flex items-center justify-between gap-4 border-t border-hairline pt-6">
-          {step > 0 ? (
-            <Button variant="ghost" onClick={goBack} disabled={submitting}>
-              <ArrowLeft className="size-4" aria-hidden />
-              Back
-            </Button>
-          ) : (
-            <span />
-          )}
+        <div className="sticky bottom-0 z-20 mt-10 border-t border-hairline bg-paper pb-3 pt-5 lg:static">
+          <div className="flex items-center justify-between gap-4">
+            {step > 0 ? (
+              <Button variant="ghost" onClick={goBack} disabled={submitting}>
+                <ArrowLeft className="size-4" aria-hidden />
+                Back
+              </Button>
+            ) : (
+              <span />
+            )}
 
-          {step < STEPS.length - 1 ? (
-            <Button size="lg" onClick={goNext}>
-              Continue
-              <ArrowRight className="size-4" aria-hidden />
-            </Button>
-          ) : (
-            <Button size="lg" onClick={submit} disabled={submitting}>
-              {submitting && <Loader2 className="size-4 animate-spin" aria-hidden />}
-              {submitting ? "Filing your request" : "Send this request"}
-            </Button>
-          )}
+            {step < STEPS.length - 1 ? (
+              <Button size="lg" onClick={goNext}>
+                Continue
+                <ArrowRight className="size-4" aria-hidden />
+              </Button>
+            ) : (
+              <Button size="lg" onClick={submit} disabled={submitting}>
+                {submitting && <Loader2 className="size-4 animate-spin" aria-hidden />}
+                {submitting ? "Filing your request" : "Send this request"}
+              </Button>
+            )}
+          </div>
         </div>
       </div>
 

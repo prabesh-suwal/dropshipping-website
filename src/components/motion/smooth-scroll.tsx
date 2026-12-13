@@ -17,8 +17,8 @@ export function SmoothScroll() {
     if (prefersReduced.matches) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 0.8,
+      easing: (t: number) => 1 - Math.pow(1 - t, 5),
       // Touch devices already have good native momentum; overriding it makes
       // phones feel laggy, so Lenis drives the wheel only.
       syncTouch: false,

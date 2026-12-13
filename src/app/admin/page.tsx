@@ -7,10 +7,6 @@ import { isSignedIn } from "@/lib/admin-auth";
 import { countryName } from "@/lib/countries";
 import { prisma } from "@/lib/db";
 
-// Reads cookies and the database per request, so there is nothing to
-// prerender. Opt out of the cacheComponents prerender pass explicitly.
-export const instant = false;
-
 export const metadata: Metadata = {
   title: "Requests",
   robots: { index: false, follow: false },
@@ -44,25 +40,25 @@ export default async function AdminInboxPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Inbox</p>
-          <h1 className="display mt-3 text-[1.875rem]">Sourcing requests</h1>
+          <h1 className="display mt-3 text-3xl">Sourcing requests</h1>
         </div>
-        <p className="font-mono text-[0.75rem] tabular-nums text-ink-muted">
+        <p className="font-mono text-xs tabular-nums text-ink-muted">
           {open} open · {requests.length} total
         </p>
       </div>
 
       {requests.length === 0 ? (
-        <div className="mt-10 grid place-items-center rounded-[12px] border border-dashed border-hairline-strong bg-surface py-20 text-center">
+        <div className="mt-10 grid place-items-center rounded-lg border border-dashed border-hairline-strong bg-surface py-20 text-center">
           <Inbox className="size-6 text-ink-faint" aria-hidden />
-          <p className="mt-4 font-display text-[1.0625rem] font-bold text-ink">
+          <p className="mt-4 font-display text-base font-bold text-ink">
             No requests yet
           </p>
-          <p className="mt-1.5 max-w-xs text-[0.875rem] text-ink-muted">
+          <p className="mt-1.5 max-w-xs text-sm text-ink-muted">
             Submitted requests land here the moment a customer files one.
           </p>
         </div>
       ) : (
-        <div className="mt-8 overflow-x-auto rounded-[10px] border border-hairline bg-surface shadow-card">
+        <div className="mt-8 overflow-x-auto rounded-md border border-hairline bg-surface shadow-card">
           <table className="w-full min-w-[860px] border-collapse text-left">
             <thead>
               <tr className="border-b border-hairline bg-surface-sunk">
@@ -71,7 +67,7 @@ export default async function AdminInboxPage() {
                     <th
                       key={heading}
                       scope="col"
-                      className="px-4 py-3 font-mono text-[0.625rem] uppercase tracking-[0.14em] font-medium text-ink-faint"
+                      className="px-4 py-3 font-mono text-xs uppercase tracking-[0.14em] font-medium text-ink-faint"
                     >
                       {heading}
                     </th>
@@ -95,32 +91,32 @@ export default async function AdminInboxPage() {
                     <td className="px-4 py-3">
                       <Link
                         href={`/admin/${request.ref}`}
-                        className="font-mono text-[0.8125rem] font-medium text-ink underline-offset-4 hover:underline"
+                        className="font-mono text-sm font-medium text-ink underline-offset-4 hover:underline"
                       >
                         {request.ref}
                       </Link>
                       {media > 0 && (
-                        <span className="ml-2 font-mono text-[0.6875rem] text-ink-faint">
+                        <span className="ml-2 font-mono text-xs text-ink-faint">
                           {media} media
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[0.75rem] tabular-nums text-ink-muted">
+                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-ink-muted">
                       {DATE_FORMAT.format(request.createdAt)}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="block text-[0.875rem] text-ink">{request.contactName}</span>
-                      <span className="block text-[0.75rem] text-ink-muted">
+                      <span className="block text-sm text-ink">{request.contactName}</span>
+                      <span className="block text-xs text-ink-muted">
                         {request.company || request.contactEmail}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-[0.875rem] text-ink-muted">
+                    <td className="px-4 py-3 text-sm text-ink-muted">
                       {countryName(request.destinationCountry)}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[0.8125rem] tabular-nums text-ink">
+                    <td className="px-4 py-3 font-mono text-sm tabular-nums text-ink">
                       {request._count.items}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[0.8125rem] tabular-nums text-ink">
+                    <td className="px-4 py-3 font-mono text-sm tabular-nums text-ink">
                       {units.toLocaleString("en-US")}
                     </td>
                     <td className="px-4 py-3">

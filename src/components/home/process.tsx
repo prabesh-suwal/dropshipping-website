@@ -86,12 +86,12 @@ export function Process() {
   return (
     <section
       id="process"
-      className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 lg:py-32"
+      className="mx-auto max-w-[1320px] px-4 py-24 sm:px-6 lg:py-32"
       aria-labelledby="process-heading"
     >
       <div className="max-w-2xl">
         <p className="eyebrow">The route</p>
-        <h2 id="process-heading" className="display mt-4 text-[2rem] sm:text-[2.75rem]">
+        <h2 id="process-heading" className="display mt-4 text-3xl sm:text-4xl">
           Five steps between a link
           <br className="hidden sm:block" /> and a loading dock.
         </h2>
@@ -107,7 +107,7 @@ export function Process() {
           />
           <motion.span
             aria-hidden
-            className="absolute left-[23px] top-4 w-px origin-top bg-cargo"
+            className="absolute left-[23px] top-4 w-px origin-top bg-ink"
             initial={false}
             animate={{ height: `${(active / Math.max(STEPS.length - 1, 1)) * 100}%` }}
             transition={{ duration: reduced ? 0 : 0.45, ease: "easeOut" }}
@@ -131,9 +131,9 @@ export function Process() {
                   className={cn(
                     "relative z-10 grid size-12 shrink-0 place-items-center rounded-full border-2 bg-paper transition-colors duration-300",
                     isActive
-                      ? "border-cargo bg-cargo text-white"
+                      ? "border-ink bg-ink text-white"
                       : isPast
-                        ? "border-cargo/40 text-cargo"
+                        ? "border-ink/30 text-ink"
                         : "border-hairline-strong text-ink-faint",
                   )}
                 >
@@ -143,8 +143,8 @@ export function Process() {
                 <div className="min-w-0 pt-1.5">
                   <span
                     className={cn(
-                      "font-mono text-[0.6875rem] tracking-[0.18em] transition-colors",
-                      isActive ? "text-cargo" : "text-ink-faint",
+                      "font-mono text-xs tracking-[0.18em] transition-colors",
+                      isActive ? "text-ink" : "text-ink-faint",
                     )}
                   >
                     {String(index + 1).padStart(2, "0")}
@@ -152,20 +152,20 @@ export function Process() {
 
                   <h3
                     className={cn(
-                      "mt-2 font-display text-[1.375rem] font-bold tracking-[-0.015em] transition-colors",
+                      "mt-2 font-display text-xl font-bold tracking-[-0.015em] transition-colors",
                       isActive ? "text-ink" : "text-ink-soft",
                     )}
                   >
                     {step.title}
                   </h3>
 
-                  <p className="mt-2.5 max-w-lg text-[0.9375rem] leading-relaxed text-ink-muted">
+                  <p className="mt-2.5 max-w-lg text-base leading-relaxed text-ink-muted">
                     {step.body}
                   </p>
 
                   {/* The matching photograph, inline on narrow screens where
                       there is no room for a sticky column beside the text. */}
-                  <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[10px] border border-hairline lg:hidden">
+                  <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-md border border-hairline lg:hidden">
                     <Image
                       src={step.image.src}
                       alt={step.image.alt}
@@ -182,7 +182,7 @@ export function Process() {
 
         {/* ---- Sticky image ------------------------------------- */}
         <div className="hidden lg:block">
-          <div className="sticky top-28 overflow-hidden rounded-[14px] border border-hairline bg-surface-sunk shadow-lift">
+          <div className="sticky top-28 overflow-hidden rounded-lg bg-surface-sunk shadow-lift">
             <div className="relative aspect-[4/5]">
               <AnimatePresence mode="sync">
                 <motion.div
@@ -206,10 +206,10 @@ export function Process() {
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-abyss/85 to-transparent" />
 
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-teal">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-onabyss-muted">
                   Step {String(active + 1).padStart(2, "0")}
                 </span>
-                <p className="mt-1 font-display text-[1.25rem] font-bold text-white">
+                <p className="mt-1 font-display text-xl font-bold text-white">
                   {current.title}
                 </p>
               </div>

@@ -65,8 +65,8 @@ export function AttachmentPicker({ attachments, onChange }: AttachmentPickerProp
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[0.8125rem] font-medium text-ink">Photos and video</span>
-        <span className="text-[0.75rem] text-ink-faint">
+        <span className="text-sm font-medium text-ink">Photos and video</span>
+        <span className="text-xs text-ink-faint">
           {attachments.length} of {MAX_ATTACHMENTS_PER_ITEM}
         </span>
       </div>
@@ -83,15 +83,15 @@ export function AttachmentPicker({ attachments, onChange }: AttachmentPickerProp
           addFiles(event.dataTransfer.files);
         }}
         className={cn(
-          "mt-1.5 rounded-[7px] border border-dashed p-3 transition-colors",
-          dragging ? "border-cargo bg-cargo-wash" : "border-hairline-strong bg-surface",
+          "mt-1.5 rounded-sm border border-dashed p-3 transition-colors",
+          dragging ? "border-ink bg-surface-sunk" : "border-hairline-strong bg-surface",
         )}
       >
         {(attachments.length > 0 || uploading.length > 0) && (
           <ul className="mb-3 flex flex-wrap gap-2">
             {attachments.map((attachment) => (
               <li key={attachment.storageKey} className="group relative">
-                <div className="size-16 overflow-hidden rounded-[5px] border border-hairline bg-surface-sunk">
+                <div className="size-16 overflow-hidden rounded-sm border border-hairline bg-surface-sunk">
                   {attachment.kind === "PHOTO" ? (
                     <Image
                       src={`/api/uploads/${attachment.storageKey}`}
@@ -114,12 +114,12 @@ export function AttachmentPicker({ attachments, onChange }: AttachmentPickerProp
                     onChange(attachments.filter((a) => a.storageKey !== attachment.storageKey))
                   }
                   aria-label={`Remove ${attachment.originalName}`}
-                  className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full border border-hairline bg-surface text-ink-muted shadow-card transition-colors hover:border-flag hover:text-flag"
+                  className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center after:absolute after:-inset-3 after:content-[''] rounded-full border border-hairline bg-surface text-ink-muted shadow-card transition-colors hover:border-flag hover:text-flag"
                 >
                   <X className="size-3" />
                 </button>
 
-                <span className="mt-1 block w-16 truncate font-mono text-[0.625rem] text-ink-faint">
+                <span className="mt-1 block w-16 truncate font-mono text-xs text-ink-faint">
                   {formatBytes(attachment.sizeBytes)}
                 </span>
               </li>
@@ -129,7 +129,7 @@ export function AttachmentPicker({ attachments, onChange }: AttachmentPickerProp
               <li key={item.id} className="w-16">
                 <div
                   className={cn(
-                    "grid size-16 place-items-center rounded-[5px] border border-dashed",
+                    "grid size-16 place-items-center rounded-sm border border-dashed",
                     item.error ? "border-flag bg-flag-wash" : "border-hairline-strong bg-surface-sunk",
                   )}
                 >
@@ -139,7 +139,7 @@ export function AttachmentPicker({ attachments, onChange }: AttachmentPickerProp
                     <Loader2 className="size-4 animate-spin text-ink-faint" aria-hidden />
                   )}
                 </div>
-                <span className="mt-1 block truncate font-mono text-[0.625rem] text-ink-faint">
+                <span className="mt-1 block truncate font-mono text-xs text-ink-faint">
                   {item.error ? "Failed" : "Uploading"}
                 </span>
               </li>
@@ -152,18 +152,18 @@ export function AttachmentPicker({ attachments, onChange }: AttachmentPickerProp
             type="button"
             disabled={remaining <= 0}
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-[5px] border border-hairline-strong bg-surface px-2.5 py-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:border-ink-faint disabled:opacity-45"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-hairline-strong bg-surface px-3.5 text-sm font-medium text-ink transition-colors hover:border-ink-faint disabled:opacity-45"
           >
             <ImagePlus className="size-3.5" aria-hidden />
             Add files
           </button>
-          <span className="text-[0.75rem] text-ink-muted">
+          <span className="text-xs text-ink-muted">
             {remaining > 0 ? "or drop them here" : "Limit reached"}
           </span>
         </div>
 
         {uploading.some((u) => u.error) && (
-          <p className="mt-2 text-[0.8125rem] text-flag">
+          <p className="mt-2 text-sm text-flag">
             {uploading.find((u) => u.error)?.error}
           </p>
         )}

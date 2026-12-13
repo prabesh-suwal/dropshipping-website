@@ -49,21 +49,21 @@ export function TradeLanes() {
     >
       <div className="absolute inset-0 bg-gradient-to-b from-abyss via-abyss-soft to-abyss" />
 
-      <div className="relative mx-auto max-w-[1180px] px-5 py-24 sm:px-8 lg:py-32">
+      <div className="relative mx-auto max-w-[1320px] px-4 py-24 sm:px-6 lg:py-32">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,34%)_minmax(0,1fr)] lg:gap-16">
           <Reveal direction="left">
-            <p className="eyebrow !text-teal">Where we ship</p>
-            <h2 id="network-heading" className="display mt-4 text-[2rem] text-onabyss sm:text-[2.5rem]">
+            <p className="eyebrow">Where we ship</p>
+            <h2 id="network-heading" className="display mt-4 text-3xl text-onabyss sm:text-4xl">
               One origin.
               <br />
               Forty destinations.
             </h2>
-            <p className="mt-5 text-[0.9375rem] leading-relaxed text-onabyss-muted">
+            <p className="mt-5 text-base leading-relaxed text-onabyss-muted">
               Everything starts at our Guangzhou warehouse, where orders from different suppliers
               are consolidated into a single shipment before they leave China. That consolidation
               is where most of the freight saving comes from.
             </p>
-            <p className="mt-4 text-[0.8125rem] leading-relaxed text-onabyss-faint">
+            <p className="mt-4 text-sm leading-relaxed text-onabyss-faint">
               Transit ranges below are indicative door-to-port figures for planning. Your quote
               states the actual carrier, service and transit time for your shipment.
             </p>
@@ -84,8 +84,8 @@ export function TradeLanes() {
             >
               <defs>
                 <linearGradient id="lane-stroke" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0%" stopColor="var(--color-teal)" stopOpacity="0.65" />
-                  <stop offset="100%" stopColor="var(--color-teal)" stopOpacity="0.12" />
+                  <stop offset="0%" stopColor="var(--color-onabyss)" stopOpacity="0.65" />
+                  <stop offset="100%" stopColor="var(--color-onabyss)" stopOpacity="0.12" />
                 </linearGradient>
               </defs>
 
@@ -143,14 +143,14 @@ export function TradeLanes() {
                 cx={ORIGIN.x}
                 cy={ORIGIN.y}
                 r="10"
-                fill="var(--color-cargo)"
-                opacity="0.5"
+                fill="var(--color-onabyss)"
+                opacity="0.4"
                 style={{
                   animation: "hub-pulse 2.8s ease-out infinite",
                   transformOrigin: `${ORIGIN.x}px ${ORIGIN.y}px`,
                 }}
               />
-              <circle cx={ORIGIN.x} cy={ORIGIN.y} r="7" fill="var(--color-cargo)" />
+              <circle cx={ORIGIN.x} cy={ORIGIN.y} r="7" fill="var(--color-onabyss)" />
               <text
                 x={ORIGIN.x}
                 y={ORIGIN.y - 26}

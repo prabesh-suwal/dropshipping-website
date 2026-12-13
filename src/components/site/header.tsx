@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { Magnetic } from "@/components/motion/magnetic";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
@@ -34,18 +35,39 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [overHero]);
 
-  const dark = overHero && !scrolled;
+  const [open, setOpen] = useState(false);
+
+  // Escape closes the menu, and so does growing past the breakpoint where the
+  // inline nav takes over — otherwise it stays open, invisible, on resize.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = () => mq.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onChange);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onChange);
+    };
+  }, [open]);
+
+  // An open menu needs a solid bar behind it, even over the dark hero.
+  const dark = overHero && !scrolled && !open;
 
   return (
     <header
       className={cn(
         "sticky top-0 z-50 transition-colors duration-300",
+        // The bar is in the flow, so over a hero it has to pull the hero up
+        // behind it (its own height, h-16) or it just sits on the page colour.
+        overHero && "-mb-16",
         dark
           ? "border-b border-transparent bg-transparent"
-          : "border-b border-hairline bg-paper/85 backdrop-blur-md",
+          : "border-b border-hairline bg-paper",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-4 sm:gap-6 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 px-4 sm:gap-6 sm:px-6">
         <Logo onDark={dark} />
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -54,7 +76,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
               key={link.href}
               href={link.href}
               className={cn(
-                "relative rounded-[6px] px-3 py-2 text-sm font-medium transition-colors",
+                "relative rounded-sm px-3 py-2 text-sm font-medium transition-colors",
                 dark
                   ? "text-onabyss-muted hover:bg-white/10 hover:text-onabyss"
                   : "text-ink-muted hover:bg-surface-sunk hover:text-ink",
@@ -66,11 +88,58 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
         </nav>
 
         <Magnetic strength={0.2}>
-          <ButtonLink href="/quote" size="sm">
+          {/* Neutral on purpose: the page's own call to action is the orange
+              one, and two of them on one screen cancel each other out. */}
+          <ButtonLink
+            href="/quote"
+            size="sm"
+            variant="secondary"
+            className={cn(
+              dark && "border-white/25 bg-white/5 text-onabyss hover:border-white/40 hover:bg-white/10",
+            )}
+          >
             Request a quote
           </ButtonLink>
         </Magnetic>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className={cn(
+            "-mr-2 grid size-11 shrink-0 place-items-center rounded-sm transition-colors md:hidden",
+            dark
+              ? "text-onabyss hover:bg-white/10"
+              : "text-ink hover:bg-surface-sunk",
+          )}
+        >
+          {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+        </button>
       </div>
+
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="border-t border-hairline bg-paper md:hidden"
+        >
+          <ul className="mx-auto max-w-[1320px] px-4 py-2 sm:px-6">
+            {LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="flex h-12 items-center rounded-sm px-3 text-base font-medium text-ink transition-colors hover:bg-surface-sunk active:bg-surface-sunk"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

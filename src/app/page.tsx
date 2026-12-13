@@ -6,7 +6,6 @@ import { Process } from "@/components/home/process";
 import { QuoteSample } from "@/components/home/quote-sample";
 import { Stats } from "@/components/home/stats";
 import { TradeLanes } from "@/components/home/trade-lanes";
-import { Reveal } from "@/components/motion/reveal";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { MARKETPLACE_LABELS } from "@/lib/sourcing/parse-link";
@@ -35,19 +34,20 @@ export default function HomePage() {
           className="border-b border-hairline bg-surface"
           aria-labelledby="sources-heading"
         >
-          <div className="mx-auto flex max-w-[1180px] flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:gap-12">
+          <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center md:gap-12">
             <h2 id="sources-heading" className="eyebrow shrink-0">
               Sources we read
             </h2>
             <ul className="flex flex-wrap items-center gap-x-7 gap-y-3">
-              {SOURCES.map((source, index) => (
-                <Reveal as="li" key={source} delay={index * 0.05} direction="none">
-                  <span className="font-mono text-[0.8125rem] font-medium tracking-tight text-ink-soft">
+              {SOURCES.map((source) => (
+                <li key={source} className="flex items-center gap-2">
+                  <span className={`size-2 rounded-full bg-ink-faint`} aria-hidden />
+                  <span className="font-mono text-sm font-medium tracking-tight text-ink-soft">
                     {MARKETPLACE_LABELS[source]}
                   </span>
-                </Reveal>
+                </li>
               ))}
-              <li className="font-mono text-[0.8125rem] text-ink-faint">
+              <li className="font-mono text-sm text-ink-faint">
                 + anywhere else you find it
               </li>
             </ul>

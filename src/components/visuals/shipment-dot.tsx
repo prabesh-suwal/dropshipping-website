@@ -31,11 +31,11 @@ export function ShipmentDot({
 
   if (reduced) {
     if (!restAt) return null;
-    return <circle cx={restAt.x} cy={restAt.y} r={radius} fill="var(--color-teal)" opacity="0.8" />;
+    return <circle cx={restAt.x} cy={restAt.y} r={radius} fill="var(--color-onabyss)" opacity="0.8" />;
   }
 
   return (
-    <circle r={radius} fill="var(--color-teal)">
+    <circle r={radius} fill="var(--color-onabyss)">
       <animateMotion
         dur={`${durationSeconds}s`}
         begin={`${beginSeconds}s`}
