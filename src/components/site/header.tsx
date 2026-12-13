@@ -7,6 +7,7 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { Logo } from "./logo";
+import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [
   { href: "/#capabilities", label: "What we do" },
@@ -87,20 +88,24 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
           ))}
         </nav>
 
-        <Magnetic strength={0.2}>
-          {/* Neutral on purpose: the page's own call to action is the orange
-              one, and two of them on one screen cancel each other out. */}
-          <ButtonLink
-            href="/quote"
-            size="sm"
-            variant="secondary"
-            className={cn(
-              dark && "border-white/25 bg-white/5 text-onabyss hover:border-white/40 hover:bg-white/10",
-            )}
-          >
-            Request a quote
-          </ButtonLink>
-        </Magnetic>
+        <div className="flex items-center gap-1 sm:gap-2">
+          {/* Below sm the bar has no room for it; it lives in the menu there. */}
+          <ThemeToggle onDark={dark} className="hidden sm:grid" />
+          <Magnetic strength={0.2}>
+            {/* Neutral on purpose: the page's own call to action is the orange
+                one, and two of them on one screen cancel each other out. */}
+            <ButtonLink
+              href="/quote"
+              size="sm"
+              variant="secondary"
+              className={cn(
+                dark && "border-white/25 bg-white/5 text-onabyss hover:border-white/40 hover:bg-white/10",
+              )}
+            >
+              Request a quote
+            </ButtonLink>
+          </Magnetic>
+        </div>
 
         <button
           type="button"
@@ -138,6 +143,10 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
               </li>
             ))}
           </ul>
+          <div className="mx-auto flex max-w-[1320px] items-center justify-between border-t border-hairline px-7 py-1 sm:hidden">
+            <span className="text-sm text-ink-muted">Appearance</span>
+            <ThemeToggle />
+          </div>
         </nav>
       )}
     </header>
