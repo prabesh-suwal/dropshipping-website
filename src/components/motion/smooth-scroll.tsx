@@ -2,19 +2,24 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { canSmoothScroll } from "@/lib/motion";
 
 /**
  * Lenis smooth scrolling, mounted once at the root.
  *
- * Skipped entirely when the visitor prefers reduced motion — hijacking the
- * scroll wheel is exactly the kind of movement that preference is asking us
- * not to do, and native scrolling is the correct fallback rather than a
- * slower version of the same effect.
+ * Skipped when the visitor prefers reduced motion — hijacking the scroll
+ * wheel is exactly the kind of movement that preference is asking us not to
+ * do — and on touch devices, which already have good native momentum. In both
+ * cases native scrolling is the correct fallback. The rule lives in
+ * `canSmoothScroll` so it is tested and stated once.
  */
 export function SmoothScroll() {
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (prefersReduced.matches) return;
+    const allowed = canSmoothScroll({
+      reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      finePointer: window.matchMedia("(pointer: fine)").matches,
+    });
+    if (!allowed) return;
 
     const lenis = new Lenis({
       duration: 0.8,
