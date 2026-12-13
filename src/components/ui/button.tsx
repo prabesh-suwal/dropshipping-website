@@ -10,11 +10,12 @@ const BASE =
   "disabled:pointer-events-none disabled:opacity-45 active:translate-y-px active:scale-[0.99]";
 
 const VARIANTS: Record<Variant, string> = {
-  // The single place cargo orange is allowed to carry weight.
+  // The single place the action red is allowed to carry weight.
   primary:
-    // Navy label, not white: white on this orange is 3.1:1, navy is 5.5:1.
-    "bg-cargo text-abyss " +
-    "shadow-[0_1px_2px_rgba(196,90,12,.35),0_8px_20px_-10px_rgba(232,114,28,.7)] " +
+    // The label colour is a token: white on day scarlet, near-black on night
+    // vermillion. Both are 5.2:1.
+    "bg-cargo text-oncargo " +
+    "shadow-[0_1px_2px_color-mix(in_oklab,var(--color-cargo-deep)_35%,transparent),0_8px_20px_-10px_color-mix(in_oklab,var(--color-cargo)_70%,transparent)] " +
     "hover:-translate-y-px hover:brightness-110",
   secondary:
     "bg-surface text-ink border border-hairline-strong hover:border-ink-faint hover:bg-surface-sunk",

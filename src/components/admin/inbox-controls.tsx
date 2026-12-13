@@ -82,7 +82,7 @@ export function InboxControls({
 
       <div
         className={cn(
-          "flex h-11 w-full items-center gap-2 rounded-md border border-hairline-strong bg-surface px-3 transition-colors focus-within:border-cargo lg:max-w-xs",
+          "flex h-11 w-full items-center gap-2 rounded-md border border-hairline-strong bg-surface px-3 transition-colors focus-within:border-teal lg:max-w-xs",
           pending && "opacity-70",
         )}
       >

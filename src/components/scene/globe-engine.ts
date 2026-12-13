@@ -16,10 +16,10 @@ export interface GlobeEngine {
 }
 
 const R = 1.5;
-const TEAL = 0x5ab5b5;
+const TEAL = 0x5cb8ee;
 const NAVY = 0x14507a;
 const DEEP = 0x0b3a5c;
-const ICE = 0xe6ffff;
+const ICE = 0xeaf6ff;
 
 const GLOW_VERTEX = `
   varying vec3 vN;
@@ -33,7 +33,7 @@ const GLOW_FRAGMENT = `
   void main() {
     // Back faces only: bright where they meet the planet, fading to the rim.
     float i = pow(smoothstep(0.25, -0.5, vN.z), 1.6);
-    gl_FragColor = vec4(0.35, 0.71, 0.71, 1.0) * i * 0.85;
+    gl_FragColor = vec4(0.36, 0.72, 0.93, 1.0) * i * 0.85;
   }
 `;
 
@@ -64,7 +64,7 @@ export function createGlobeEngine(
   camera.position.set(0, 0, 7);
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-  const key = new THREE.DirectionalLight(0xbfeeee, 1.4);
+  const key = new THREE.DirectionalLight(0xc4e6fa, 1.4);
   key.position.set(4, 3, 5);
   scene.add(key);
 
@@ -112,7 +112,7 @@ export function createGlobeEngine(
       );
     };
     world.add(dots(ocean, TEAL, 0.012, 0.3));
-    world.add(dots(land, 0x9ce6e6, 0.021, 1));
+    world.add(dots(land, 0xa6d8f5, 0.021, 1));
   }
 
   // Atmosphere: a slightly larger back-faced sphere with a fresnel rim.
@@ -185,9 +185,9 @@ export function createGlobeEngine(
     const container = new THREE.BoxGeometry(0.22, 0.09, 0.09);
     const box = new THREE.BoxGeometry(0.1, 0.1, 0.1);
     const mats = [
-      new THREE.MeshStandardMaterial({ color: 0x2f9c9f, roughness: 0.5, metalness: 0.25 }),
+      new THREE.MeshStandardMaterial({ color: 0x2c99d6, roughness: 0.5, metalness: 0.25 }),
       new THREE.MeshStandardMaterial({ color: 0x123651, roughness: 0.5, metalness: 0.25 }),
-      new THREE.MeshStandardMaterial({ color: 0x5ab5b5, roughness: 0.5, metalness: 0.25 }),
+      new THREE.MeshStandardMaterial({ color: 0x5cb8ee, roughness: 0.5, metalness: 0.25 }),
     ];
     for (let i = 0; i < 10; i++) {
       const mesh = new THREE.Mesh(i % 3 === 0 ? box : container, mats[i % mats.length]);

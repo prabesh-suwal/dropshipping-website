@@ -42,7 +42,7 @@ export function TrackForm({ initialRef, submitted }: { initialRef: string; submi
       <div className="mt-2.5 flex flex-col gap-2.5 sm:flex-row">
         <div
           className={cn(
-            "flex flex-1 items-center gap-3 rounded-md border bg-surface px-4 shadow-card transition-colors focus-within:border-cargo",
+            "flex flex-1 items-center gap-3 rounded-md border bg-surface px-4 shadow-card transition-colors focus-within:border-teal",
             status === "valid" ? "border-cleared/50" : "border-hairline-strong",
           )}
         >

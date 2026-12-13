@@ -4,32 +4,40 @@
 @custom-variant night (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  /* ---- Palette: navy + teal brand, one orange action ----------------
+  /* ---- Palette: one identity, sky blue + navy, one red action --------
      Day values live here. Night overrides the SAME names under
      html[data-theme="dark"] below, so no component needs to know which
-     theme it is in. Orange (cargo) marks the main button and keyboard
-     focus and nothing else; teal is the brand accent for text, icons and
-     highlights; green and red are status colours, not accents. */
-  --color-paper: #f1f5f7;
+     theme it is in. Red (cargo) marks the main button and nothing else;
+     the "teal" tokens hold the sky-blue brand accent (text, icons,
+     highlights; the name is historical); yellow is the night-mode focus
+     and selection highlight; green and red status colours are not accents. */
+  --color-paper: #f8fafc;
   --color-surface: #ffffff;
-  --color-surface-sunk: #e8f0f3;
+  --color-surface-sunk: #eef4f9;
 
   --color-ink: #123651;
   --color-ink-soft: #2d5068;
   --color-ink-muted: #51697a;
   --color-ink-faint: #546c7c;
 
-  --color-hairline: #dde6ea;
-  --color-hairline-strong: #c7d4db;
+  --color-hairline: #dde8f0;
+  --color-hairline-strong: #c5d6e3;
 
-  --color-teal: #167378;
-  --color-teal-wash: #dff1f2;
-  /* Teal for the always-dark bands (hero, closing): the day teal above is
-     too deep to read on navy, this one is the same in both themes. */
-  --color-teal-bright: #5ab5b5;
+  --color-teal: #17709f;
+  --color-teal-wash: #e3f1fa;
+  /* Sky blue for the fixed-dark chips over photographs. */
+  --color-teal-bright: #5cb8ee;
 
-  --color-cargo: #e8721c;
-  --color-cargo-deep: #c45a0c;
+  /* The action colour. Its label colour changes with it: white on scarlet,
+     near-black on the brighter night vermillion (both 5.2:1). */
+  --color-cargo: #d22529;
+  --color-cargo-deep: #b01c20;
+  --color-oncargo: #ffffff;
+
+  /* Keyboard focus ring and text selection. */
+  --color-focus: #17709f;
+  --color-highlight: #17709f;
+  --color-onhighlight: #f8fafc;
 
   --color-cleared: #0b7a5f;
   --color-cleared-wash: #e4f4ee;
@@ -41,20 +49,20 @@
      They follow the theme like everything else: a soft cool tint in day, the
      deep navy of the brand in night. Everything inside a band uses these
      tokens, never white or black, so it flips with them. */
-  --color-band: #e6eff2;
-  --color-band-soft: #dbe9ee;
-  --color-band-deep: #d0e2e8;
+  --color-band: #e3f0f9;
+  --color-band-soft: #d6e8f5;
+  --color-band-deep: #c8e0f1;
   --color-onband: #123651;
   --color-onband-muted: #3f596b;
-  --color-onband-faint: #51697a;
-  --color-band-accent: #167378;
+  --color-onband-faint: #4a6376;
+  --color-band-accent: #135f87;
   --color-band-line: rgba(18, 54, 81, 0.16);
 
   /* ---- Fixed dark colours (never theme-dependent) ---------------- */
-  --color-abyss: #071d36;
-  --color-abyss-soft: #0b2c4d;
-  --color-deep: #123651;
-  --color-onabyss: #edf2f9;
+  --color-abyss: #04202c;
+  --color-abyss-soft: #0a3345;
+  --color-deep: #0f4257;
+  --color-onabyss: #edf6f9;
   --color-onabyss-muted: #98a8bf;
   --color-onabyss-faint: #617894;
   --color-hairline-dark: rgba(237, 242, 249, 0.14);
@@ -98,20 +106,28 @@
 /* Night mode: the same token names, new values. The fixed abyss colours are
    not overridden; the band tokens are, so bands flip with the theme. */
 html[data-theme="dark"] {
-  --color-paper: #071a2e;
-  --color-surface: #0d2640;
-  --color-surface-sunk: #123651;
+  --color-paper: #041f2b;
+  --color-surface: #082b3a;
+  --color-surface-sunk: #0d3a4d;
 
-  --color-ink: #e6f0f3;
-  --color-ink-soft: #c3d3da;
-  --color-ink-muted: #8fa8b5;
-  --color-ink-faint: #869fb0;
+  --color-ink: #e8f3f6;
+  --color-ink-soft: #c4d9df;
+  --color-ink-muted: #8fadb8;
+  --color-ink-faint: #86a5b1;
 
   --color-hairline: rgba(255, 255, 255, 0.1);
   --color-hairline-strong: rgba(255, 255, 255, 0.18);
 
-  --color-teal: #5ab5b5;
-  --color-teal-wash: rgba(90, 181, 181, 0.14);
+  --color-teal: #5cb8ee;
+  --color-teal-wash: rgba(44, 153, 214, 0.18);
+
+  --color-cargo: #ff4c2b;
+  --color-cargo-deep: #e03a1a;
+  --color-oncargo: #0b1f1a;
+
+  --color-focus: #e0f354;
+  --color-highlight: #e0f354;
+  --color-onhighlight: #041f2b;
 
   --color-cleared: #4cc9a4;
   --color-cleared-wash: rgba(76, 201, 164, 0.14);
@@ -119,14 +135,14 @@ html[data-theme="dark"] {
   --color-flag: #ff8a73;
   --color-flag-wash: rgba(255, 138, 115, 0.12);
 
-  --color-band: #071d36;
-  --color-band-soft: #0b2c4d;
-  --color-band-deep: #123651;
-  --color-onband: #edf2f9;
-  --color-onband-muted: #98a8bf;
-  --color-onband-faint: #7f96b0;
-  --color-band-accent: #5ab5b5;
-  --color-band-line: rgba(237, 242, 249, 0.14);
+  --color-band: #05222f;
+  --color-band-soft: #0a3345;
+  --color-band-deep: #0f4257;
+  --color-onband: #eaf4f7;
+  --color-onband-muted: #9bb8c3;
+  --color-onband-faint: #85a5b2;
+  --color-band-accent: #5cb8ee;
+  --color-band-line: rgba(234, 244, 247, 0.14);
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 20px 48px -20px rgba(0, 0, 0, 0.7);
@@ -163,12 +179,12 @@ html[data-theme="dark"] {
   }
 
   ::selection {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--color-highlight);
+    color: var(--color-onhighlight);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cargo);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
     border-radius: 2px;
   }

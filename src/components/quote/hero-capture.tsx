@@ -141,7 +141,7 @@ export function HeroCapture() {
             className={cn(
               "mt-2.5 flex items-center gap-3 rounded-md border bg-paper px-4 transition-colors",
               linkIsMeaningful ? "border-cleared/50" : "border-hairline-strong",
-              "focus-within:border-cargo",
+              "focus-within:border-teal",
             )}
           >
             <Link2
