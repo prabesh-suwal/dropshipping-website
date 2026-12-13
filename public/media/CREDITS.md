@@ -22,7 +22,7 @@ Sponsored iStock/Getty results that appear in Unsplash search listings are
 
 ## Replacing these
 
-These are placeholders standing in for HAMROCARGO's own photography. Pictures
+These are placeholders standing in for Droppershub's own photography. Pictures
 of the actual Guangzhou warehouse, inspection bench and team will do more for
 trust than any stock library, because buyers recognise a real operation. Drop
 replacements in at the same filenames and nothing else needs to change.

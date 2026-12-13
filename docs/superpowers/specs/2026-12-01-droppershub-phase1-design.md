@@ -1,4 +1,4 @@
-# HAMROCARGO — Phase 1 Design
+# Droppershub — Phase 1 Design
 
 **Date:** 2026-12-01
 **Status:** Approved
@@ -6,7 +6,7 @@
 
 ## Purpose
 
-HAMROCARGO is a B2B China sourcing and cargo platform. A buyer anywhere in the
+Droppershub is a B2B China sourcing and cargo platform. A buyer anywhere in the
 world should be able to go from "I want this product" to a verified, itemized
 quotation without finding suppliers or freight forwarders themselves.
 
