@@ -241,7 +241,7 @@ export function QuoteWizard() {
                             : "border-hairline-strong text-ink-faint",
                       )}
                     >
-                      {state === "done" ? <Check className="size-3.5" /> : index + 1}
+                      {state === "done" ? <Check className="pop-in size-3.5" /> : index + 1}
                     </span>
                     <span className="min-w-0">
                       <span
@@ -267,14 +267,14 @@ export function QuoteWizard() {
           </ol>
         </nav>
 
-        <header className="mt-8">
+        <header key={step} className="rise-in mt-8">
           <h1 className="display text-3xl sm:text-4xl">{STEPS[step].label}</h1>
           <p className="mt-2 text-base text-ink-muted">{STEPS[step].blurb}</p>
         </header>
 
         {/* ---- Step 1: products --------------------------------- */}
         {step === 0 && (
-          <div className="mt-8 space-y-5">
+          <div className="rise-in mt-8 space-y-5" style={{ "--i": 1 } as React.CSSProperties}>
             {itemErrorCount > 0 && (
               <p className="flex items-start gap-2 rounded-sm border border-flag/30 bg-flag-wash px-4 py-3 text-sm text-flag">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -316,7 +316,7 @@ export function QuoteWizard() {
 
         {/* ---- Step 2: destination ------------------------------ */}
         {step === 1 && (
-          <div className="mt-8 space-y-7">
+          <div className="rise-in mt-8 space-y-7" style={{ "--i": 1 } as React.CSSProperties}>
             <Field
               label="Destination country"
               hint="Freight cost and duties depend on where this lands."
@@ -411,7 +411,7 @@ export function QuoteWizard() {
 
         {/* ---- Step 3: contact ---------------------------------- */}
         {step === 2 && (
-          <div className="mt-8 space-y-6">
+          <div className="rise-in mt-8 space-y-6" style={{ "--i": 1 } as React.CSSProperties}>
             <div className="grid gap-6 sm:grid-cols-2">
               <Field label="Your name" error={errors.contactName}>
                 {({ id, invalid, describedBy }) => (
