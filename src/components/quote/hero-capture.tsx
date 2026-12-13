@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useId, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ImagePlus, Link2, Loader2, TriangleAlert, X } from "lucide-react";
 import { Magnetic } from "@/components/motion/magnetic";
@@ -252,6 +253,25 @@ export function HeroCapture() {
             <p className="text-sm text-ink-muted">No account needed.</p>
           </div>
         </div>
+
+        {/* The second equal path. The card above is the sourcing path (and the
+            only orange button); this is the visit path: same width, same
+            weight of copy, a quiet button. */}
+        <Link
+          href="/china-visits"
+          className="group mt-3 flex min-h-14 max-w-xl flex-col items-start justify-between gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-onabyss backdrop-blur-sm sm:flex-row sm:items-center sm:gap-4 transition-colors hover:border-white/35 hover:bg-white/10"
+        >
+          <span>
+            <span className="block text-sm font-semibold">Visiting China for business?</span>
+            <span className="block text-sm text-onabyss-muted">
+              We host you and manage everything on the ground.
+            </span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold">
+            Plan a China visit
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </Link>
       </div>
 
       <Manifest

@@ -11,7 +11,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const LINKS = [
   { href: "/#capabilities", label: "What we do" },
-  { href: "/#network", label: "Network" },
+  { href: "/china-visits", label: "China visits" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/track", label: "Track" },
 ];
@@ -80,7 +80,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
               key={link.href}
               href={link.href}
               className={cn(
-                "relative rounded-sm px-3 py-2 text-sm font-medium transition-colors",
+                "relative whitespace-nowrap rounded-sm px-2 py-2 text-sm font-medium transition-colors lg:px-3",
                 dark
                   ? "text-onabyss-muted hover:bg-white/10 hover:text-onabyss"
                   : "text-ink-muted hover:bg-surface-sunk hover:text-ink",
