@@ -1,4 +1,5 @@
 import { Capabilities } from "@/components/home/capabilities";
+import { ChinaVisitsTeaser } from "@/components/home/china-visits-teaser";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { Faq } from "@/components/home/faq";
 import { Hero } from "@/components/home/hero";
@@ -57,6 +58,7 @@ export default function HomePage() {
         <Capabilities />
         <TradeLanes />
         <Process />
+        <ChinaVisitsTeaser />
         <QuoteSample />
         <Faq />
         <ClosingCta />

@@ -8,6 +8,7 @@ import {
   Boxes,
   ChevronLeft,
   ChevronRight,
+  Compass,
   Handshake,
   PlaneTakeoff,
   Search,
@@ -67,6 +68,12 @@ const CAPABILITIES: Capability[] = [
     title: "Freight and customs",
     body: "Express, air or sea with customs paperwork prepared, duties estimated up front and tracking that runs through to your door.",
     image: MEDIA.airFreight,
+  },
+  {
+    icon: Compass,
+    title: "China visits",
+    body: "Want to meet suppliers in person? We host you in China and manage everything on the ground: factories, interpreters, travel and inspections.",
+    image: MEDIA.cranesNight,
   },
 ];
 
