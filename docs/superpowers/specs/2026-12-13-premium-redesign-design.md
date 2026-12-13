@@ -50,13 +50,16 @@ outside the token file and the 3D scenes.
 | `--raised` | `#e8f0f3` | `#123651` |
 | `--ink` | `#123651` | `#e6f0f3` |
 | `--muted` | `#51697a` | `#8fa8b5` |
+| `--faint` (captions, meta) | `#546c7c` | `#869fb0` |
 | `--line` | `#dde6ea` | white at 10% |
-| `--teal` (brand/accent text and icons) | `#1b8589` | `#5ab5b5` |
+| `--teal` (brand/accent text and icons) | `#167378` | `#5ab5b5` |
 | `--teal-wash` | `#dff1f2` | teal at 14% |
 | `--navy-deep` (dark bands, hero) | `#0b2c4d` / `#071d36` | `#08233d` / `#051526` |
 | `--action` (main button, focus ring) | `#e8721c` | `#e8721c` |
 
-Status colours stay semantic: green for cleared/success, red for risk/error.
+Status colours stay semantic: green for cleared/success (`#0b7a5f` day, `#4cc9a4` night), red for risk/error.
+
+**Contrast adjustments made in Phase 1 (to meet WCAG AA):** day teal is `#167378` (the sampled brand teal `#2f9c9f` fails for small text); the main button uses a **navy label on the orange** (5.5:1) instead of white (3.1:1); faint text and the success green were darkened in day mode. A brighter `--teal-bright` (`#5ab5b5`) is used on the always-dark bands.
 They are not accents.
 
 Rules carried forward from the UX audit: one accent for action; at most one
