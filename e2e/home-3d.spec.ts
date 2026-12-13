@@ -23,6 +23,22 @@ test.describe("the sea vs air race", () => {
     await expect(page.locator("#network")).toContainText("8 days", { timeout: 10_000 });
   });
 
+  test("show all reveals the remaining destinations and they can be chosen", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#network").scrollIntoViewIfNeeded();
+    await expect(page.getByRole("button", { name: /Singapore/ })).toHaveCount(0);
+    const toggle = page.getByRole("button", { name: /Show all \d+ destinations/ });
+    await toggle.click();
+    const singapore = page.getByRole("button", { name: /Singapore/ });
+    await singapore.click();
+    await expect(singapore).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#network")).toContainText("Singapore", { timeout: 5_000 });
+    await expect(page.getByRole("button", { name: "Show fewer" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  });
+
   test("the sea lane takes visibly longer than the air lane", async ({ page }) => {
     await page.goto("/");
     await page.locator("#network").scrollIntoViewIfNeeded();

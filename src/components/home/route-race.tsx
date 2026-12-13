@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Plane, Ship, type LucideIcon } from "lucide-react";
+import { ChevronDown, Plane, Ship, type LucideIcon } from "lucide-react";
 import { animate, motion, useInView, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { Reveal } from "@/components/motion/reveal";
 import { useReducedMotion } from "@/components/motion/use-reduced-motion";
@@ -22,6 +22,9 @@ const ROUTES = LANES.map((lane) => ({
 
 /** Bars share one scale, so air visibly beats sea and far lanes look far. */
 const SCALE = Math.max(...ROUTES.map((r) => r.sea.max));
+
+/** Destinations shown before "Show all". Keeps the section a sensible height. */
+const INITIAL_VISIBLE = 6;
 
 const range = (r: DayRange) => `${r.min}–${r.max}`;
 
@@ -78,6 +81,8 @@ function Lane({
 export function RouteRace() {
   const [selected, setSelected] = useState(ROUTES[0].id);
   const route = ROUTES.find((r) => r.id === selected) ?? ROUTES[0];
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? ROUTES : ROUTES.slice(0, INITIAL_VISIBLE);
 
   const cardRef = useRef<HTMLDivElement>(null);
   const inView = useInView(cardRef, { once: true, amount: 0.35 });
@@ -156,10 +161,10 @@ export function RouteRace() {
             <p className="text-xs text-onband-faint">Top bar sea · bottom bar air</p>
           </div>
           <ul className="mt-3 divide-y divide-onband/10 border-y border-onband/10">
-            {ROUTES.map((r, index) => {
+            {visible.map((r, index) => {
               const active = r.id === selected;
               return (
-                <Reveal as="li" key={r.id} delay={index * 0.04}>
+                <Reveal as="li" key={r.id} delay={Math.min(index, INITIAL_VISIBLE) * 0.04}>
                   <button
                     type="button"
                     onClick={() => setSelected(r.id)}
@@ -208,6 +213,20 @@ export function RouteRace() {
               );
             })}
           </ul>
+          {ROUTES.length > INITIAL_VISIBLE && (
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md px-1 font-mono text-xs uppercase tracking-[0.16em] text-band-accent transition-colors hover:text-onband"
+            >
+              {showAll ? "Show fewer" : `Show all ${ROUTES.length} destinations`}
+              <ChevronDown
+                className={cn("size-4 transition-transform", showAll && "rotate-180")}
+                aria-hidden
+              />
+            </button>
+          )}
         </div>
       </div>
     </section>

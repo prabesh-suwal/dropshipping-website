@@ -25,6 +25,16 @@ export const LANES: Lane[] = [
   { id: "jebel-ali", label: "Jebel Ali", region: "Middle East", lat: 25.0, lon: 55.06, sea: "16–22 days", air: "4–6 days" },
   { id: "kathmandu", label: "Kathmandu", region: "Nepal", lat: 27.72, lon: 85.32, sea: "25–35 days", air: "5–9 days" },
   { id: "sydney", label: "Sydney", region: "Australia", lat: -33.87, lon: 151.21, sea: "18–24 days", air: "5–8 days" },
+  { id: "london", label: "London", region: "UK", lat: 51.5, lon: 0.0, sea: "30–38 days", air: "5–8 days" },
+  { id: "singapore", label: "Singapore", region: "South-East Asia", lat: 1.29, lon: 103.85, sea: "5–8 days", air: "2–4 days" },
+  { id: "tokyo", label: "Tokyo", region: "Japan", lat: 35.68, lon: 139.69, sea: "4–7 days", air: "2–4 days" },
+  { id: "mumbai", label: "Mumbai", region: "India", lat: 19.08, lon: 72.88, sea: "14–20 days", air: "3–6 days" },
+  { id: "istanbul", label: "Istanbul", region: "Turkey", lat: 41.01, lon: 28.98, sea: "28–35 days", air: "5–8 days" },
+  { id: "johannesburg", label: "Johannesburg", region: "South Africa", lat: -26.2, lon: 28.05, sea: "25–32 days", air: "5–8 days" },
+  { id: "lagos", label: "Lagos", region: "West Africa", lat: 6.52, lon: 3.38, sea: "35–45 days", air: "6–10 days" },
+  { id: "toronto", label: "Toronto", region: "Canada", lat: 43.65, lon: -79.38, sea: "30–38 days", air: "5–8 days" },
+  { id: "sao-paulo", label: "São Paulo", region: "Brazil", lat: -23.55, lon: -46.63, sea: "35–45 days", air: "6–10 days" },
+  { id: "auckland", label: "Auckland", region: "New Zealand", lat: -36.85, lon: 174.76, sea: "20–28 days", air: "5–8 days" },
 ];
 
 const rad = (d: number) => (d * Math.PI) / 180;
