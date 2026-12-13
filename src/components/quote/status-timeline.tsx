@@ -48,13 +48,17 @@ export function StatusTimeline({ status }: { status: RequestStatus }) {
         const last = index === STAGES.length - 1;
 
         return (
-          <li key={stage.key} className="relative flex gap-4 pb-6 last:pb-0">
+          <li
+            key={stage.key}
+            className="rise-in relative flex gap-4 pb-6 last:pb-0"
+            style={{ "--i": index } as React.CSSProperties}
+          >
             {!last && (
               <span
                 aria-hidden
                 className={cn(
                   "absolute left-[11px] top-6 h-[calc(100%-1rem)] w-px",
-                  done ? "bg-cleared/40" : "bg-hairline",
+                  done ? "fill-down bg-cleared/40" : "bg-hairline",
                 )}
               />
             )}
@@ -71,9 +75,15 @@ export function StatusTimeline({ status }: { status: RequestStatus }) {
               )}
             >
               {done ? (
-                <Check className="size-3 text-paper" strokeWidth={3} />
+                <Check className="pop-in size-3 text-paper" strokeWidth={3} />
               ) : current ? (
-                <span className="size-2 rounded-full bg-ink" />
+                <>
+                  <span className="size-2 rounded-full bg-ink" />
+                  <span
+                    aria-hidden
+                    className="absolute inset-[-2px] animate-ping rounded-full border-2 border-ink opacity-25"
+                  />
+                </>
               ) : null}
             </span>
 

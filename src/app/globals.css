@@ -308,3 +308,46 @@ html[data-theme="dark"] {
     animation: none !important;
   }
 }
+
+/* ---- Entrance utilities for server components -------------------------
+   Pure CSS so a page can animate without client JS or hydration risk.
+   `both` fill keeps the first frame hidden during the stagger delay and the
+   last frame in place afterwards. Set `--i` inline to stagger siblings. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fill-down {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.rise-in,
+.pop-in,
+.fill-down {
+  animation-fill-mode: both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.rise-in { animation-name: rise-in; animation-duration: 420ms; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+.pop-in { animation-name: pop-in; animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+.fill-down { animation-name: fill-down; animation-duration: 420ms; animation-timing-function: ease-out; transform-origin: top; }
+/* Needs pathLength={1} on the SVG path. */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 520ms ease-out forwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .pop-in, .fill-down, .draw {
+    animation-delay: 0s !important;
+  }
+}
