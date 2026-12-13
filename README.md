@@ -1,4 +1,4 @@
-# HAMROCARGO
+# Droppershub
 
 B2B China sourcing and cargo platform. A buyer sends a product link, photo or
 video; we source it, inspect it and ship it, under one itemised quote.
@@ -7,18 +7,27 @@ video; we source it, inspect it and ship it, under one itemised quote.
 pastes a link or drops media, completes a three-step wizard, and the request
 lands in an operations console where staff build and send an itemised
 quotation. No accounts, no marketplace, no payments yet — see
-[the design spec](docs/superpowers/specs/2026-12-01-hamrocargo-phase1-design.md)
+[the design spec](docs/superpowers/specs/2026-12-01-droppershub-phase1-design.md)
 for what is deliberately out of scope and why.
 
 ## Running it
 
 ```bash
 npm install
-cp .env.example .env     # then fill in ADMIN_PASSWORD and ADMIN_SESSION_SECRET
-npm run db:up            # Postgres 17 in Docker, host port 5433
+cp .env.example .env     # then fill in DATABASE_URL, ADMIN_PASSWORD, ADMIN_SESSION_SECRET
 npm run db:migrate
 npm run dev
 ```
+
+The database is the machine's own PostgreSQL (port 5432), not a container. Create
+the role and database once:
+
+```bash
+sudo -u postgres psql -c "CREATE USER droppershub WITH PASSWORD '<password>'" \
+                      -c "CREATE DATABASE droppershub OWNER droppershub"
+```
+
+Use that password in `DATABASE_URL`.
 
 Generate the two admin secrets with `openssl rand -base64 32`. Without them
 `/admin` tells you it is unconfigured rather than letting anyone in.
@@ -31,6 +40,12 @@ Generate the two admin secrets with `openssl rand -base64 32`. Without them
 | `/track` | Look up a request by reference |
 | `/how-it-works` | Process explanation |
 | `/admin` | Operations console (password-gated) |
+
+## Deployment
+
+See [docs/deployment.md](docs/deployment.md) for the Ubuntu production
+deployment: the app in Docker, PostgreSQL on the OS, Nginx + HTTPS, and how
+uploads/volumes are handled.
 
 ## Checks
 
@@ -110,7 +125,7 @@ connections before treating them as the truth.
 
 - **The photography is placeholder.** Eight Unsplash images stand in, used
   under a licence that permits commercial use; provenance for each is in
-  `public/media/CREDITS.md`. Replace them with HAMROCARGO's own Guangzhou
+  `public/media/CREDITS.md`. Replace them with Droppershub's own Guangzhou
   warehouse, inspection bench and team — a real operation photographs better
   than any stock library, and buyers can tell. Same filenames, nothing else
   changes.

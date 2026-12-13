@@ -1,0 +1,13 @@
+services:
+  app:
+    image: ${IMAGE:-ghcr.io/process-management/build_deployment/droppershub}:${TAG:-latest}
+    container_name: droppershub-app
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - /var/lib/droppershub/uploads:/data/uploads

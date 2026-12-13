@@ -8,8 +8,6 @@ const nextConfig: NextConfig = {
     // actually counts.
     qualities: [62, 75],
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
