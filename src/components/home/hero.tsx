@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { HeroCapture } from "@/components/quote/hero-capture";
-import { RouteField } from "@/components/visuals/route-field";
+import { SceneCanvas } from "@/components/scene/scene-canvas";
 import { MEDIA } from "@/lib/media";
 
 export function Hero() {
@@ -30,7 +30,9 @@ export function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_18%,rgba(237,242,249,0.10),transparent_55%)]" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-abyss to-transparent" />
 
-      <RouteField className="pointer-events-none absolute inset-0 size-full opacity-80" />
+      {/* Right-hand side of the hero, behind the content. On narrow screens it
+          sits low and behind the copy so it never fights the headline. */}
+      <SceneCanvas className="pointer-events-none absolute -right-[22%] top-[6%] h-[62%] w-[88%] opacity-70 sm:-right-[10%] sm:h-[80%] sm:w-[60%] sm:opacity-100 lg:right-[14%] lg:top-1/2 lg:h-[92%] lg:w-[44%] lg:-translate-y-1/2" />
 
       <div className="relative mx-auto max-w-[1320px] px-4 py-20 sm:px-6 lg:py-28">
         <HeroCapture />

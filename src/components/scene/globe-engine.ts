@@ -20,8 +20,8 @@ export interface GlobeEngine {
 
 const R = 1.5;
 const TEAL = 0x5ab5b5;
-const NAVY = 0x0b2c4d;
-const DEEP = 0x071d36;
+const NAVY = 0x14507a;
+const DEEP = 0x0b3a5c;
 const ICE = 0xe6ffff;
 
 const GLOW_VERTEX = `
@@ -34,8 +34,9 @@ const GLOW_VERTEX = `
 const GLOW_FRAGMENT = `
   varying vec3 vN;
   void main() {
-    float i = pow(max(0.72 - dot(vN, vec3(0.0, 0.0, 1.0)), 0.0), 3.0);
-    gl_FragColor = vec4(0.35, 0.71, 0.71, 1.0) * clamp(i * 1.6, 0.0, 1.0);
+    // Back faces only: bright where they meet the planet, fading to the rim.
+    float i = pow(smoothstep(0.25, -0.5, vN.z), 1.6);
+    gl_FragColor = vec4(0.35, 0.71, 0.71, 1.0) * i * 0.85;
   }
 `;
 
@@ -84,7 +85,7 @@ export function createGlobeEngine(
       roughness: 0.85,
       metalness: 0.1,
       emissive: DEEP,
-      emissiveIntensity: 0.6,
+      emissiveIntensity: 0.9,
     }),
   );
   world.add(body);
@@ -109,10 +110,10 @@ export function createGlobeEngine(
         geo,
         new THREE.PointsMaterial({
           color: TEAL,
-          size: 0.018,
+          size: 0.024,
           sizeAttenuation: true,
           transparent: true,
-          opacity: 0.7,
+          opacity: 0.95,
         }),
       ),
     );
@@ -120,7 +121,7 @@ export function createGlobeEngine(
 
   // Atmosphere: a slightly larger back-faced sphere with a fresnel rim.
   const glow = new THREE.Mesh(
-    new THREE.SphereGeometry(R * 1.12, 64, 64),
+    new THREE.SphereGeometry(R * 1.17, 64, 64),
     new THREE.ShaderMaterial({
       vertexShader: GLOW_VERTEX,
       fragmentShader: GLOW_FRAGMENT,
@@ -155,7 +156,7 @@ export function createGlobeEngine(
     const points = arcPoints(ORIGIN, lane, { segments: 96, radius: R, lift: 0.28 }).map(toVec);
     const geometry = new THREE.BufferGeometry().setFromPoints(points);
 
-    const baseMaterial = new THREE.LineBasicMaterial({ color: TEAL, transparent: true, opacity: 0.28 });
+    const baseMaterial = new THREE.LineBasicMaterial({ color: TEAL, transparent: true, opacity: 0.5 });
     const litMaterial = new THREE.LineBasicMaterial({ color: ICE, transparent: true, opacity: 0.95 });
     const base = new THREE.Line(geometry, baseMaterial);
     const lit = new THREE.Line(geometry.clone(), litMaterial);
@@ -215,6 +216,8 @@ export function createGlobeEngine(
   let spin = 0;
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   let zoom = 7;
+  // Narrow boxes (phones) must pull the camera back or the planet is cropped.
+  let fit = 1;
   let running = false;
   let frame = 0;
   let last = 0;
@@ -233,6 +236,7 @@ export function createGlobeEngine(
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    fit = Math.max(1, 0.86 / camera.aspect);
   }
   resize();
 
@@ -251,12 +255,12 @@ export function createGlobeEngine(
       const f = focusRotation(journey.focus);
       targetX = f.x;
       targetY = f.y;
-      targetZoom = journey.zoom;
+      targetZoom = journey.zoom * fit;
     } else {
       spin += dt * 0.08;
       targetX = 0.35;
       targetY = -2.0 + spin; // starts with Asia turning into view
-      targetZoom = 7;
+      targetZoom = 7.6 * fit;
     }
     if (snapNext) {
       world.rotation.set(targetX, targetY, 0);
@@ -294,7 +298,7 @@ export function createGlobeEngine(
           arc.head.position.copy(arc.points[Math.min(count - 1, n - 1)]);
         }
       } else {
-        arc.baseMaterial.opacity = 0.3;
+        arc.baseMaterial.opacity = 0.5;
         arc.lit.visible = false;
         arc.head.visible = true;
         const phase = (t * 0.12 + LANES.findIndex((l) => l.id === arc.id) * 0.17) % 1;
