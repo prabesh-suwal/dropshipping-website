@@ -4,6 +4,7 @@ import {
   generateReference,
   isValidReference,
   normalizeReference,
+  referenceStatus,
 } from "./reference";
 
 describe("generateReference", () => {
@@ -52,4 +53,29 @@ describe("isValidReference", () => {
     "rejects %j",
     (input) => expect(isValidReference(input)).toBe(false),
   );
+});
+
+describe("referenceStatus", () => {
+  it("is empty for blank input", () => {
+    expect(referenceStatus("")).toBe("empty");
+    expect(referenceStatus("   ")).toBe("empty");
+  });
+
+  it("is valid for a reference however it was typed", () => {
+    expect(referenceStatus("HC-2026-K4R9TQ")).toBe("valid");
+    expect(referenceStatus("hc2026k4r9tq")).toBe("valid");
+    expect(referenceStatus(" hc 2026 k4r9tq ")).toBe("valid");
+  });
+
+  it("is partial while it could still become a reference", () => {
+    for (const typing of ["H", "HC", "HC-20", "HC-2026", "HC-2026-K4R"]) {
+      expect(referenceStatus(typing)).toBe("partial");
+    }
+  });
+
+  it("is invalid once it cannot become a reference", () => {
+    for (const bad of ["ABC", "HC-2026-K4R9TQX", "HC-2026-K4R9TO", "HC-2026-K4RO", "12345"]) {
+      expect(referenceStatus(bad)).toBe("invalid");
+    }
+  });
 });

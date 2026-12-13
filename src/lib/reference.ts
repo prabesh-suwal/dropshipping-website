@@ -35,3 +35,21 @@ export function normalizeReference(input: string): string {
 export function isValidReference(input: string): boolean {
   return REFERENCE_PATTERN.test(normalizeReference(input));
 }
+
+export type ReferenceStatus = "empty" | "partial" | "valid" | "invalid";
+
+/**
+ * Where a half-typed reference stands, for feedback while the buyer types.
+ * "partial" means it could still become valid, so it must not be flagged.
+ */
+export function referenceStatus(input: string): ReferenceStatus {
+  const trimmed = input.trim();
+  if (!trimmed) return "empty";
+  if (isValidReference(trimmed)) return "valid";
+
+  const compact = trimmed.toUpperCase().replace(/[\s-]/g, "");
+  const couldGrow =
+    compact.length < 12 &&
+    /^(H|HC\d{0,4}|HC\d{4}[0-9ABCDEFGHJKMNPQRSTVWXYZ]{0,5})$/.test(compact);
+  return couldGrow ? "partial" : "invalid";
+}
