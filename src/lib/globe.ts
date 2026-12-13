@@ -29,7 +29,6 @@ export const LANES: Lane[] = [
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const deg = (r: number) => (r * 180) / Math.PI;
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 /** lon 0, lat 0 faces +z (toward the camera); +x is east, +y is north. */
 export function latLonToVector(p: LatLon, radius = 1): Vec3 {
@@ -78,38 +77,4 @@ export function arcPoints(
     out.push(latLonToVector(slerpLatLon(a, b, t), r));
   }
   return out;
-}
-
-/**
- * Euler "XYZ" rotation (radians) of the globe group that turns `p` to face
- * the camera: first spin by -lon about y, then tilt by lat about x.
- */
-export function focusRotation(p: LatLon): { x: number; y: number } {
-  return { x: rad(p.lat), y: -rad(p.lon) };
-}
-
-export function smoothstep(e0: number, e1: number, x: number): number {
-  const t = clamp01((x - e0) / (e1 - e0));
-  return t * t * (3 - 2 * t);
-}
-
-export interface JourneyState {
-  /** Where the camera looks: it follows the head of the shipment. */
-  focus: LatLon;
-  /** Camera distance: pulled back mid-crossing, close at both ends. */
-  zoom: number;
-  /** 0 = at the factory, 1 = delivered. */
-  arcT: number;
-  stage: 0 | 1 | 2 | 3;
-}
-
-export function journeyState(progress: number, dest: LatLon, origin: LatLon = ORIGIN): JourneyState {
-  const p = clamp01(progress);
-  const arcT = smoothstep(0.2, 0.85, p);
-  return {
-    focus: slerpLatLon(origin, dest, arcT),
-    zoom: 6.4 + 2.2 * Math.sin(Math.PI * arcT),
-    arcT,
-    stage: Math.min(3, Math.floor(p * 4)) as 0 | 1 | 2 | 3,
-  };
 }

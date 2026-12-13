@@ -1,43 +1,49 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("with motion and WebGL", () => {
-  test("the hero canvas is created and the journey pins", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("canvas").first()).toBeAttached();
+test("the hero globe canvas is created", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("canvas").first()).toBeAttached();
+});
 
-    // The static schematic renders first; the pinned scene replaces it once the
-    // device is known to be capable.
-    await expect(page.getByRole("button", { name: "Rotterdam" })).toBeAttached();
-    await page.locator("#network").scrollIntoViewIfNeeded();
-    // The pinned track is much taller than the viewport.
-    const height = await page
-      .locator("#network > div")
-      .first()
-      .evaluate((el) => el.getBoundingClientRect().height);
-    expect(height).toBeGreaterThan(2000);
-    await expect(page.getByRole("button", { name: "Rotterdam" })).toBeVisible();
-  });
-
-  test("choosing a destination marks it pressed", async ({ page }) => {
+test.describe("the sea vs air race", () => {
+  test("choosing a destination marks it pressed and re-runs the race to its numbers", async ({
+    page,
+  }) => {
     await page.goto("/");
-    await expect(page.getByRole("button", { name: "Sydney" })).toBeAttached();
     await page.locator("#network").scrollIntoViewIfNeeded();
-    const sydney = page.getByRole("button", { name: "Sydney" });
+    const sydney = page.getByRole("button", { name: /Sydney/ });
     await sydney.click();
     await expect(sydney).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: /Rotterdam/ })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    // The counters climb to the slowest typical transit time for the lane.
+    await expect(page.locator("#network")).toContainText("24 days", { timeout: 10_000 });
+    await expect(page.locator("#network")).toContainText("8 days", { timeout: 10_000 });
+  });
+
+  test("the sea lane takes visibly longer than the air lane", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#network").scrollIntoViewIfNeeded();
+    // Partway through the default lane (Rotterdam: air 8 days, sea 38 days) the
+    // air counter has finished while the sea counter is still climbing.
+    await expect(page.locator("#network")).toContainText("8 days", { timeout: 6_000 });
+    await expect(page.locator("#network")).not.toContainText("38 days");
+    await expect(page.locator("#network")).toContainText("38 days", { timeout: 10_000 });
   });
 });
 
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
-  test("shows the static schematic and never pins", async ({ page }) => {
+  test("the race rests at the finish with every number shown", async ({ page }) => {
     await page.goto("/");
     const network = page.locator("#network");
     await network.scrollIntoViewIfNeeded();
-    await expect(network.getByText("Rotterdam").first()).toBeVisible();
-    const height = await network.evaluate((el) => el.getBoundingClientRect().height);
-    expect(height).toBeLessThan(1400);
+    await expect(network).toContainText("38 days");
+    await expect(network).toContainText("8 days");
+    await expect(network.getByText("Los Angeles")).toBeVisible();
   });
 });
 

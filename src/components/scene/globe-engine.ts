@@ -3,17 +3,12 @@ import {
   LANES,
   ORIGIN,
   arcPoints,
-  focusRotation,
   latLonToVector,
   vectorToLatLon,
-  type JourneyState,
 } from "@/lib/globe";
 import { isLand } from "@/lib/land-mask";
 
 export interface GlobeEngine {
-  /** A journey state drives the camera and the highlighted arc; null = hero mode. */
-  setJourney(state: JourneyState | null): void;
-  setDestination(id: string): void;
   resize(): void;
   start(): void;
   stop(): void;
@@ -46,20 +41,15 @@ const toVec = (p: { x: number; y: number; z: number }) => new THREE.Vector3(p.x,
 
 interface Arc {
   id: string;
-  lit: THREE.Line;
-  litMaterial: THREE.LineBasicMaterial;
-  baseMaterial: THREE.LineBasicMaterial;
   points: THREE.Vector3[];
   head: THREE.Mesh;
 }
 
 export function createGlobeEngine(
   canvas: HTMLCanvasElement,
-  opts: { maxDpr?: number; shiftX?: number } = {},
+  opts: { maxDpr?: number } = {},
 ): GlobeEngine {
   const maxDpr = opts.maxDpr ?? 1.75;
-  // Fraction of the visible width to push the planet right, to clear copy on its left.
-  const shiftX = opts.shiftX ?? 0;
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -156,18 +146,15 @@ export function createGlobeEngine(
   ring.lookAt(originPos.clone().multiplyScalar(2));
   world.add(ring);
 
-  // One faint base arc per lane, one bright arc revealed by draw range, and a
-  // bead that rides it.
+  // One arc per lane with a bead riding it.
   const arcs: Arc[] = LANES.map((lane) => {
     const points = arcPoints(ORIGIN, lane, { segments: 96, radius: R, lift: 0.28 }).map(toVec);
     const geometry = new THREE.BufferGeometry().setFromPoints(points);
 
-    const baseMaterial = new THREE.LineBasicMaterial({ color: TEAL, transparent: true, opacity: 0.5 });
-    const litMaterial = new THREE.LineBasicMaterial({ color: ICE, transparent: true, opacity: 0.95 });
-    const base = new THREE.Line(geometry, baseMaterial);
-    const lit = new THREE.Line(geometry.clone(), litMaterial);
-    lit.geometry.setDrawRange(0, 0);
-    lit.visible = false;
+    const base = new THREE.Line(
+      geometry,
+      new THREE.LineBasicMaterial({ color: TEAL, transparent: true, opacity: 0.5 }),
+    );
 
     const head = new THREE.Mesh(
       new THREE.SphereGeometry(0.04, 12, 12),
@@ -181,8 +168,8 @@ export function createGlobeEngine(
     );
     city.position.copy(end);
 
-    world.add(base, lit, head, city);
-    return { id: lane.id, lit, litMaterial, baseMaterial, points, head };
+    world.add(base, head, city);
+    return { id: lane.id, points, head };
   });
 
   // Containers and boxes drifting around the planet, independent of its spin.
@@ -216,12 +203,8 @@ export function createGlobeEngine(
   }
 
   // ---- State -------------------------------------------------------------
-  let journey: JourneyState | null = null;
-  let activeId = LANES[0].id;
-  let snapNext = true;
   let spin = 0;
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-  let zoom = 7;
   // Narrow boxes (phones) must pull the camera back or the planet is cropped.
   let fit = 1;
   let running = false;
@@ -253,34 +236,10 @@ export function createGlobeEngine(
     const t = now / 1000;
     const ease = 1 - Math.pow(0.001, dt); // frame-rate independent smoothing
 
-    // Where the planet should face.
-    let targetX: number;
-    let targetY: number;
-    let targetZoom: number;
-    if (journey) {
-      const f = focusRotation(journey.focus);
-      targetX = f.x;
-      targetY = f.y;
-      targetZoom = journey.zoom * fit;
-    } else {
-      spin += dt * 0.08;
-      targetX = 0.35;
-      targetY = -2.0 + spin; // starts with Asia turning into view
-      targetZoom = 7.6 * fit;
-    }
-    if (snapNext) {
-      world.rotation.set(targetX, targetY, 0);
-      zoom = targetZoom;
-      snapNext = false;
-    } else {
-      world.rotation.x += (targetX - world.rotation.x) * ease;
-      world.rotation.y += (targetY - world.rotation.y) * ease;
-      zoom += (targetZoom - zoom) * ease;
-    }
-    camera.position.z = zoom;
-    // Only shift on wide boxes; on a phone the copy sits above, not beside.
-    const visibleWidth = 2 * zoom * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
-    scene.position.x = camera.aspect > 1.2 ? shiftX * visibleWidth : 0;
+    // Slow spin that starts with Asia turning into view.
+    spin += dt * 0.08;
+    world.rotation.set(0.35, -2.0 + spin, 0);
+    camera.position.z = 7.6 * fit;
 
     // Pointer parallax tilts the whole scene a little.
     pointer.sx += (pointer.x - pointer.sx) * ease;
@@ -293,32 +252,14 @@ export function createGlobeEngine(
     ring.scale.setScalar(1 + pulse * 2.6);
     (ring.material as THREE.MeshBasicMaterial).opacity = 0.8 * (1 - pulse);
 
-    // Arcs and beads.
+    // Beads travelling out along each lane, staggered so they never move as one.
     for (const arc of arcs) {
-      const isActive = arc.id === activeId;
-      const count = arc.points.length;
-      if (journey) {
-        arc.baseMaterial.opacity = isActive ? 0.45 : 0.1;
-        arc.lit.visible = isActive;
-        arc.head.visible = isActive;
-        if (isActive) {
-          const n = Math.max(2, Math.floor(journey.arcT * (count - 1)) + 1);
-          arc.lit.geometry.setDrawRange(0, n);
-          arc.head.position.copy(arc.points[Math.min(count - 1, n - 1)]);
-        }
-      } else {
-        arc.baseMaterial.opacity = 0.5;
-        arc.lit.visible = false;
-        arc.head.visible = true;
-        const phase = (t * 0.12 + LANES.findIndex((l) => l.id === arc.id) * 0.17) % 1;
-        arc.head.position.copy(arc.points[Math.floor(phase * (count - 1))]);
-      }
+      const phase = (t * 0.12 + LANES.findIndex((l) => l.id === arc.id) * 0.17) % 1;
+      arc.head.position.copy(arc.points[Math.floor(phase * (arc.points.length - 1))]);
     }
 
-    // Floating containers: decoration for the hero, noise during the journey.
+    // Floating containers.
     for (const f of floaters) {
-      f.mesh.visible = !journey;
-      if (journey) continue;
       const a = f.phase + t * f.speed;
       f.mesh.position.set(
         Math.cos(a) * f.radius,
@@ -334,14 +275,6 @@ export function createGlobeEngine(
   }
 
   return {
-    setJourney(state) {
-      if (state && !journey) snapNext = true;
-      if (!state && journey) snapNext = false;
-      journey = state;
-    },
-    setDestination(id) {
-      activeId = id;
-    },
     resize,
     start() {
       if (running) return;

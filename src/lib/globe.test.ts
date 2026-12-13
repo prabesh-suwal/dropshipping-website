@@ -3,11 +3,8 @@ import {
   LANES,
   ORIGIN,
   arcPoints,
-  focusRotation,
-  journeyState,
   latLonToVector,
   slerpLatLon,
-  smoothstep,
   vectorToLatLon,
 } from "./globe";
 
@@ -64,59 +61,5 @@ describe("arcPoints", () => {
   it("lifts off the surface in the middle", () => {
     const mid = pts[16];
     expect(Math.hypot(mid.x, mid.y, mid.z)).toBeGreaterThan(1.5 * 1.2);
-  });
-});
-
-describe("focusRotation", () => {
-  // Rotates a point by Rx(x) * Ry(y), the order three.js applies to Euler "XYZ".
-  function rotate(v: { x: number; y: number; z: number }, r: { x: number; y: number }) {
-    const cy = Math.cos(r.y), sy = Math.sin(r.y);
-    const x1 = v.x * cy + v.z * sy;
-    const z1 = -v.x * sy + v.z * cy;
-    const cx = Math.cos(r.x), sx = Math.sin(r.x);
-    return { x: x1, y: v.y * cx - z1 * sx, z: v.y * sx + z1 * cx };
-  }
-
-  it("turns any place to face the camera (+z)", () => {
-    for (const p of [ORIGIN, ...LANES]) {
-      const out = rotate(latLonToVector(p), focusRotation(p));
-      close(out.x, 0, 1e-9); close(out.y, 0, 1e-9); close(out.z, 1, 1e-9);
-    }
-  });
-});
-
-describe("smoothstep", () => {
-  it("clamps and eases", () => {
-    expect(smoothstep(0.2, 0.8, 0)).toBe(0);
-    expect(smoothstep(0.2, 0.8, 1)).toBe(1);
-    close(smoothstep(0.2, 0.8, 0.5), 0.5);
-  });
-});
-
-describe("journeyState", () => {
-  const dest = LANES[2];
-
-  it("starts at the factory and ends at the destination", () => {
-    const s0 = journeyState(0, dest);
-    expect(s0.stage).toBe(0);
-    expect(s0.arcT).toBe(0);
-    close(s0.focus.lat, ORIGIN.lat, 1e-9);
-    close(s0.zoom, 6.4, 1e-6);
-
-    const s1 = journeyState(1, dest);
-    expect(s1.stage).toBe(3);
-    expect(s1.arcT).toBe(1);
-    close(s1.focus.lon, dest.lon, 1e-6);
-    close(s1.zoom, 6.4, 1e-6);
-  });
-
-  it("zooms out in the middle of the crossing and clamps bad input", () => {
-    expect(journeyState(0.525, dest).zoom).toBeGreaterThan(8);
-    expect(journeyState(-3, dest).stage).toBe(0);
-    expect(journeyState(9, dest).stage).toBe(3);
-  });
-
-  it("steps through four stages", () => {
-    expect([0.1, 0.3, 0.6, 0.9].map((p) => journeyState(p, dest).stage)).toEqual([0, 1, 2, 3]);
   });
 });

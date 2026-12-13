@@ -3,8 +3,8 @@ import { ChinaVisitsTeaser } from "@/components/home/china-visits-teaser";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { Faq } from "@/components/home/faq";
 import { Hero } from "@/components/home/hero";
-import { Journey } from "@/components/home/journey";
 import { Process } from "@/components/home/process";
+import { RouteRace } from "@/components/home/route-race";
 import { QuoteSample } from "@/components/home/quote-sample";
 import { Stats } from "@/components/home/stats";
 import { SiteFooter } from "@/components/site/footer";
@@ -56,7 +56,7 @@ export default function HomePage() {
         </section>
 
         <Capabilities />
-        <Journey />
+        <RouteRace />
         <Process />
         <ChinaVisitsTeaser />
         <QuoteSample />
