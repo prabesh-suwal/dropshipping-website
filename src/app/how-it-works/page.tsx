@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button";
+import { StageList } from "@/components/how/stage-list";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { MARKETPLACE_LABELS } from "@/lib/sourcing/parse-link";
@@ -55,22 +56,7 @@ export default function HowItWorksPage() {
         </div>
 
         {/* ---- Stages ------------------------------------------ */}
-        <ol className="mt-16 border-t border-hairline">
-          {STAGES.map((stage, index) => (
-            <li
-              key={stage.label}
-              className="grid gap-x-10 gap-y-3 border-b border-hairline py-9 md:grid-cols-[4rem_minmax(0,22rem)_minmax(0,1fr)]"
-            >
-              <span className="font-mono text-xs tracking-[0.16em] text-ink">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h2 className="font-display text-xl font-bold tracking-[-0.015em] text-ink">
-                {stage.label}
-              </h2>
-              <p className="text-base leading-relaxed text-ink-muted">{stage.body}</p>
-            </li>
-          ))}
-        </ol>
+        <StageList stages={STAGES} />
 
         {/* ---- Sources ----------------------------------------- */}
         <section id="sources" className="scroll-mt-24 pt-20" aria-labelledby="sources-heading">
