@@ -11,8 +11,8 @@ import { cn } from "@/lib/cn";
  * cannot afford.
  */
 export function LogoMark({ className, onDark }: { className?: string; onDark?: boolean }) {
-  const body = onDark ? "var(--color-onabyss)" : "var(--color-ink)";
-  const top = onDark ? "var(--color-teal-bright)" : "var(--color-teal)";
+  const body = onDark ? "var(--color-onband)" : "var(--color-ink)";
+  const top = onDark ? "var(--color-band-accent)" : "var(--color-teal)";
 
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={cn("size-6", className)}>
@@ -37,11 +37,11 @@ export function Logo({ className, onDark }: { className?: string; onDark?: boole
       <span
         className={cn(
           "font-display text-base font-extrabold tracking-[-0.01em] transition-colors sm:text-base",
-          onDark ? "text-onabyss" : "text-ink",
+          onDark ? "text-onband" : "text-ink",
         )}
       >
         Droppers
-        <span className={cn("font-semibold", onDark ? "text-teal-bright" : "text-teal")}>
+        <span className={cn("font-semibold", onDark ? "text-band-accent" : "text-teal")}>
           hub
         </span>
       </span>

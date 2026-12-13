@@ -15,9 +15,9 @@ export function VisitEnquiry({ className }: { className?: string }) {
     );
   }
   return (
-    <p className="max-w-md rounded-md border border-white/20 bg-white/5 p-4 text-left text-sm text-onabyss-muted">
+    <p className="max-w-md rounded-md border border-onband/20 bg-onband/5 p-4 text-left text-sm text-onband-muted">
       Visit enquiries are opening soon. In the meantime,{" "}
-      <Link href="/quote" className="font-medium text-onabyss underline underline-offset-4">
+      <Link href="/quote" className="font-medium text-onband underline underline-offset-4">
         send us a sourcing request
       </Link>{" "}
       and mention your trip in the notes.

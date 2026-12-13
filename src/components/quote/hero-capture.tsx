@@ -101,13 +101,13 @@ export function HeroCapture() {
     <div>
         <p className="eyebrow">Sourcing · Inspection · Freight</p>
 
-        <h1 className="display mt-6 text-4xl text-onabyss sm:text-5xl lg:text-6xl">
+        <h1 className="display mt-6 text-4xl text-onband sm:text-5xl lg:text-6xl">
           Send us the link.
           <br />
-          <span className="text-onabyss-muted">We&rsquo;ll handle China.</span>
+          <span className="text-onband-muted">We&rsquo;ll handle China.</span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-onabyss-muted">
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-onband-muted">
           Paste a product from 1688, Taobao or Alibaba — or just drop a photo or a video of what you
           want. We find the supplier, negotiate, inspect the goods and ship them to your door under
           one itemised quote.
@@ -130,7 +130,7 @@ export function HeroCapture() {
           }}
           className={cn(
             "mt-9 max-w-xl rounded-lg border bg-surface p-5 shadow-lift transition-shadow sm:p-6",
-            dragging ? "border-ink ring-2 ring-ink/40" : "border-white/10",
+            dragging ? "border-ink ring-2 ring-ink/40" : "border-onband/10",
           )}
         >
           <label htmlFor={inputId} className="eyebrow">
@@ -283,11 +283,11 @@ export function HeroCapture() {
             weight of copy, a quiet button. */}
         <Link
           href="/china-visits"
-          className="group mt-3 flex min-h-14 max-w-xl flex-col items-start justify-between gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-onabyss backdrop-blur-sm sm:flex-row sm:items-center sm:gap-4 transition-colors hover:border-white/35 hover:bg-white/10"
+          className="group mt-3 flex min-h-14 max-w-xl flex-col items-start justify-between gap-2 rounded-lg border border-onband/20 bg-onband/5 px-5 py-3 text-onband backdrop-blur-sm sm:flex-row sm:items-center sm:gap-4 transition-colors hover:border-onband/35 hover:bg-onband/10"
         >
           <span>
             <span className="block text-sm font-semibold">Visiting China for business?</span>
-            <span className="block text-sm text-onabyss-muted">
+            <span className="block text-sm text-onband-muted">
               We host you and manage everything on the ground.
             </span>
           </span>

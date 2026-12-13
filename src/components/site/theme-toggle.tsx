@@ -68,7 +68,7 @@ export function ThemeToggle({ className, onDark }: { className?: string; onDark?
       className={cn(
         "grid size-11 shrink-0 place-items-center rounded-full transition-colors",
         onDark
-          ? "text-onabyss-muted hover:bg-white/10 hover:text-onabyss"
+          ? "text-onband-muted hover:bg-onband/10 hover:text-onband"
           : "text-ink-muted hover:bg-surface-sunk hover:text-ink",
         className,
       )}

@@ -82,7 +82,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
               className={cn(
                 "relative whitespace-nowrap rounded-sm px-2 py-2 text-sm font-medium transition-colors lg:px-3",
                 dark
-                  ? "text-onabyss-muted hover:bg-white/10 hover:text-onabyss"
+                  ? "text-onband-muted hover:bg-onband/10 hover:text-onband"
                   : "text-ink-muted hover:bg-surface-sunk hover:text-ink",
               )}
             >
@@ -102,7 +102,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
               size="sm"
               variant="secondary"
               className={cn(
-                dark && "border-white/25 bg-white/5 text-onabyss hover:border-white/40 hover:bg-white/10",
+                dark && "border-onband/25 bg-onband/5 text-onband hover:border-onband/40 hover:bg-onband/10",
               )}
             >
               Request a quote
@@ -119,7 +119,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
           className={cn(
             "-mr-2 grid size-11 shrink-0 place-items-center rounded-sm transition-colors md:hidden",
             dark
-              ? "text-onabyss hover:bg-white/10"
+              ? "text-onband hover:bg-onband/10"
               : "text-ink hover:bg-surface-sunk",
           )}
         >

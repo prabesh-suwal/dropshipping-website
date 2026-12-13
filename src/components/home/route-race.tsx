@@ -46,26 +46,26 @@ function Lane({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-onabyss-muted">
+        <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-onband-muted">
           <Icon className="size-4" aria-hidden />
           {label}
         </span>
-        <span className="font-mono text-sm text-onabyss">
+        <span className="font-mono text-sm text-onband">
           <motion.span className="tabular-nums">{days}</motion.span> days
-          <span className="ml-2 text-xs text-onabyss-faint">typically {range(dayRange)}</span>
+          <span className="ml-2 text-xs text-onband-faint">typically {range(dayRange)}</span>
         </span>
       </div>
 
       {/* The room either side lets the vehicle sit fully inside at both ends. */}
       <div aria-hidden className="relative mx-[18px] mt-3 h-10">
-        <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-white/20" />
+        <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-onband/20" />
         <motion.div
-          className="absolute left-0 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-teal-bright"
+          className="absolute left-0 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-band-accent"
           style={{ width: along }}
         />
-        <span className="absolute right-0 top-1/2 size-2.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-white/40" />
+        <span className="absolute right-0 top-1/2 size-2.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-onband/40" />
         <motion.span
-          className="absolute top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-teal-bright text-abyss shadow-lift"
+          className="absolute top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-band-accent text-band shadow-lift"
           style={{ left: along }}
         >
           <Icon className="size-4" />
@@ -108,23 +108,23 @@ export function RouteRace() {
     <section
       id="network"
       aria-labelledby="network-heading"
-      className="on-dark dot-field relative isolate overflow-hidden"
+      className="band dot-field relative isolate overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-abyss via-abyss-soft to-abyss" />
+      <div className="absolute inset-0 bg-gradient-to-b from-band via-band-soft to-band" />
 
       <div className="relative mx-auto grid max-w-[1320px] gap-14 px-4 py-24 sm:px-6 lg:grid-cols-[minmax(0,34%)_minmax(0,1fr)] lg:gap-16 lg:py-32">
         <Reveal direction="left">
           <p className="eyebrow">Where we ship</p>
-          <h2 id="network-heading" className="display mt-4 text-3xl text-onabyss sm:text-4xl">
+          <h2 id="network-heading" className="display mt-4 text-3xl text-onband sm:text-4xl">
             One origin.
             <br />
             Forty destinations.
           </h2>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-onabyss-muted">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-onband-muted">
             Everything leaves from our Guangzhou warehouse, consolidated into one shipment. Pick a
             destination and see how long it takes by sea and by air.
           </p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-onabyss-faint">
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-onband-faint">
             Indicative door-to-port figures for planning. Your quote states the actual carrier,
             service and transit time.
           </p>
@@ -136,12 +136,12 @@ export function RouteRace() {
         <div>
           <div
             ref={cardRef}
-            className="rounded-lg border border-white/10 bg-white/5 p-5 backdrop-blur-sm sm:p-7"
+            className="rounded-lg border border-onband/10 bg-onband/5 p-5 backdrop-blur-sm sm:p-7"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-onabyss-muted">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-onband-muted">
               {ORIGIN.label} <span aria-hidden>→</span>{" "}
-              <span className="text-onabyss">{route.label}</span>
-              <span className="ml-2 text-onabyss-faint">{route.region}</span>
+              <span className="text-onband">{route.label}</span>
+              <span className="ml-2 text-onband-faint">{route.region}</span>
             </p>
             <div className="mt-6 space-y-7" aria-live="polite">
               <Lane icon={Plane} label="Air" progress={air} days={route.air} />
@@ -150,12 +150,12 @@ export function RouteRace() {
           </div>
 
           <div className="mt-8 flex items-baseline justify-between">
-            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-onabyss-muted">
+            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-onband-muted">
               Choose a destination
             </h3>
-            <p className="text-xs text-onabyss-faint">Top bar sea · bottom bar air</p>
+            <p className="text-xs text-onband-faint">Top bar sea · bottom bar air</p>
           </div>
-          <ul className="mt-3 divide-y divide-white/10 border-y border-white/10">
+          <ul className="mt-3 divide-y divide-onband/10 border-y border-onband/10">
             {ROUTES.map((r, index) => {
               const active = r.id === selected;
               return (
@@ -164,44 +164,44 @@ export function RouteRace() {
                     type="button"
                     onClick={() => setSelected(r.id)}
                     aria-pressed={active}
-                    className="grid min-h-14 w-full grid-cols-[6.5rem_minmax(0,1fr)_5.5rem] items-center gap-4 px-1 py-2 text-left transition-colors hover:bg-white/5 sm:grid-cols-[8rem_minmax(0,1fr)_6.5rem]"
+                    className="grid min-h-14 w-full grid-cols-[6.5rem_minmax(0,1fr)_5.5rem] items-center gap-4 px-1 py-2 text-left transition-colors hover:bg-onband/5 sm:grid-cols-[8rem_minmax(0,1fr)_6.5rem]"
                   >
                     <span>
                       <span
                         className={cn(
                           "block text-sm font-medium",
-                          active ? "text-onabyss" : "text-onabyss-muted",
+                          active ? "text-onband" : "text-onband-muted",
                         )}
                       >
                         {r.label}
                       </span>
-                      <span className="block text-xs text-onabyss-faint">{r.region}</span>
+                      <span className="block text-xs text-onband-faint">{r.region}</span>
                     </span>
                     <span className="flex flex-col gap-1.5" aria-hidden>
-                      <span className="h-1.5 rounded-full bg-white/10">
+                      <span className="h-1.5 rounded-full bg-onband/10">
                         <span
                           className={cn(
                             "block h-full rounded-full transition-colors duration-300",
-                            active ? "bg-teal-bright" : "bg-white/35",
+                            active ? "bg-band-accent" : "bg-onband/35",
                           )}
                           style={{ width: `${(r.sea.max / SCALE) * 100}%` }}
                         />
                       </span>
-                      <span className="h-1 rounded-full bg-white/10">
+                      <span className="h-1 rounded-full bg-onband/10">
                         <span
                           className={cn(
                             "block h-full rounded-full transition-colors duration-300",
-                            active ? "bg-onabyss" : "bg-white/25",
+                            active ? "bg-onband" : "bg-onband/25",
                           )}
                           style={{ width: `${(r.air.max / SCALE) * 100}%` }}
                         />
                       </span>
                     </span>
                     <span className="text-right font-mono text-xs leading-5 tabular-nums">
-                      <span className={cn("block", active ? "text-onabyss" : "text-onabyss-muted")}>
+                      <span className={cn("block", active ? "text-onband" : "text-onband-muted")}>
                         {range(r.sea)}d sea
                       </span>
-                      <span className="block text-onabyss-faint">{range(r.air)}d air</span>
+                      <span className="block text-onband-faint">{range(r.air)}d air</span>
                     </span>
                   </button>
                 </Reveal>

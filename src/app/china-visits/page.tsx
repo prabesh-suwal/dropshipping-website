@@ -21,7 +21,7 @@ export default function ChinaVisitsPage() {
     <>
       <SiteHeader overHero />
       <main>
-        <section className="on-dark relative isolate overflow-hidden">
+        <section className="band relative isolate overflow-hidden">
           <Image
             src={MEDIA.portDay.src}
             alt=""
@@ -31,17 +31,18 @@ export default function ChinaVisitsPage() {
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-abyss via-abyss/85 to-abyss/30" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-abyss to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-band via-band/85 to-band/30" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-band to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-band/90 to-transparent" />
           <div className="relative mx-auto max-w-[1320px] px-4 py-28 sm:px-6 lg:py-40">
             <Reveal blur>
               <p className="eyebrow">China visits</p>
-              <h1 className="display mt-6 max-w-5xl text-4xl text-onabyss sm:text-5xl lg:text-6xl">
+              <h1 className="display mt-6 max-w-5xl text-4xl text-onband sm:text-5xl lg:text-6xl">
                 Visit China.
                 <br />
-                <span className="text-onabyss-muted">We manage everything on the ground.</span>
+                <span className="text-onband-muted">We manage everything on the ground.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-onabyss-muted">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-onband-muted">
                 Meet your suppliers face to face without the logistics. Our team in Guangzhou plans
                 the trip, hosts you and handles the details, so the week is about your business.
               </p>
@@ -56,12 +57,12 @@ export default function ChinaVisitsPage() {
         <Included />
         <Itinerary />
 
-        <section className="on-dark bg-abyss" aria-labelledby="visit-cta-heading">
+        <section className="band bg-band" aria-labelledby="visit-cta-heading">
           <div className="mx-auto max-w-[1320px] px-4 py-24 text-center sm:px-6">
             <Reveal>
               <h2
                 id="visit-cta-heading"
-                className="display mx-auto max-w-2xl text-3xl text-onabyss sm:text-4xl"
+                className="display mx-auto max-w-2xl text-3xl text-onband sm:text-4xl"
               >
                 Tell us when you are coming. We will plan the rest.
               </h2>

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `night:` styles apply only in night mode (the theme lives on <html data-theme>). */
+@custom-variant night (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   /* ---- Palette: navy + teal brand, one orange action ----------------
      Day values live here. Night overrides the SAME names under
@@ -34,7 +37,20 @@
   --color-flag: #b4341f;
   --color-flag-wash: #fdeeeb;
 
-  /* ---- Dark cinematic sections ---------------------------------- */
+  /* ---- Bands: the hero, stats, race and closing sections ----------
+     They follow the theme like everything else: a soft cool tint in day, the
+     deep navy of the brand in night. Everything inside a band uses these
+     tokens, never white or black, so it flips with them. */
+  --color-band: #e6eff2;
+  --color-band-soft: #dbe9ee;
+  --color-band-deep: #d0e2e8;
+  --color-onband: #123651;
+  --color-onband-muted: #3f596b;
+  --color-onband-faint: #51697a;
+  --color-band-accent: #167378;
+  --color-band-line: rgba(18, 54, 81, 0.16);
+
+  /* ---- Fixed dark colours (never theme-dependent) ---------------- */
   --color-abyss: #071d36;
   --color-abyss-soft: #0b2c4d;
   --color-deep: #123651;
@@ -79,8 +95,8 @@
   --radius-lg: 14px;
 }
 
-/* Night mode: the same token names, new values. Dark bands (.on-dark and the
-   abyss colours) are dark in both themes, so they are not overridden. */
+/* Night mode: the same token names, new values. The fixed abyss colours are
+   not overridden; the band tokens are, so bands flip with the theme. */
 html[data-theme="dark"] {
   --color-paper: #071a2e;
   --color-surface: #0d2640;
@@ -102,6 +118,15 @@ html[data-theme="dark"] {
 
   --color-flag: #ff8a73;
   --color-flag-wash: rgba(255, 138, 115, 0.12);
+
+  --color-band: #071d36;
+  --color-band-soft: #0b2c4d;
+  --color-band-deep: #123651;
+  --color-onband: #edf2f9;
+  --color-onband-muted: #98a8bf;
+  --color-onband-faint: #7f96b0;
+  --color-band-accent: #5ab5b5;
+  --color-band-line: rgba(237, 242, 249, 0.14);
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 20px 48px -20px rgba(0, 0, 0, 0.7);
@@ -202,21 +227,19 @@ html[data-theme="dark"] {
 }
 
 @layer components {
-  /* Dark sections opt in explicitly rather than inheriting a theme, so a
-     light component dropped into one is an obvious mistake, not a subtle
-     contrast bug. */
-  .on-dark {
-    background-color: var(--color-abyss);
-    color: var(--color-onabyss);
+  /* Banded sections opt in explicitly. Light in day, deep navy in night. */
+  .band {
+    background-color: var(--color-band);
+    color: var(--color-onband);
   }
 
-  .on-dark .eyebrow {
-    color: var(--color-onabyss-muted);
+  .band .eyebrow {
+    color: var(--color-onband-muted);
   }
 
-  /* The dotted field behind dark sections — depth without a texture file. */
+  /* The dotted field behind banded sections: depth without a texture file. */
   .dot-field {
-    background-image: radial-gradient(var(--color-hairline-dark) 1px, transparent 1px);
+    background-image: radial-gradient(var(--color-band-line) 1px, transparent 1px);
     background-size: 28px 28px;
   }
 }

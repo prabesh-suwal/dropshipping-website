@@ -21,7 +21,7 @@ function Heading() {
   return (
     <div className="max-w-xl">
       <p className="eyebrow">The trip</p>
-      <h2 id="trip-heading" className="display mt-4 text-3xl text-onabyss sm:text-4xl">
+      <h2 id="trip-heading" className="display mt-4 text-3xl text-onband sm:text-4xl">
         From the airport to the inspection table.
       </h2>
     </div>
@@ -36,21 +36,21 @@ function Pinned() {
   const current = TRIP_STAGES[stage];
 
   return (
-    <section aria-labelledby="trip-heading" className="on-dark relative bg-abyss">
+    <section aria-labelledby="trip-heading" className="band relative bg-band">
       <div ref={trackRef} className="relative h-[380vh]">
         <div className="sticky top-0 grid h-dvh items-center overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-abyss via-abyss-soft to-abyss" />
+          <div className="absolute inset-0 bg-gradient-to-b from-band via-band-soft to-band" />
           <div className="relative z-10 mx-auto grid w-full max-w-[1320px] items-center gap-8 px-4 pt-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
             <div>
               <Heading />
               <div aria-live="polite" className="mt-8 min-h-[11rem]">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-teal-bright">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-band-accent">
                   {String(stage + 1).padStart(2, "0")} · {current.day}
                 </p>
-                <h3 className="mt-2 font-display text-xl font-bold text-onabyss sm:text-2xl">
+                <h3 className="mt-2 font-display text-xl font-bold text-onband sm:text-2xl">
                   {current.title}
                 </h3>
-                <p className="mt-2 max-w-md text-base leading-relaxed text-onabyss-muted">
+                <p className="mt-2 max-w-md text-base leading-relaxed text-onband-muted">
                   {current.body}
                 </p>
               </div>
@@ -61,7 +61,7 @@ function Pinned() {
                     aria-current={i === stage ? "step" : undefined}
                     className={cn(
                       "h-1 flex-1 rounded-full transition-colors duration-300",
-                      i <= stage ? "bg-teal-bright" : "bg-white/15",
+                      i <= stage ? "bg-band-accent" : "bg-onband/15",
                     )}
                   />
                 ))}
@@ -82,7 +82,7 @@ function Pinned() {
                   )}
                 />
               ))}
-              <div className="absolute inset-0 bg-gradient-to-t from-abyss/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-band/40 to-transparent" />
             </div>
           </div>
         </div>
@@ -93,12 +93,12 @@ function Pinned() {
 
 function Static() {
   return (
-    <section aria-labelledby="trip-heading" className="on-dark bg-abyss">
+    <section aria-labelledby="trip-heading" className="band bg-band">
       <div className="mx-auto max-w-[1320px] px-4 py-24 sm:px-6">
         <Heading />
         <ol className="mt-12 grid gap-8 md:grid-cols-2">
           {TRIP_STAGES.map((s, i) => (
-            <li key={s.id} className="overflow-hidden rounded-lg border border-white/10 bg-white/5">
+            <li key={s.id} className="overflow-hidden rounded-lg border border-onband/10 bg-onband/5">
               <div className="relative aspect-[16/10]">
                 <Image
                   src={MEDIA[s.media].src}
@@ -109,11 +109,11 @@ function Static() {
                 />
               </div>
               <div className="p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-teal-bright">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-band-accent">
                   {String(i + 1).padStart(2, "0")} · {s.day}
                 </p>
-                <h3 className="mt-2 font-display text-xl font-bold text-onabyss">{s.title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-onabyss-muted">{s.body}</p>
+                <h3 className="mt-2 font-display text-xl font-bold text-onband">{s.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-onband-muted">{s.body}</p>
               </div>
             </li>
           ))}

@@ -16,21 +16,21 @@ const STATS = [
 export function Stats() {
   return (
     <section
-      className="on-dark dot-field border-t border-hairline-dark bg-gradient-to-br from-abyss-soft via-deep to-deep"
+      className="band dot-field border-t border-band-line bg-gradient-to-br from-band-soft via-band-deep to-band-deep"
       aria-labelledby="stats-heading"
     >
       <h2 id="stats-heading" className="sr-only">
         Droppershub in numbers
       </h2>
 
-      <div className="mx-auto grid max-w-[1320px] gap-px bg-hairline-dark px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-[1320px] gap-px bg-band-line px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         {STATS.map((stat) => (
-          <Reveal key={stat.label} className="bg-abyss-soft px-1 py-9 lg:px-6">
-            <p className="font-display text-4xl font-extrabold tabular-nums tracking-[-0.03em] text-onabyss">
+          <Reveal key={stat.label} className="bg-band-soft px-1 py-9 lg:px-6">
+            <p className="font-display text-4xl font-extrabold tabular-nums tracking-[-0.03em] text-onband">
               <CountUp to={stat.value} suffix={stat.suffix} />
             </p>
-            <p className="mt-2 text-base font-medium text-onabyss">{stat.label}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-onabyss-faint">{stat.sub}</p>
+            <p className="mt-2 text-base font-medium text-onband">{stat.label}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-onband-faint">{stat.sub}</p>
           </Reveal>
         ))}
       </div>
