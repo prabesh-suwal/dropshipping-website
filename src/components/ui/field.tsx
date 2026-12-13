@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 const CONTROL =
   "w-full rounded-sm border bg-surface px-3.5 text-ink outline-none transition-colors " +
-  "placeholder:text-ink-faint/70 focus:border-cargo";
+  "placeholder:text-ink-faint/70 focus:border-cargo focus:ring-2 focus:ring-cargo/25";
 
 const OK = "border-hairline-strong";
 const BAD = "border-flag bg-flag-wash/40";

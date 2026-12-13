@@ -34,7 +34,7 @@ export function SiteFooter() {
             <div className="flex items-center gap-2.5">
               <LogoMark className="size-5" />
               <span className="font-display text-base font-extrabold tracking-[-0.01em]">
-                Droppers<span className="font-semibold text-ink-muted">hub</span>
+                Droppers<span className="font-semibold text-teal">hub</span>
               </span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-ink-muted">

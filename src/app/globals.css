@@ -21,6 +21,9 @@
 
   --color-teal: #167378;
   --color-teal-wash: #dff1f2;
+  /* Teal for the always-dark bands (hero, closing): the day teal above is
+     too deep to read on navy, this one is the same in both themes. */
+  --color-teal-bright: #5ab5b5;
 
   --color-cargo: #e8721c;
   --color-cargo-deep: #c45a0c;
