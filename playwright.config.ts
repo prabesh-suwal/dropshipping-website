@@ -14,6 +14,15 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     trace: "retain-on-failure",
+    // Software WebGL (SwiftShader) so the 3D scenes really render in CI and locally.
+    launchOptions: {
+      args: [
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+        "--enable-unsafe-swiftshader",
+        "--ignore-gpu-blocklist",
+      ],
+    },
   },
 
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],

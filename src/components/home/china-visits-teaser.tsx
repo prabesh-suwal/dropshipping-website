@@ -13,7 +13,7 @@ const POINTS = [
 
 export function ChinaVisitsTeaser() {
   return (
-    <section aria-labelledby="visits-heading" className="border-t border-hairline bg-surface">
+    <section aria-labelledby="visits-heading" className="overflow-x-clip border-t border-hairline bg-surface">
       <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:gap-20">
         <Reveal direction="left">
           <p className="eyebrow">China visits</p>

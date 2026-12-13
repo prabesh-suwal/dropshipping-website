@@ -60,7 +60,7 @@ function PinnedJourney() {
         <div className="sticky top-0 grid h-dvh items-center overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-abyss via-abyss-soft to-abyss" />
           <SceneCanvas
-            className="pointer-events-none absolute inset-0 opacity-70 lg:opacity-100"
+            className="pointer-events-none absolute inset-0 opacity-40 lg:opacity-100"
             shiftX={0.2}
             progress={scrollYProgress}
             destinationId={destId}
