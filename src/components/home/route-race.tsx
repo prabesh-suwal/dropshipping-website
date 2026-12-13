@@ -123,7 +123,7 @@ export function RouteRace() {
           <h2 id="network-heading" className="display mt-4 text-3xl text-onband sm:text-4xl">
             One origin.
             <br />
-            Forty destinations.
+            Sixteen destinations.
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-onband-muted">
             Everything leaves from our Guangzhou warehouse, consolidated into one shipment. Pick a
