@@ -76,7 +76,7 @@ function Card({ capability, index }: { capability: Capability; index: number }) 
   return (
     <article
       data-capability-card
-      className="group relative flex h-full w-full shrink-0 snap-start flex-col overflow-hidden rounded-lg bg-surface shadow-card lg:w-[26rem]"
+      className="group relative flex h-full w-full shrink-0 snap-start flex-col overflow-hidden rounded-lg bg-surface shadow-card lift lg:w-[26rem]"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
