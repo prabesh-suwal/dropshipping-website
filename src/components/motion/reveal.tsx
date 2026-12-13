@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-import { useReducedMotion } from "./use-reduced-motion";
 import { cn } from "@/lib/cn";
 import { DURATION, EASE_OUT, STAGGER } from "@/lib/motion";
 
@@ -37,8 +36,11 @@ interface RevealProps {
  * Scroll-triggered entrance. Animates transform and opacity only — both are
  * GPU-composited, so a page full of these does not cost layout work.
  *
- * With prefers-reduced-motion the content renders in place, already visible.
- * It is never hidden behind an animation that will not run.
+ * With prefers-reduced-motion the content is forced visible by a CSS rule on
+ * `[data-reveal]` (see globals.css). Doing it in CSS, not in React, means it is
+ * right before any JavaScript runs and cannot disagree with the server HTML,
+ * so there is no hydration mismatch and no content is ever left hidden behind
+ * an animation that will not run.
  */
 export function Reveal({
   children,
@@ -50,34 +52,17 @@ export function Reveal({
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
-  const reduced = useReducedMotion();
-
   // Indexing `motion` by a tag union gives a ref type that is the
   // intersection of every element in the union, which nothing satisfies.
   // The runtime element is correct; only the static type needs pinning.
   const Component = MOTION_TAGS[as] as typeof motion.div;
   const from = OFFSET[direction];
 
-  // Same element type either way, so switching after hydration never remounts
-  // the subtree. Reduced motion simply lands on the final state at once.
-  if (reduced) {
-    return (
-      <Component
-        ref={ref}
-        className={className}
-        initial={false}
-        animate={{ opacity: 1, x: 0, y: 0, ...(blur && { filter: "blur(0px)" }) }}
-        transition={{ duration: 0 }}
-      >
-        {children}
-      </Component>
-    );
-  }
-
   return (
     <Component
       ref={ref}
       className={cn(className)}
+      data-reveal=""
       // A filter, even blur(0px), creates a stacking context and a containing
       // block for fixed/sticky children, so it is only set when asked for.
       initial={{ opacity: 0, x: from.x, y: from.y, ...(blur && { filter: "blur(6px)" }) }}
@@ -104,15 +89,13 @@ export function RevealGroup({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const reduced = useReducedMotion();
-
   return (
     <motion.div
       ref={ref}
       className={className}
       initial="hidden"
-      animate={reduced || inView ? "shown" : "hidden"}
-      variants={{ shown: { transition: { staggerChildren: reduced ? 0 : stagger } } }}
+      animate={inView ? "shown" : "hidden"}
+      variants={{ shown: { transition: { staggerChildren: stagger } } }}
     >
       {children}
     </motion.div>
@@ -136,7 +119,7 @@ export function RevealItem({
 }) {
   const Component = MOTION_TAGS[as] as typeof motion.div;
   return (
-    <Component className={className} variants={revealItem}>
+    <Component className={className} variants={revealItem} data-reveal="">
       {children}
     </Component>
   );

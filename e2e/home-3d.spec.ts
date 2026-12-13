@@ -57,8 +57,8 @@ test.describe("reduced motion hydration", () => {
 
   // Regression: the server rendered full-motion markup and the client's first
   // render differed, so React discarded the page and logged a script-tag error.
-  for (const path of ["/", "/china-visits"]) {
-    test(`${path} hydrates cleanly and stays visible`, async ({ page }) => {
+  for (const path of ["/", "/china-visits", "/how-it-works"]) {
+    test(`${path} hydrates cleanly and nothing is left hidden`, async ({ page }) => {
       const errors: string[] = [];
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       page.on("pageerror", (e) => errors.push(e.message));
@@ -66,8 +66,16 @@ test.describe("reduced motion hydration", () => {
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(800);
       expect(errors).toEqual([]);
-      // Nothing may be left hidden by an entrance animation that will not run.
-      await expect(page.locator('main [style*="opacity: 0"]')).toHaveCount(0);
+
+      // Computed, not inline: the server writes `opacity:0` and a string
+      // match on the attribute silently misses it. Every entrance-animated
+      // element, including those far below the fold, must be fully visible.
+      const hidden = await page.evaluate(() =>
+        [...document.querySelectorAll("[data-reveal]")].filter(
+          (el) => getComputedStyle(el).opacity !== "1",
+        ).length,
+      );
+      expect(hidden).toBe(0);
     });
   }
 });

@@ -351,3 +351,14 @@ html[data-theme="dark"] {
     animation-delay: 0s !important;
   }
 }
+
+/* Entrance animations start hidden in the server HTML. A visitor who asked for
+   less motion must never be left looking at that hidden state, so it is
+   cancelled here: in CSS it is correct before any JavaScript has run. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
