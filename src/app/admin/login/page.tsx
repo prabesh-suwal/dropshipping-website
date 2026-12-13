@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/admin/login-form";
 import { LogoMark } from "@/components/site/logo";
+import { ThemeToggle } from "@/components/site/theme-toggle";
 import { isAdminConfigured, isSignedIn } from "@/lib/admin-auth";
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ export default async function AdminLoginPage() {
   if (await isSignedIn()) redirect("/admin");
 
   return (
-    <main className="grid min-h-dvh place-items-center px-2.5 py-16">
+    <main className="relative grid min-h-dvh place-items-center px-2.5 py-16">
+      <ThemeToggle className="absolute right-3 top-3" />
       <div className="w-full max-w-sm">
         <LogoMark className="size-7" />
         <h1 className="display mt-6 text-3xl">Operations console</h1>
