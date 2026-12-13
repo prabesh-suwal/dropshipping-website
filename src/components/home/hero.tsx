@@ -32,7 +32,7 @@ export function Hero() {
 
       {/* Right-hand side of the hero, behind the content. On narrow screens it
           sits low and behind the copy so it never fights the headline. */}
-      <SceneCanvas className="pointer-events-none absolute -right-[22%] top-[6%] h-[62%] w-[88%] opacity-70 sm:-right-[10%] sm:h-[80%] sm:w-[60%] sm:opacity-100 lg:right-[14%] lg:top-1/2 lg:h-[92%] lg:w-[44%] lg:-translate-y-1/2" />
+      <SceneCanvas className="pointer-events-none absolute -right-[22%] top-[6%] h-[62%] w-[88%] opacity-40 sm:-right-[10%] sm:h-[80%] sm:w-[60%] sm:opacity-100 lg:right-[3%] lg:top-1/2 lg:h-[100%] lg:w-[48%] lg:-translate-y-1/2" />
 
       <div className="relative mx-auto max-w-[1320px] px-4 py-20 sm:px-6 lg:py-28">
         <HeroCapture />

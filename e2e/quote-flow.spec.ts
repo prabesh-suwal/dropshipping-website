@@ -15,10 +15,10 @@ test("paste a link, file a request, then track it", async ({ page }) => {
   // --- The hero recognises the link -------------------------------
   await page.getByLabel("Product link").fill(PRODUCT_URL);
 
-  const manifest = page.getByRole("complementary", { name: "Request manifest" });
-  await expect(manifest).toContainText("Source recognised");
-  await expect(manifest).toContainText("1688");
-  await expect(manifest).toContainText("681234567890");
+  const recognised = page.getByText("Source recognised");
+  await expect(recognised).toBeVisible();
+  await expect(recognised).toContainText("1688");
+  await expect(recognised).toContainText("681234567890");
 
   await page.getByRole("button", { name: "Start this request" }).click();
   await expect(page).toHaveURL(/\/quote$/);

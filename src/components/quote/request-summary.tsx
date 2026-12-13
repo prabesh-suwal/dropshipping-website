@@ -7,7 +7,7 @@ import { parseProductLink } from "@/lib/sourcing/parse-link";
 import { SHIPPING_PREFERENCE_COPY } from "@/lib/validation/request";
 
 /**
- * The homepage manifest, carried through the wizard so the document the buyer
+ * A running summary of the request, carried through the wizard so the document the buyer
  * started keeps filling in as they work rather than being replaced by a form.
  */
 

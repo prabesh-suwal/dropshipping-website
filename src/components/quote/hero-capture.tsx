@@ -3,14 +3,13 @@
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ImagePlus, Link2, Loader2, TriangleAlert, X } from "lucide-react";
+import { ArrowRight, Check, ImagePlus, Link2, Loader2, TriangleAlert, X } from "lucide-react";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { emptyDraft, newItem, saveDraft, type DraftAttachment } from "@/lib/draft";
 import { looksLikeUrl, parseProductLink } from "@/lib/sourcing/parse-link";
 import { ACCEPT_ATTRIBUTE, formatBytes } from "@/lib/uploads/sniff";
-import { Manifest } from "./manifest";
 
 interface PendingFile {
   id: string;
@@ -99,8 +98,7 @@ export function HeroCapture() {
   }
 
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
-      <div>
+    <div>
         <p className="eyebrow">Sourcing · Inspection · Freight</p>
 
         <h1 className="display mt-6 text-4xl text-onabyss sm:text-5xl lg:text-6xl">
@@ -182,6 +180,32 @@ export function HeroCapture() {
               That doesn&rsquo;t look like a link. Describe it in the next step, or add a photo.
             </p>
           )}
+
+          {/* The link parser made visible: proof, before anyone signs up, that
+              we read what they pasted. */}
+          <div aria-live="polite">
+            {parsed?.valid && (
+              <p
+                key={`${parsed.marketplace}-${parsed.itemId ?? ""}`}
+                className="rise-in mt-2 flex items-center gap-1.5 text-sm font-medium text-cleared"
+              >
+                <Check className="size-4 shrink-0" aria-hidden />
+                {parsed.marketplace !== "other" ? (
+                  <span>
+                    Source recognised · {parsed.marketplaceLabel}
+                    {parsed.itemId && (
+                      <>
+                        {" "}
+                        · item <span className="font-mono">{parsed.itemId}</span>
+                      </>
+                    )}
+                  </span>
+                ) : (
+                  <span>Link accepted</span>
+                )}
+              </p>
+            )}
+          </div>
 
           {/* The link is the one thing asked for. A photo or video is the
               alternative, so it is a quiet text action rather than a second
@@ -272,14 +296,6 @@ export function HeroCapture() {
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </span>
         </Link>
-      </div>
-
-      <Manifest
-        parsed={parsed}
-        photos={uploaded.filter((f) => f.attachment?.kind === "PHOTO").length}
-        videos={uploaded.filter((f) => f.attachment?.kind === "VIDEO").length}
-        uploading={busy}
-      />
     </div>
   );
 }

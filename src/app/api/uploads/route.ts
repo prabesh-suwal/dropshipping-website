@@ -8,7 +8,7 @@ const WINDOW_MS = 10 * 60 * 1000;
 
 /**
  * Accepts one attachment and returns the metadata the wizard stores in its
- * draft. Files are uploaded as soon as they are dropped so the manifest can
+ * draft. Files are uploaded as soon as they are dropped so the request can
  * show them immediately and the draft stays small enough for localStorage.
  */
 export async function POST(request: Request) {

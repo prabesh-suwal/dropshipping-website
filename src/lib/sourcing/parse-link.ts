@@ -2,7 +2,7 @@
  * Recognises a pasted product URL and pulls out what we can tell about it
  * without touching the network. Pure: no fetch, no side effects.
  *
- * This powers the live manifest on the homepage — the moment a buyer pastes a
+ * This powers the live "source recognised" line on the homepage — the moment a buyer pastes a
  * link, we echo back the marketplace we recognised and the item reference we
  * extracted. It is the first promise the product makes, so it is tested hard.
  */
