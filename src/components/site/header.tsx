@@ -58,6 +58,9 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
 
   return (
     <header
+      // Named so page transitions leave it standing still: a sliding header
+      // would make people think the whole viewport moved.
+      style={{ viewTransitionName: "site-header" }}
       className={cn(
         "sticky top-0 z-50 transition-colors duration-300",
         // The bar is in the flow, so over a hero it has to pull the hero up
