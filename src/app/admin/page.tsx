@@ -145,7 +145,7 @@ export default async function AdminInboxPage({
                     <td className="px-4 py-2.5">
                       <Link
                         href={`/admin/${request.ref}`}
-                        className="font-mono text-sm font-medium text-ink underline-offset-4 hover:underline"
+                        className="whitespace-nowrap font-mono text-sm font-medium text-ink underline-offset-4 hover:underline"
                       >
                         {request.ref}
                       </Link>
@@ -155,7 +155,7 @@ export default async function AdminInboxPage({
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-xs tabular-nums text-ink-muted">
+                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-ink-muted">
                       {DATE_FORMAT.format(request.createdAt)}
                     </td>
                     <td className="px-4 py-2.5">
