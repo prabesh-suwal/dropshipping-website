@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/cn";
+import { DURATION, EASE_OUT, STAGGER } from "@/lib/motion";
 
 type Direction = "up" | "left" | "right" | "none";
 
@@ -27,6 +28,8 @@ interface RevealProps {
   delay?: number;
   className?: string;
   as?: "div" | "section" | "li" | "article" | "span";
+  /** Also resolve from a soft blur, for hero-scale arrivals. */
+  blur?: boolean;
 }
 
 /**
@@ -42,6 +45,7 @@ export function Reveal({
   delay = 0,
   className,
   as = "div",
+  blur = false,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
@@ -65,9 +69,11 @@ export function Reveal({
     <Component
       ref={ref}
       className={cn(className)}
-      initial={{ opacity: 0, x: from.x, y: from.y }}
-      animate={inView ? { opacity: 1, x: 0, y: 0 } : undefined}
-      transition={{ duration: 0.7, delay, ease: [0.2, 0.7, 0.3, 1] }}
+      // A filter, even blur(0px), creates a stacking context and a containing
+      // block for fixed/sticky children, so it is only set when asked for.
+      initial={{ opacity: 0, x: from.x, y: from.y, ...(blur && { filter: "blur(6px)" }) }}
+      animate={inView ? { opacity: 1, x: 0, y: 0, ...(blur && { filter: "blur(0px)" }) } : undefined}
+      transition={{ duration: DURATION.slow, delay, ease: EASE_OUT }}
     >
       {children}
     </Component>
@@ -81,7 +87,7 @@ export function Reveal({
 export function RevealGroup({
   children,
   className,
-  stagger = 0.08,
+  stagger = STAGGER,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -108,5 +114,23 @@ export function RevealGroup({
 
 export const revealItem = {
   hidden: { opacity: 0, y: 24 },
-  shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.2, 0.7, 0.3, 1] as const } },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT } },
 };
+
+/** A child of RevealGroup that takes its turn in the stagger. */
+export function RevealItem({
+  children,
+  className,
+  as = "div",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  as?: "div" | "li" | "article" | "span";
+}) {
+  const Component = MOTION_TAGS[as] as typeof motion.div;
+  return (
+    <Component className={className} variants={revealItem}>
+      {children}
+    </Component>
+  );
+}

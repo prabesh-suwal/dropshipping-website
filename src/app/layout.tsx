@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Manrope } from "next/font/google";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -39,9 +40,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
-        <SmoothScroll />
-        <ScrollProgress />
-        {children}
+        <MotionProvider>
+          <SmoothScroll />
+          <ScrollProgress />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );
