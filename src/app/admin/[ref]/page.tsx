@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ExternalLink, Film, Plus, Trash2 } from "lucide-react";
 import { AdminShell, StatusBadge } from "@/components/admin/shell";
+import { ButtonLink } from "@/components/ui/button";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Select, TextInput } from "@/components/ui/field";
 import { isSignedIn } from "@/lib/admin-auth";
@@ -79,7 +80,7 @@ export default async function AdminRequestPage({
   const quotation = request.quotations[0] ?? null;
   const total = quotation?.lines.reduce((sum, line) => sum + line.amountCents, 0) ?? 0;
 
-  type Next = { kind: "start" | "send" | "approve" | "none"; text: string };
+  type Next = { kind: "start" | "add-line" | "send" | "approve" | "none"; text: string };
   const next: Next =
     request.status === "CANCELLED"
       ? { kind: "none", text: "This request was cancelled. Nothing more to do." }
@@ -93,8 +94,8 @@ export default async function AdminRequestPage({
           : quotation.status === "DRAFT"
             ? quotation.lines.length === 0
               ? {
-                  kind: "none",
-                  text: "Add the first cost line in the quotation below. You can send it once it has lines.",
+                  kind: "add-line",
+                  text: "Add the first cost line to the quotation. You can send it once it has lines.",
                 }
               : {
                   kind: "send",
@@ -146,6 +147,13 @@ export default async function AdminRequestPage({
                 Start a quotation
               </SubmitButton>
             </form>
+          )}
+
+          {next.kind === "add-line" && (
+            <ButtonLink href="#add-line">
+              <Plus className="size-4" aria-hidden />
+              Add the first line
+            </ButtonLink>
           )}
 
           {next.kind === "send" && quotation && (
@@ -390,7 +398,11 @@ export default async function AdminRequestPage({
 
                 {quotation.status === "DRAFT" && (
                   <>
-                    <form action={addQuoteLine} className="space-y-2.5 border-t border-hairline p-4">
+                    <form
+                      id="add-line"
+                      action={addQuoteLine}
+                      className="scroll-mt-20 space-y-2.5 border-t border-hairline p-4"
+                    >
                       <input type="hidden" name="quotationId" value={quotation.id} />
 
                       <Select name="kind" defaultValue="PRODUCT" className="h-11 text-sm">
