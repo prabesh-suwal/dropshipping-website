@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 import { ClipboardCheck, Factory, Plane, Receipt, Send } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { MEDIA, type Media } from "@/lib/media";

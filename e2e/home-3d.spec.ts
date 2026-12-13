@@ -51,3 +51,23 @@ test("the China visits page loads and says what to do", async ({ page }) => {
   await page.goto("/china-visits");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Visit China");
 });
+
+test.describe("reduced motion hydration", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  // Regression: the server rendered full-motion markup and the client's first
+  // render differed, so React discarded the page and logged a script-tag error.
+  for (const path of ["/", "/china-visits"]) {
+    test(`${path} hydrates cleanly and stays visible`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(800);
+      expect(errors).toEqual([]);
+      // Nothing may be left hidden by an entrance animation that will not run.
+      await expect(page.locator('main [style*="opacity: 0"]')).toHaveCount(0);
+    });
+  }
+});

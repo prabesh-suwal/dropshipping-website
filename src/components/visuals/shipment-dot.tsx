@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 
 /**
  * A dot travelling along a lane path.

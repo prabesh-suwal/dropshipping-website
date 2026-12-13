@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReducedMotion } from "./use-reduced-motion";
 import { cn } from "@/lib/cn";
 import { DURATION, EASE_OUT, STAGGER } from "@/lib/motion";
 
@@ -57,9 +58,17 @@ export function Reveal({
   const Component = MOTION_TAGS[as] as typeof motion.div;
   const from = OFFSET[direction];
 
+  // Same element type either way, so switching after hydration never remounts
+  // the subtree. Reduced motion simply lands on the final state at once.
   if (reduced) {
     return (
-      <Component ref={ref} className={className}>
+      <Component
+        ref={ref}
+        className={className}
+        initial={false}
+        animate={{ opacity: 1, x: 0, y: 0, ...(blur && { filter: "blur(0px)" }) }}
+        transition={{ duration: 0 }}
+      >
         {children}
       </Component>
     );
@@ -97,15 +106,13 @@ export function RevealGroup({
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const reduced = useReducedMotion();
 
-  if (reduced) return <div className={className}>{children}</div>;
-
   return (
     <motion.div
       ref={ref}
       className={className}
       initial="hidden"
-      animate={inView ? "shown" : "hidden"}
-      variants={{ shown: { transition: { staggerChildren: stagger } } }}
+      animate={reduced || inView ? "shown" : "hidden"}
+      variants={{ shown: { transition: { staggerChildren: reduced ? 0 : stagger } } }}
     >
       {children}
     </motion.div>
