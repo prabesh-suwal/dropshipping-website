@@ -13,6 +13,8 @@ interface SceneCanvasProps {
   /** Scroll progress 0..1. Present = journey mode; absent = hero mode. */
   progress?: MotionValue<number>;
   destinationId?: string;
+  /** Fraction of the visible width to move the planet right (wide screens only). */
+  shiftX?: number;
 }
 
 /**
@@ -20,7 +22,7 @@ interface SceneCanvasProps {
  * engine only once the scene is near the viewport, then fades it in over the
  * poster. Off-screen or hidden tabs stop the render loop.
  */
-export function SceneCanvas({ className, progress, destinationId }: SceneCanvasProps) {
+export function SceneCanvas({ className, progress, destinationId, shiftX }: SceneCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<GlobeEngine | null>(null);
@@ -39,7 +41,7 @@ export function SceneCanvas({ className, progress, destinationId }: SceneCanvasP
     import("./globe-engine")
       .then(({ createGlobeEngine }) => {
         if (cancelled || !canvasRef.current) return;
-        engine = createGlobeEngine(canvasRef.current);
+        engine = createGlobeEngine(canvasRef.current, { shiftX });
         engineRef.current = engine;
         setReady(true);
       })
@@ -56,6 +58,8 @@ export function SceneCanvas({ className, progress, destinationId }: SceneCanvasP
       engineRef.current = null;
       setReady(false);
     };
+    // shiftX is fixed per mount, so it is deliberately not a dependency.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [capable, near]);
 
   // Run only while on screen and the tab is visible.

@@ -101,17 +101,17 @@ describe("journeyState", () => {
     expect(s0.stage).toBe(0);
     expect(s0.arcT).toBe(0);
     close(s0.focus.lat, ORIGIN.lat, 1e-9);
-    close(s0.zoom, 5, 1e-6);
+    close(s0.zoom, 6.4, 1e-6);
 
     const s1 = journeyState(1, dest);
     expect(s1.stage).toBe(3);
     expect(s1.arcT).toBe(1);
     close(s1.focus.lon, dest.lon, 1e-6);
-    close(s1.zoom, 5, 1e-6);
+    close(s1.zoom, 6.4, 1e-6);
   });
 
   it("zooms out in the middle of the crossing and clamps bad input", () => {
-    expect(journeyState(0.525, dest).zoom).toBeGreaterThan(6.5);
+    expect(journeyState(0.525, dest).zoom).toBeGreaterThan(8);
     expect(journeyState(-3, dest).stage).toBe(0);
     expect(journeyState(9, dest).stage).toBe(3);
   });

@@ -53,9 +53,11 @@ interface Arc {
 
 export function createGlobeEngine(
   canvas: HTMLCanvasElement,
-  opts: { maxDpr?: number } = {},
+  opts: { maxDpr?: number; shiftX?: number } = {},
 ): GlobeEngine {
   const maxDpr = opts.maxDpr ?? 1.75;
+  // Fraction of the visible width to push the planet right, to clear copy on its left.
+  const shiftX = opts.shiftX ?? 0;
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -189,8 +191,8 @@ export function createGlobeEngine(
   }
   const floaters: Floater[] = [];
   {
-    const container = new THREE.BoxGeometry(0.36, 0.15, 0.15);
-    const box = new THREE.BoxGeometry(0.16, 0.16, 0.16);
+    const container = new THREE.BoxGeometry(0.22, 0.09, 0.09);
+    const box = new THREE.BoxGeometry(0.1, 0.1, 0.1);
     const mats = [
       new THREE.MeshStandardMaterial({ color: 0x2f9c9f, roughness: 0.5, metalness: 0.25 }),
       new THREE.MeshStandardMaterial({ color: 0x123651, roughness: 0.5, metalness: 0.25 }),
@@ -272,6 +274,9 @@ export function createGlobeEngine(
       zoom += (targetZoom - zoom) * ease;
     }
     camera.position.z = zoom;
+    // Only shift on wide boxes; on a phone the copy sits above, not beside.
+    const visibleWidth = 2 * zoom * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
+    scene.position.x = camera.aspect > 1.2 ? shiftX * visibleWidth : 0;
 
     // Pointer parallax tilts the whole scene a little.
     pointer.sx += (pointer.x - pointer.sx) * ease;
@@ -306,8 +311,10 @@ export function createGlobeEngine(
       }
     }
 
-    // Floating containers.
+    // Floating containers: decoration for the hero, noise during the journey.
     for (const f of floaters) {
+      f.mesh.visible = !journey;
+      if (journey) continue;
       const a = f.phase + t * f.speed;
       f.mesh.position.set(
         Math.cos(a) * f.radius,

@@ -3,10 +3,10 @@ import { ChinaVisitsTeaser } from "@/components/home/china-visits-teaser";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { Faq } from "@/components/home/faq";
 import { Hero } from "@/components/home/hero";
+import { Journey } from "@/components/home/journey";
 import { Process } from "@/components/home/process";
 import { QuoteSample } from "@/components/home/quote-sample";
 import { Stats } from "@/components/home/stats";
-import { TradeLanes } from "@/components/home/trade-lanes";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { MARKETPLACE_LABELS } from "@/lib/sourcing/parse-link";
@@ -56,7 +56,7 @@ export default function HomePage() {
         </section>
 
         <Capabilities />
-        <TradeLanes />
+        <Journey />
         <Process />
         <ChinaVisitsTeaser />
         <QuoteSample />

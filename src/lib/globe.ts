@@ -108,7 +108,7 @@ export function journeyState(progress: number, dest: LatLon, origin: LatLon = OR
   const arcT = smoothstep(0.2, 0.85, p);
   return {
     focus: slerpLatLon(origin, dest, arcT),
-    zoom: 5 + 2.2 * Math.sin(Math.PI * arcT),
+    zoom: 6.4 + 2.2 * Math.sin(Math.PI * arcT),
     arcT,
     stage: Math.min(3, Math.floor(p * 4)) as 0 | 1 | 2 | 3,
   };
