@@ -1,4 +1,3 @@
-import { normalizeReference } from "./reference";
 
 export const STATUS_FILTERS = [
   { id: "all", label: "All" },
@@ -48,12 +47,26 @@ export function statusWhere(status: StatusFilter) {
   return { status };
 }
 
+/**
+ * What to look for in the reference column. A reference starting with HC is
+ * given its hyphens back however far it has been typed ("hc2026zz" becomes
+ * "HC-2026-ZZ"); anything else (such as the last six characters, which is how
+ * staff quote one) is searched as it was typed.
+ */
+function referenceTerm(q: string): string {
+  const compact = q.toUpperCase().replace(/[\s-]/g, "");
+  if (!compact.startsWith("HC")) return q;
+  const year = compact.slice(2, 6);
+  const code = compact.slice(6);
+  return `HC${year ? `-${year}` : ""}${code ? `-${code}` : ""}`;
+}
+
 export function searchWhere(q: string) {
   if (!q) return undefined;
   const contains = (value: string) => ({ contains: value, mode: "insensitive" as const });
   return {
     OR: [
-      { ref: contains(normalizeReference(q)) },
+      { ref: contains(referenceTerm(q)) },
       { contactName: contains(q) },
       { company: contains(q) },
       { contactEmail: contains(q) },

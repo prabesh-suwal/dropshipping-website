@@ -66,6 +66,24 @@ describe("searchWhere", () => {
   });
 });
 
+describe("searchWhere with partial references", () => {
+  const refTerm = (q: string) =>
+    ((searchWhere(q) as { OR: { ref?: { contains: string } }[] }).OR.find((c) => c.ref)?.ref
+      ?.contains);
+
+  it("restores the hyphens in a reference that is still being typed", () => {
+    expect(refTerm("hc")).toBe("HC");
+    expect(refTerm("HC20")).toBe("HC-20");
+    expect(refTerm("hc2026")).toBe("HC-2026");
+    expect(refTerm("hc2026zzdc")).toBe("HC-2026-ZZDC");
+    expect(refTerm("HC-2026-ZZ")).toBe("HC-2026-ZZ");
+  });
+
+  it("searches the code part on its own too, as staff quote the last six characters", () => {
+    expect(refTerm("74d5n0")).toBe("74d5n0");
+  });
+});
+
 describe("waiting time", () => {
   const created = new Date("2026-12-13T00:00:00Z");
   const after = (hours: number) => new Date(created.getTime() + hours * 3_600_000);

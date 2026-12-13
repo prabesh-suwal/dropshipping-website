@@ -39,6 +39,12 @@ test.describe("signed-in inbox", () => {
     await expect(page).toHaveURL(/\/admin$/);
   });
 
+  test("finds a reference from its first few characters, hyphens or not", async ({ page }) => {
+    await page.getByLabel("Search requests").fill("hc2026ve2");
+    await expect(page.getByRole("link", { name: "HC-2026-VE2YC0" })).toBeVisible();
+    await expect(page.locator("tbody tr")).toHaveCount(1);
+  });
+
   test("says so when nothing matches, and clearing restores the list", async ({ page }) => {
     await page.getByLabel("Search requests").fill("zzzz-no-such-customer");
     await expect(page.getByText("No requests match.")).toBeVisible();
