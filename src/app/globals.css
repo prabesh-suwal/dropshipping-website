@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* ---- Palette: "The Manifest" -----------------------------------
-     Warm ivory surfaces and navy ink, with ONE accent: cargo orange, which
-     marks the primary action, the logo mark and keyboard focus — nothing
-     else. Selection, progress and "current" states are ink. Green and red
-     are not accents; they are status colours (cleared / risk) and carry
-     meaning only. */
-  --color-paper: #f8f4eb;
-  --color-surface: #fffdf8;
-  --color-surface-sunk: #f1ebe0;
+  /* ---- Palette: navy + teal brand, one orange action ----------------
+     Day values live here. Night overrides the SAME names under
+     html[data-theme="dark"] below, so no component needs to know which
+     theme it is in. Orange (cargo) marks the main button and keyboard
+     focus and nothing else; teal is the brand accent for text, icons and
+     highlights; green and red are status colours, not accents. */
+  --color-paper: #f1f5f7;
+  --color-surface: #ffffff;
+  --color-surface-sunk: #e8f0f3;
 
-  --color-ink: #1b2a44;
-  --color-ink-soft: #3b4e6e;
-  --color-ink-muted: #5f708c;
-  --color-ink-faint: #8d9aae;
+  --color-ink: #123651;
+  --color-ink-soft: #2d5068;
+  --color-ink-muted: #51697a;
+  --color-ink-faint: #7f95a3;
 
-  --color-hairline: #e8e0d2;
-  --color-hairline-strong: #d7cbb8;
+  --color-hairline: #dde6ea;
+  --color-hairline-strong: #c7d4db;
+
+  --color-teal: #1b8589;
+  --color-teal-wash: #dff1f2;
 
   --color-cargo: #e8721c;
   --color-cargo-deep: #c45a0c;
-
 
   --color-cleared: #0e8a6d;
   --color-cleared-wash: #e4f4ee;
@@ -30,17 +32,17 @@
   --color-flag-wash: #fdeeeb;
 
   /* ---- Dark cinematic sections ---------------------------------- */
-  --color-abyss: #0a1424;
-  --color-abyss-soft: #0f1f37;
-  --color-deep: #152b46;
+  --color-abyss: #071d36;
+  --color-abyss-soft: #0b2c4d;
+  --color-deep: #123651;
   --color-onabyss: #edf2f9;
   --color-onabyss-muted: #98a8bf;
   --color-onabyss-faint: #617894;
   --color-hairline-dark: rgba(237, 242, 249, 0.14);
 
   /* ---- Type ------------------------------------------------------ */
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   /* One type scale for the whole app. Clearing the namespace drops
@@ -61,8 +63,8 @@
   --text-6xl: 4rem; /* 64 — hero (desktop) */
 
   /* ---- Depth: hairline-first, never heavy ------------------------ */
-  --shadow-card: 0 1px 2px rgba(23, 38, 61, 0.05), 0 12px 32px -16px rgba(23, 38, 61, 0.2);
-  --shadow-lift: 0 2px 4px rgba(23, 38, 61, 0.05), 0 20px 48px -20px rgba(23, 38, 61, 0.22);
+  --shadow-card: 0 1px 2px rgba(18, 54, 81, 0.05), 0 12px 32px -16px rgba(18, 54, 81, 0.2);
+  --shadow-lift: 0 2px 4px rgba(18, 54, 81, 0.05), 0 20px 48px -20px rgba(18, 54, 81, 0.22);
 
   /* Three corner radii, no others (rounded-full is for pills and dots).
      sm: buttons, chips, small controls, inline alerts.
@@ -72,6 +74,34 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
+}
+
+/* Night mode: the same token names, new values. Dark bands (.on-dark and the
+   abyss colours) are dark in both themes, so they are not overridden. */
+html[data-theme="dark"] {
+  --color-paper: #071a2e;
+  --color-surface: #0d2640;
+  --color-surface-sunk: #123651;
+
+  --color-ink: #e6f0f3;
+  --color-ink-soft: #c3d3da;
+  --color-ink-muted: #8fa8b5;
+  --color-ink-faint: #6a8394;
+
+  --color-hairline: rgba(255, 255, 255, 0.1);
+  --color-hairline-strong: rgba(255, 255, 255, 0.18);
+
+  --color-teal: #5ab5b5;
+  --color-teal-wash: rgba(90, 181, 181, 0.14);
+
+  --color-cleared: #4cc9a4;
+  --color-cleared-wash: rgba(76, 201, 164, 0.14);
+
+  --color-flag: #ff8a73;
+  --color-flag-wash: rgba(255, 138, 115, 0.12);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.3), 0 20px 48px -20px rgba(0, 0, 0, 0.7);
 }
 
 @layer base {
