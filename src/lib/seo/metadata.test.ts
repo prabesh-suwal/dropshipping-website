@@ -22,6 +22,14 @@ describe("pageMetadata", () => {
     });
   });
 
+  it("names the share image itself, because a page-level openGraph drops the root image", () => {
+    const m = pageMetadata(PAGES.howItWorks);
+    expect(m.openGraph).toMatchObject({
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    });
+    expect(m.twitter).toMatchObject({ images: ["/twitter-image"] });
+  });
+
   it("leaves the title to the layout default on the home page", () => {
     const m = pageMetadata(PAGES.home);
     expect(m.title).toBeUndefined();

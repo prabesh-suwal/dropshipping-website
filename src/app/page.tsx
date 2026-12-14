@@ -7,9 +7,16 @@ import { Process } from "@/components/home/process";
 import { RouteRace } from "@/components/home/route-race";
 import { QuoteSample } from "@/components/home/quote-sample";
 import { Stats } from "@/components/home/stats";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
+import { FAQS } from "@/content/faq";
+import { faqPage, service } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { PAGES } from "@/lib/seo/pages";
 import { MARKETPLACE_LABELS } from "@/lib/sourcing/parse-link";
+
+export const metadata = pageMetadata(PAGES.home);
 
 const SOURCES = ["1688", "taobao", "tmall", "alibaba", "aliexpress", "jd", "pinduoduo"] as const;
 
@@ -22,6 +29,8 @@ const SOURCES = ["1688", "taobao", "tmall", "alibaba", "aliexpress", "jd", "pind
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={service()} />
+      <JsonLd data={faqPage(FAQS)} />
       <SiteHeader overHero />
 
       <main>

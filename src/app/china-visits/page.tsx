@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { SiteFooter } from "@/components/site/footer";
@@ -8,12 +7,11 @@ import { Itinerary } from "@/components/visits/itinerary";
 import { TripScene } from "@/components/visits/trip-scene";
 import { VisitEnquiry } from "@/components/visits/visit-enquiry";
 import { MEDIA } from "@/lib/media";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { PAGES } from "@/lib/seo/pages";
 
-export const metadata: Metadata = {
-  title: "China visits",
-  description:
-    "Visiting China for business? Droppershub hosts you and manages everything on the ground.",
-};
+export const metadata = pageMetadata(PAGES.chinaVisits);
+
 
 // Draft copy: the owner must review every line before launch.
 export default function ChinaVisitsPage() {

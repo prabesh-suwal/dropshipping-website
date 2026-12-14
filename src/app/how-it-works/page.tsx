@@ -1,23 +1,24 @@
-import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button";
 import { StageList } from "@/components/how/stage-list";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { MARKETPLACE_LABELS } from "@/lib/sourcing/parse-link";
 import { STAGES } from "@/content/process";
+import { howTo } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { PAGES } from "@/lib/seo/pages";
 import { SHIPPING_PREFERENCES, SHIPPING_PREFERENCE_COPY } from "@/lib/validation/request";
 
-export const metadata: Metadata = {
-  title: "How it works",
-  description:
-    "What happens between sending us a product link and the goods arriving: sourcing, quotation, inspection, consolidation and freight.",
-};
+export const metadata = pageMetadata(PAGES.howItWorks);
+
 
 const SOURCES = ["1688", "taobao", "tmall", "alibaba", "aliexpress", "jd", "pinduoduo"] as const;
 
 export default function HowItWorksPage() {
   return (
     <>
+      <JsonLd data={howTo(STAGES)} />
       <SiteHeader />
 
       <main className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 sm:py-24">

@@ -7,6 +7,7 @@ import { getRequestByRef } from "@/lib/requests";
 
 export const metadata: Metadata = {
   title: "Track a request",
+  robots: { index: false, follow: false },
   description: "Enter your Droppershub reference to see where your request has got to.",
 };
 
