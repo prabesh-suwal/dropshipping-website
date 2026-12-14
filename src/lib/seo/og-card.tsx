@@ -1,11 +1,22 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
+import { BRAND } from "@/lib/brand";
 
 const NAVY = "#123651";
 const PAPER = "#f8fafc";
-const SKY = "#5cb8ee";
 const MUTED = "#c4d9df";
 
-/** The 1200×630 share card: wordmark, the hero line and the three service words. */
+const LOGO_WIDTH = 520;
+const LOGO_HEIGHT = Math.round((LOGO_WIDTH * BRAND.lockup.height) / BRAND.lockup.width);
+
+/** The light logo, inlined: the card is rendered by satori, which cannot fetch a relative URL. */
+function logoDataUri(): string {
+  const file = path.join(process.cwd(), "public", "brand", "logo-light.png");
+  return `data:image/png;base64,${readFileSync(file).toString("base64")}`;
+}
+
+/** The 1200×630 share card: the logo, the hero line and the three service words. */
 export function renderOgCard(): ImageResponse {
   return new ImageResponse(
     (
@@ -21,15 +32,9 @@ export function renderOgCard(): ImageResponse {
           color: PAPER,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <svg width="72" height="72" viewBox="0 0 24 24">
-            <rect x="9" y="4" width="12" height="4.25" rx="1.25" fill={SKY} />
-            <rect x="5" y="9.875" width="16" height="4.25" rx="1.25" fill={PAPER} />
-            <rect x="3" y="15.75" width="18" height="4.25" rx="1.25" fill={PAPER} />
-          </svg>
-          <div style={{ display: "flex", marginLeft: 24, fontSize: 52, fontWeight: 800 }}>
-            Droppers<span style={{ color: SKY }}>hub</span>
-          </div>
+        <div style={{ display: "flex" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- satori renders this, not the browser */}
+          <img src={logoDataUri()} width={LOGO_WIDTH} height={LOGO_HEIGHT} alt="" />
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>

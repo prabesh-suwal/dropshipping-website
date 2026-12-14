@@ -72,7 +72,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 px-4 sm:gap-6 sm:px-6">
-        <Logo onDark={dark} />
+        <Logo />
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {LINKS.map((link) => (

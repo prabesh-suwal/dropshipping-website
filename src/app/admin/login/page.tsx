@@ -17,7 +17,7 @@ export default async function AdminLoginPage() {
     <main className="relative grid min-h-dvh place-items-center px-2.5 py-16">
       <ThemeToggle className="absolute right-3 top-3" />
       <div className="w-full max-w-sm">
-        <LogoMark className="size-7" />
+        <LogoMark className="h-10" />
         <h1 className="display mt-6 text-3xl">Operations console</h1>
         <p className="mt-2 text-base text-ink-muted">
           Incoming sourcing requests and quotations.

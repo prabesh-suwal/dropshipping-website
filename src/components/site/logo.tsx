@@ -1,50 +1,75 @@
+import Image from "next/image";
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/cn";
 
 /**
- * A palletised stack seen edge-on: bars widening downward, with the leading
- * (top) bar pushed right and picked out in brand teal — load on the move. (Orange is reserved for
- * the main action, never for the brand.)
- *
- * Two colours only. An earlier three-tone version read as a tricolour flag
- * rather than a stack, which is exactly the kind of accidental meaning a mark
- * cannot afford.
+ * The brand artwork is a raster logo in two colourings (see
+ * scripts/make-brand-assets.mjs): navy for light surfaces and a light one for
+ * dark surfaces. Every surface on the site follows the theme, the hero and the
+ * other bands included (light in day, deep navy in night), so both are
+ * rendered and CSS shows the right one (`night:` is the theme variant from
+ * globals.css). No flash, no client JavaScript.
  */
-export function LogoMark({ className, onDark }: { className?: string; onDark?: boolean }) {
-  const body = onDark ? "var(--color-onband)" : "var(--color-ink)";
-  const top = onDark ? "var(--color-band-accent)" : "var(--color-teal)";
+const FILES = {
+  lockup: { ink: "/brand/logo.png", light: "/brand/logo-light.png" },
+  mark: { ink: "/brand/mark.png", light: "/brand/mark-light.png" },
+} as const;
+
+type Shape = keyof typeof FILES;
+
+function Art({
+  shape,
+  className,
+  sizes,
+  eager,
+}: {
+  shape: Shape;
+  /** Set the height here (h-8); the width follows from the artwork's own proportions. */
+  className?: string;
+  sizes: string;
+  eager?: boolean;
+}) {
+  const { width, height } = BRAND[shape];
+  const common = {
+    width,
+    height,
+    sizes,
+    loading: eager ? ("eager" as const) : undefined,
+  };
 
   return (
-    <svg viewBox="0 0 24 24" aria-hidden className={cn("size-6", className)}>
-      <rect x="9" y="4" width="12" height="4.25" rx="1.25" fill={top} />
-      <rect x="5" y="9.875" width="16" height="4.25" rx="1.25" fill={body} />
-      <rect x="3" y="15.75" width="18" height="4.25" rx="1.25" fill={body} />
-    </svg>
+    <>
+      <Image
+        src={FILES[shape].ink}
+        alt=""
+        className={cn("w-auto night:hidden", className)}
+        {...common}
+      />
+      <Image
+        src={FILES[shape].light}
+        alt=""
+        className={cn("hidden w-auto night:block", className)}
+        {...common}
+      />
+    </>
   );
 }
 
-export function Logo({ className, onDark }: { className?: string; onDark?: boolean }) {
+/** The box on its own, for tight spots. Give it a height, e.g. `h-6`. */
+export function LogoMark({ className }: { className?: string }) {
+  return <Art shape="mark" className={className} sizes="48px" />;
+}
+
+/** The full logo as a link home. */
+export function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      className={cn("group inline-flex min-h-11 items-center gap-2.5", className)}
+      className={cn("inline-flex min-h-11 items-center", className)}
       aria-label="Droppershub home"
     >
-      <LogoMark
-        onDark={onDark}
-        className="size-[22px] transition-transform duration-200 group-hover:translate-x-0.5"
-      />
-      <span
-        className={cn(
-          "font-display text-base font-extrabold tracking-[-0.01em] transition-colors sm:text-base",
-          onDark ? "text-onband" : "text-ink",
-        )}
-      >
-        Droppers
-        <span className={cn("font-semibold", onDark ? "text-band-accent" : "text-teal")}>
-          hub
-        </span>
-      </span>
+      <Art shape="lockup" eager sizes="190px" className="h-8 sm:h-9" />
     </Link>
   );
 }

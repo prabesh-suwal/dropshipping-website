@@ -10,7 +10,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-50 border-b border-hairline bg-paper/90 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-6 px-4 sm:px-6">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <LogoMark className="size-[18px]" />
+            <LogoMark className="h-6" />
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-soft">
               Operations
             </span>
