@@ -225,6 +225,7 @@ export function HeroCapture() {
               type="file"
               multiple
               accept={ACCEPT_ATTRIBUTE}
+              aria-label="Add a photo or video of the product"
               className="sr-only"
               onChange={(event) => {
                 addFiles(event.target.files);

@@ -173,6 +173,7 @@ export function AttachmentPicker({ attachments, onChange }: AttachmentPickerProp
           type="file"
           multiple
           accept={ACCEPT_ATTRIBUTE}
+          aria-label="Add photos or videos"
           className="sr-only"
           onChange={(event) => {
             addFiles(event.target.files);

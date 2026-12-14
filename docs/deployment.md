@@ -278,8 +278,30 @@ server {
 sudo ln -s /etc/nginx/sites-available/droppershub /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
-sudo certbot --nginx -d your-domain.com
+sudo certbot --nginx -d your-domain.com -d www.your-domain.com
 ```
+
+**Send `www` to the main domain.** If `www.your-domain.com` resolves to the server,
+it must redirect rather than serve the site, or search engines see every page
+twice. After certbot has issued a certificate that covers both names, add this
+block (certbot's generated `listen 443 ssl` lines and certificate paths are
+reused from the main block):
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name www.your-domain.com;
+
+    ssl_certificate     /etc/letsencrypt/live/your-domain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/your-domain.com/privkey.pem;
+
+    return 301 https://your-domain.com$request_uri;
+}
+```
+
+Check it with `curl -sI https://www.your-domain.com/` — expect `301` and a
+`location:` header pointing at the main domain. The app itself sends security
+headers (`next.config.ts`), so Nginx does not need to add them.
 
 ### 6. Firewall
 

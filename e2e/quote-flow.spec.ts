@@ -24,7 +24,7 @@ test("paste a link, file a request, then track it", async ({ page }) => {
   await expect(page).toHaveURL(/\/quote$/);
 
   // --- Step 1: products -------------------------------------------
-  await expect(page.getByRole("heading", { name: "Products", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Products", level: 2 })).toBeVisible();
   // The name now lives in the product's optional details.
   await page.getByRole("button", { name: /Add details/ }).click();
   await page.getByLabel("What is it?").fill("Matte black ceramic mug, 350ml");
@@ -32,7 +32,7 @@ test("paste a link, file a request, then track it", async ({ page }) => {
   await page.getByRole("button", { name: "Continue" }).click();
 
   // --- Step 2: destination ----------------------------------------
-  await expect(page.getByRole("heading", { name: "Destination", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Destination", level: 2 })).toBeVisible();
 
   // Continuing without a country must be blocked and must say why.
   await page.getByRole("button", { name: "Continue" }).click();
@@ -42,7 +42,7 @@ test("paste a link, file a request, then track it", async ({ page }) => {
   await page.getByRole("button", { name: "Continue" }).click();
 
   // --- Step 3: contact --------------------------------------------
-  await expect(page.getByRole("heading", { name: "Contact", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Contact", level: 2 })).toBeVisible();
 
   // A malformed email must not get through.
   await page.getByLabel("Your name").fill("Test Buyer");

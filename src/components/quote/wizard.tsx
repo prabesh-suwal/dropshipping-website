@@ -268,7 +268,7 @@ export function QuoteWizard() {
         </nav>
 
         <header key={step} className="rise-in mt-8">
-          <h1 className="display text-3xl sm:text-4xl">{STEPS[step].label}</h1>
+          <h2 className="display text-3xl sm:text-4xl">{STEPS[step].label}</h2>
           <p className="mt-2 text-base text-ink-muted">{STEPS[step].blurb}</p>
         </header>
 
