@@ -187,7 +187,7 @@ export function QuoteWizard() {
   const itemErrorCount = Object.keys(errors).filter((key) => key.startsWith("items")).length;
 
   return (
-    <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
+    <div data-clarity-mask="true" className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
       <div>
         {/* ---- Step rail ---------------------------------------- */}
         <nav aria-label="Progress" className="border-b border-hairline pb-6">

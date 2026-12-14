@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo/config";
-
-/** Per-customer or operational routes. Each also sets `noindex` in its own metadata. */
-export const PRIVATE_PATHS = ["/admin", "/api/", "/quote/", "/track", "/china-visits/enquire/"];
+import { PRIVATE_PATHS } from "@/lib/seo/private-paths";
 
 /** Answer-engine and AI-search crawlers, named so the intent is explicit. */
 export const AI_CRAWLERS = [

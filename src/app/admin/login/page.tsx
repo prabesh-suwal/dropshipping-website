@@ -14,7 +14,7 @@ export default async function AdminLoginPage() {
   if (await isSignedIn()) redirect("/admin");
 
   return (
-    <main className="relative grid min-h-dvh place-items-center px-2.5 py-16">
+    <main data-clarity-mask="true" className="relative grid min-h-dvh place-items-center px-2.5 py-16">
       <ThemeToggle className="absolute right-3 top-3" />
       <div className="w-full max-w-sm">
         <LogoMark className="h-10" />

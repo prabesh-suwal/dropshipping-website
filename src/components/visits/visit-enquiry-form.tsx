@@ -100,7 +100,7 @@ export function VisitEnquiryForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate className="space-y-6">
+    <form ref={formRef} onSubmit={submit} noValidate data-clarity-mask="true" className="space-y-6">
       <div className="grid gap-6 sm:grid-cols-2">
         <Field label="Your name" error={errors.name}>
           {({ id, invalid, describedBy }) => (

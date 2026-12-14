@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Manrope } from "next/font/google";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { Clarity } from "@/components/analytics/clarity";
 import { JsonLd } from "@/components/seo/json-ld";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo/config";
 import { organization, website } from "@/lib/seo/jsonld";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd data={organization(CONTACT_EMAIL)} />
         <JsonLd data={website()} />
+        <Clarity host={new URL(SITE_URL).hostname} />
         <MotionProvider>
           <SmoothScroll />
           <ScrollProgress />

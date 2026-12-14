@@ -62,7 +62,7 @@ export default async function VisitEnquiryConfirmationPage({
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 sm:py-16">
+      <main data-clarity-mask="true" className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 sm:py-16">
         <div className="max-w-2xl">
           <SuccessMark />
           <p className="eyebrow">Enquiry received</p>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { absoluteUrl } from "@/lib/seo/config";
-import { PRIVATE_PATHS } from "./robots";
+import { PRIVATE_PATHS } from "@/lib/seo/private-paths";
 import sitemap from "./sitemap";
 
 describe("sitemap", () => {

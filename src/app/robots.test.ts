@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SITE_URL } from "@/lib/seo/config";
-import robots, { AI_CRAWLERS, PRIVATE_PATHS } from "./robots";
+import { PRIVATE_PATHS } from "@/lib/seo/private-paths";
+import robots, { AI_CRAWLERS } from "./robots";
 
 describe("robots", () => {
   const result = robots();

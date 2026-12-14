@@ -31,7 +31,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6">{children}</main>
+      <main data-clarity-mask="true" className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6">
+        {children}
+      </main>
     </div>
   );
 }

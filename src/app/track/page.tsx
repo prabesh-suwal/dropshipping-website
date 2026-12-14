@@ -28,7 +28,7 @@ export default async function TrackPage({
     <>
       <SiteHeader />
 
-      <main className="mx-auto max-w-[1320px] px-4 py-20 sm:px-6 sm:py-28">
+      <main data-clarity-mask="true" className="mx-auto max-w-[1320px] px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-lg">
           <p className="eyebrow">Tracking</p>
           <h1 className="display mt-4 text-3xl sm:text-4xl">Where&rsquo;s my request?</h1>
