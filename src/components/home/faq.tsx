@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -44,24 +44,20 @@ function Item({ q, a, index }: { q: string; a: string; index: number }) {
         </button>
       </h3>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={panelId}
-            role="region"
-            aria-labelledby={buttonId}
-            initial={reduced ? false : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={reduced ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: reduced ? 0 : 0.34, ease: [0.2, 0.7, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <p className="max-w-3xl pb-7 pl-[2.75rem] pr-12 text-base leading-relaxed text-ink-muted">
-              {a}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <motion.div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        inert={!open}
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: reduced ? 0 : 0.34, ease: [0.2, 0.7, 0.3, 1] }}
+        className="overflow-hidden"
+      >
+        <p className="max-w-3xl pb-7 pl-[2.75rem] pr-12 text-base leading-relaxed text-ink-muted">
+          {a}
+        </p>
+      </motion.div>
     </div>
   );
 }
