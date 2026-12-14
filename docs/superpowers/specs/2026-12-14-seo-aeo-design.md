@@ -46,7 +46,7 @@ at AI crawlers.
   `website()`, `service()`, `faqPage(items)`, `howTo(steps)`.
 - `<JsonLd data={...} />` server component rendering
   `<script type="application/ld+json">` with every `<` in the serialised JSON
-  replaced by `<`, so content can never close the script tag.
+  replaced by the escape `\u003c`, so content can never close the script tag.
 
 ### 2. Metadata and images
 
