@@ -83,3 +83,19 @@ test("llms.txt and llms-full.txt are plain text", async ({ request }) => {
   const full = await (await request.get("/llms-full.txt")).text();
   expect(full).toContain("Do I need to know the supplier already?");
 });
+
+test("an FAQ answer is actually visible after its question is opened", async ({ page }) => {
+  await page.goto("/");
+  const question = page.getByRole("button", { name: "What does a quote actually include?" });
+  await question.scrollIntoViewIfNeeded();
+  await question.click();
+
+  const panel = page.locator("#faq [role=region]").nth(1);
+  await expect(panel).toHaveCSS("opacity", "1");
+  await expect(panel.getByText("Goods, domestic freight inside China")).toBeVisible();
+  expect(await panel.evaluate((el) => el.hasAttribute("inert"))).toBe(false);
+
+  await question.click();
+  await expect(panel).toHaveCSS("opacity", "0");
+  expect(await panel.evaluate((el) => el.hasAttribute("inert"))).toBe(true);
+});
