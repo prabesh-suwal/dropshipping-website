@@ -162,8 +162,12 @@ Two scripts in the repo root split building/pushing from running:
 - **`build.sh`** — builds the image and pushes it to GHCR
   (`ghcr.io/process-management/build_deployment/droppershub` by default). Run on your build
   machine or CI.
-- **`deploy.sh`** — on the server, logs in to GHCR, pulls the image, and runs
-  `docker compose up -d`. Migrations stay a separate manual step (below).
+- **`deploy.sh`** — the only command on the server. It checks the server is
+  ready (docker, compose file, `.env` filled in), pulls the image, **applies
+  database migrations**, restarts the app and waits until the site answers. A
+  failed migration stops the script before the running app is touched.
+  The server needs just three files in one folder: `deploy.sh`,
+  `docker-compose.prod.yml` and `.env`.
 
 `build.sh` accepts `IMAGE`, `TAG`, `PLATFORM` and `GHCR_USERNAME`/`GHCR_TOKEN`;
 `deploy.sh` accepts `IMAGE`, `TAG`, `COMPOSE_FILE` and
@@ -230,20 +234,16 @@ Build and push the image from your build machine (or CI):
 GHCR_USERNAME=<github-user> GHCR_TOKEN=<pat> ./build.sh
 ```
 
-On the server, pull the image, run migrations once, then start:
+On the server, one command pulls the image, applies migrations and starts it
+(the first run creates the tables in the empty database; later runs only apply
+new migrations):
 
 ```bash
-docker compose -f docker-compose.prod.yml pull
-docker compose -f docker-compose.prod.yml run --rm app npx prisma migrate deploy
-docker compose -f docker-compose.prod.yml up -d
+./deploy.sh
 ```
 
-Or use `deploy.sh` to pull and start in one step (it deliberately skips
-migrations, which stay manual):
-
-```bash
-GHCR_USERNAME=<github-user> GHCR_TOKEN=<pat> ./deploy.sh
-```
+If the machine has not logged in to GHCR yet, either run `docker login ghcr.io`
+once (it is remembered) or pass `GHCR_USERNAME` and `GHCR_TOKEN` to the script.
 
 The entrypoint automatically creates and owns the uploads directory on first
 start, so the manual `mkdir`/`chown` is not needed.

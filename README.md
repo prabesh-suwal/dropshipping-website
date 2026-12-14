@@ -151,8 +151,11 @@ cd /opt/droppershub
 ./deploy.sh
 ```
 
-`deploy.sh` runs `docker compose -f docker-compose.prod.yml pull` and
-`up -d`. Use `git pull` first only if the compose file or scripts changed.
+`deploy.sh` is the only command the server needs. It checks `.env`, pulls the
+image, applies any new database migrations, restarts the app and waits until the
+site answers. The server needs only `deploy.sh`, `docker-compose.prod.yml` and
+`.env` in one folder. Use `git pull` first only if the compose file or scripts
+changed.
 
 Both scripts read the same variables, so a specific version looks like this:
 
@@ -164,13 +167,10 @@ TAG=v1.2.3 ./deploy.sh                     # server
 If the machine is not already logged in to `ghcr.io`, give either script
 `GHCR_USERNAME` and `GHCR_TOKEN` and it logs in for you.
 
-**Migrations are the one manual step.** `deploy.sh` deliberately does not run
-them. Run this once on the first deploy (the database is empty), and again on
-any release that adds a migration, before or right after `./deploy.sh`:
-
-```bash
-docker compose -f docker-compose.prod.yml run --rm app npx prisma migrate deploy
-```
+**Migrations run automatically.** `deploy.sh` applies them before it restarts
+the app, so the first deploy (empty database) and every release that adds a
+migration need no extra step. If a migration fails the script stops and the
+running version keeps serving.
 
 Day to day:
 
