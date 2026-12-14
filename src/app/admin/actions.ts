@@ -6,6 +6,7 @@ import { z } from "zod";
 import { checkPassword, endSession, isSignedIn, startSession } from "@/lib/admin-auth";
 import { prisma } from "@/lib/db";
 import { toCents } from "@/lib/quote-payload";
+import { VISIT_STATUSES } from "@/lib/validation/visit-enquiry";
 
 /** Every action below re-checks the session; none of them trust the caller. */
 async function requireAdmin(): Promise<void> {
@@ -134,4 +135,19 @@ export async function sendQuotation(formData: FormData) {
   });
 
   revalidatePath("/admin");
+}
+
+const visitStatusSchema = z.enum(VISIT_STATUSES);
+
+export async function setVisitStatus(formData: FormData) {
+  await requireAdmin();
+
+  const id = String(formData.get("enquiryId") ?? "");
+  const status = visitStatusSchema.safeParse(formData.get("status"));
+  if (!id || !status.success) return;
+
+  await prisma.visitEnquiry
+    .update({ where: { id }, data: { status: status.data } })
+    .catch(() => undefined);
+  revalidatePath("/admin/visits");
 }

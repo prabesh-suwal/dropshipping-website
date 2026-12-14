@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { signOut } from "@/app/admin/actions";
+import { AdminNav } from "@/components/admin/admin-nav";
 import { LogoMark } from "@/components/site/logo";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 
@@ -16,6 +17,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </Link>
 
           <div className="flex items-center gap-1">
+            <AdminNav />
             <ThemeToggle />
             <form action={signOut}>
               <button
@@ -41,6 +43,10 @@ const DOT: Record<string, string> = {
   APPROVED: "bg-cleared",
   CANCELLED: "bg-flag",
   DRAFT: "bg-ink-faint",
+  NEW: "bg-cargo",
+  CONTACTED: "bg-teal",
+  CONFIRMED: "bg-cleared",
+  CLOSED: "bg-ink-faint",
 };
 
 /** A dot and a word: quiet in a dense table, and never colour alone. */

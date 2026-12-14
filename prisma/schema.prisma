@@ -158,3 +158,35 @@ model QuoteLine {
 
   @@index([quotationId, position])
 }
+
+enum VisitEnquiryStatus {
+  NEW
+  CONTACTED
+  CONFIRMED
+  CLOSED
+}
+
+/// A request to be hosted on a China visit. Guest submission, no account; the
+/// owner follows up by email, so nothing here depends on mail being configured.
+model VisitEnquiry {
+  id  String @id @default(cuid())
+  /// Public reference shown on the confirmation page, e.g. VC-2026-K4R9TQ.
+  ref String @unique
+
+  status VisitEnquiryStatus @default(NEW)
+
+  name    String
+  email   String
+  company String?
+
+  /// Free text ("late April", "Canton Fair week"): the visitor often does not
+  /// know exact dates yet, so a date picker would force a guess.
+  preferredDates String
+  groupSize      Int
+  notes          String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+}

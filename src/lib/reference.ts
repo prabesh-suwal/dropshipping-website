@@ -53,3 +53,26 @@ export function referenceStatus(input: string): ReferenceStatus {
     /^(H|HC\d{0,4}|HC\d{4}[0-9ABCDEFGHJKMNPQRSTVWXYZ]{0,5})$/.test(compact);
   return couldGrow ? "partial" : "invalid";
 }
+
+/**
+ * China-visit enquiries get their own prefix so staff can tell them from
+ * sourcing requests at a glance, and so a visit reference can never be
+ * mistaken for (or probe) the `/track` page.
+ */
+export const VISIT_REFERENCE_PATTERN = /^VC-\d{4}-[0-9ABCDEFGHJKMNPQRSTVWXYZ]{6}$/;
+
+/** Builds a visit enquiry reference, e.g. `VC-2026-K4R9TQ`. Random for the same reason as above. */
+export function generateVisitReference(now: Date = new Date()): string {
+  return generateReference(now).replace(/^HC/, "VC");
+}
+
+/** Accepts what a human types: lowercase, stray spaces, missing hyphens. */
+export function normalizeVisitReference(input: string): string {
+  const cleaned = input.trim().toUpperCase().replace(/[\s-]/g, "");
+  const match = cleaned.match(/^VC(\d{4})([0-9ABCDEFGHJKMNPQRSTVWXYZ]{6})$/);
+  return match ? `VC-${match[1]}-${match[2]}` : input.trim().toUpperCase();
+}
+
+export function isValidVisitReference(input: string): boolean {
+  return VISIT_REFERENCE_PATTERN.test(normalizeVisitReference(input));
+}
